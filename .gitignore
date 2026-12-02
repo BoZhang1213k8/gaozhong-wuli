@@ -2,6 +2,7 @@
 /.codegraph/
 /.playwright-cli/
 /.workbuddy/
+/.serena/
 /.claude/launch.json
 
 # Operating system and Python cache files
