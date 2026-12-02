@@ -1,0 +1,21 @@
+/* Shared interaction card for lesson-level explorations. Chapters provide the model and drawings;
+   this file only owns the prediction gate, controls, readout, data and teacher switch. */
+.explore-card { font-size: 20px; }
+.explore-card .ex-kicker { margin: 0 0 6px; color: var(--quiz); font-size: 20px; font-weight: 700; }
+.explore-card .ex-q { margin: 0 0 10px; font-size: 23px; line-height: 1.35; }
+.explore-card .ex-hint { margin: 4px 0 0; color: var(--dim); font-size: 18px; }
+.explore-card .ex-fixed { margin: 0 0 10px; color: var(--dim); font-size: 17px; line-height: 1.4; }
+.explore-card .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.explore-card .opt { min-height: 44px; padding: 6px 14px; font-size: 19px; text-align: start; border-radius: 12px; }
+.explore-card .ex-controls { margin-top: 14px; border-top: 1px solid var(--edge); padding-top: 12px; }
+.explore-card .ex-row { display: grid; grid-template-columns: auto minmax(90px, 1fr) auto; gap: 10px; align-items: center; font-size: 19px; }
+.explore-card .ex-row input[type="range"] { width: 100%; accent-color: var(--quiz); }
+.explore-card .ex-row select { min-height: 38px; padding: 0 8px; color: var(--chalk); background: var(--panel); border: 1.5px solid var(--edge); border-radius: 8px; font-size: 18px; }
+.explore-card .ex-readout { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--chalk) 7%, transparent); font: 20px/1.5 var(--math-font, "STIX Two Text", "Cambria Math", Georgia, serif); }
+.explore-card .ex-state { margin-top: 8px; font-size: 19px; color: var(--dim); }
+.explore-card .ex-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.explore-card .ex-check { display: inline-flex; gap: 6px; align-items: center; color: var(--dim); font-size: 17px; }
+.explore-card .ex-task { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 12px; color: var(--dim); font-size: 17px; line-height: 1.45; }
+.explore-card .ex-task summary { cursor: pointer; color: var(--chalk); font-weight: 600; font-size: 18px; }
+.explore-card .ex-task ol { margin: 8px 0 0; padding-inline-start: 22px; }
+.explore-card .ex-task li { margin: 4px 0; }

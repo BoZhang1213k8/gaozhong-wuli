@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>库仑定律 · 先预测再观察</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><style>
+.ch39-control{position:absolute;left:1060px;top:125px;width:470px;max-height:660px;overflow-y:auto;box-sizing:border-box;padding:22px 24px;border:1px solid #d8d4c7;border-radius:16px;background:#f6f4eb;color:#1f2427;pointer-events:auto;font:20px/1.45 "PingFang SC",sans-serif;box-shadow:0 4px 18px #2020200a}
+.ch39-control h2{font-size:26px;line-height:1.25;margin:0 0 16px}.ch39-control p{margin:10px 0}.ch39-control label{display:block;margin:12px 0}.ch39-control input[type=range]{display:block;width:100%;accent-color:#2f6fd0;margin:14px 0}.ch39-control textarea,.ch39-control select,.ch39-control input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:9px;border:1px solid #b9b6aa;border-radius:7px;background:#fffef9;color:#1f2427;font:20px/1.35 inherit}.ch39-control textarea{min-height:74px;resize:vertical}.ch39-button{display:inline-block;border:1px solid #9ba59f;border-radius:8px;padding:10px 13px;margin:8px 7px 0 0;background:#fffef9;color:#1f2427;font:19px "PingFang SC",sans-serif;cursor:pointer}.ch39-button:hover{background:#e6eee7}.ch39-button:disabled{opacity:.45;cursor:default}.ch39-small,.ch39-original{font-size:16px;line-height:1.45;color:#59615d}.ch39-original{padding:9px;border-left:3px solid #87988d}.ch39-teacher{font-size:16px;border-top:1px dashed #bcb9ac;padding-top:12px}.ch39-teacher input{margin-right:8px}.ch39-control :focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
+.ch39-records{width:100%;border-collapse:collapse;font-size:16px;margin-top:12px}.ch39-records caption{text-align:left;margin:6px 0;color:#59615d}.ch39-records td,.ch39-records th{text-align:right;padding:5px 7px;border-bottom:1px solid #d8d4c7}.ch39-records th:first-child,.ch39-records td:first-child{text-align:left}.ch39-events{display:flex;flex-wrap:wrap;gap:3px}.ch39-events button{font-size:13px;padding:5px;margin:2px 0}
+.ch39-p5-condition{font-size:18px;line-height:1.45;padding:10px 14px;border-left:4px solid #1f8a5f;background:#f0f3e9;color:#1f2427}.ch39-records{font-size:14px}.ch39-records td,.ch39-records th{padding:5px 3px}.ch39-control select,.ch39-control textarea,.ch39-control input[type=text]{font-family:"PingFang SC",sans-serif;font-size:19px} </style></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="audio/zh/timings.js"></script><script src="../lib/ch39-lab.js"></script><script>
+'use strict';
+const CHAPTER={number:39,label:'第 9.2 节',title:'库仑定律',minutes:20,language:'zh',next:'../ch40/',guardStep:target=>Ch39UI.guardStep(target)};
+const LESSON23 = {
+  "number": 39,
+  "section": "9.2",
+  "title": "库仑定律",
+  "subtitle": "两个电荷之间，距离决定力的大小，电性怎样决定朝向？",
+  "unit": "必修三 · 第九章 静电场及其应用",
+  "icon": "electric",
+  "workedExample": [
+    "在真空中，左边是正点电荷，右边是负点电荷，初始相距 r。判断受力方向并比较加倍后的大小。",
+    "异号相吸，右边负电荷受力向左，左边正电荷受力向右。",
+    "若只把距离变为 2r，两力大小同时减为原来的 1/4。",
+    "先用 "
+  ],
+  "methodNarration": "[[s1]]真空里，左边一个正点电荷，右边一个负点电荷。判断右边电荷受力朝哪边，再把距离加倍看看。[[s2]]先判方向。异号相吸，所以右边的负电荷被向左拉，左边的正电荷被向右拉。这两力分别作用在不同物体上。[[s3]]两电荷量不变，只把距离加倍。库仑力的分母是距离的平方，所以两个力的大小都变成原来的四分之一。[[s4]]q₁q₂",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "库仑定律",
+      "narration": "[[title]]把两个电荷放在一条直线上。先固定电性，只改变距离，看力变了多少。再固定距离，只把一个电荷换成异号，比较力的大小和方向分别会不会变。",
+      "visual": {
+        "type": "intro",
+        "title": "先预测，再观察"
+      }
+    },
+    {
+      "id": "law",
+      "kind": "lesson",
+      "title": "库仑定律的表达式",
+      "narration": "[[go]]两个点电荷 q₁、q₂ 之间的静电力大小 F=k|q₁q₂|/r²，其中 r 是两点电荷中心之间的距离。[[combine]]k 是静电力常量，约为 9.0×10⁹ N·m²/C²。力沿两电荷连线，同种电荷相斥，异种电荷相吸。公式中的电荷量取绝对值求大小，方向另外判断。",
+      "visual": {
+        "type": "inverse",
+        "title": "库仑力与距离平方成反比",
+        "left": "q₁",
+        "right": "q₂",
+        "formula": "F = k|q₁q₂|/r²",
+        "notes": [
+          "F = k|q₁q₂|/r²",
+          "r 是中心距",
+          "k≈9.0×10⁹ N·m²/C²",
+          "同种相斥，异种相吸",
+          "电荷量取绝对值求大小"
+        ]
+      }
+    },
+    {
+      "id": "sphere",
+      "kind": "lesson",
+      "title": "点电荷与均匀带电球",
+      "narration": "[[go]]库仑定律适用于真空中静止的理想点电荷。带电体能否看成点，取决于距离与自身尺寸的比较。[[force]]孤立球对称分布的外场可等效为中心点电荷。两个球只有在分布保持球对称、互不重叠的限定下，才能这样取球心距。邻近真实金属球会极化，不能无条件套用。教材半径为 R、中心距为三 R 的金属球情形，不能直接当成两个中心点电荷。",
+      "visual": {
+        "type": "static",
+        "title": "点电荷与球对称边界",
+        "notes": [
+          "真空、静止理想点电荷",
+          "孤立球对称分布：球外可等效中心",
+          "两球须分布保持球对称且互不重叠",
+          "邻近真实金属球会极化",
+          "半径R、中心距3R不直接套中心公式"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。两个点电荷电荷量都不变，距离变为原来的 2 倍，库仑力变为原来的几分之几？",
+      "visual": {
+        "title": "保持两电荷量，只把距离变为两倍",
+        "notes": [
+          "请独立判断并说明理由"
+        ],
+        "formula": "请作答"
+      },
+      "question": {
+        "id": "c-square",
+        "type": "blanks",
+        "prompt": "两个点电荷的电荷量不变，距离变为原来的 2 倍。库仑力变为原来的几分之几？",
+        "rows": [
+          {
+            "parts": [
+              "F′ = ",
+              {
+                "box": "1/4"
+              },
+              " F"
+            ],
+            "why": "F∝1/r²，距离变为 2 倍，力变为 1/2²=1/4。",
+            "hint": "距离倍数的平方在分母。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "direction",
+      "kind": "lesson",
+      "title": "大小和方向分别判断",
+      "narration": "[[go]]计算库仑力大小后，再判断方向：同种电荷相互排斥，异种电荷相互吸引。[[force]]两个点电荷受到的库仑力大小相等、方向相反，是一对作用力与反作用力。不要因为一个电荷量大就认为它受到的力更大。",
+      "visual": {
+        "type": "charges",
+        "title": "同种电荷相斥，异种电荷相吸",
+        "q1": 1,
+        "q2": -1,
+        "notes": [
+          "先算力的大小",
+          "再判断吸引或排斥",
+          "力沿两电荷连线",
+          "两电荷受力等大反向",
+          "电荷量大小不改变作用力大小关系"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。两个点电荷一个带正电、一个带负电，它们之间的库仑力方向怎样？",
+      "visual": {
+        "title": "左侧正电、右侧负电的两点电荷",
+        "notes": [
+          "仅给正负条件，请独立判断"
+        ],
+        "formula": "请作答"
+      },
+      "question": {
+        "id": "c-attract",
+        "type": "choice",
+        "prompt": "两个点电荷分别带正电和负电，它们之间的库仑力表现为？",
+        "options": [
+          "相互排斥",
+          "相互吸引",
+          "没有作用",
+          "先吸引后排斥"
+        ],
+        "right": 1,
+        "why": "异种电荷相互吸引；两电荷所受库仑力大小相等、方向相反，指向彼此。",
+        "wrong": [
+          "同种电荷才相互排斥。",
+          "异种电荷之间存在吸引力。",
+          "静止电荷之间的作用方向不会随时间反转。"
+        ]
+      }
+    },
+    {
+      "id": "ratio",
+      "kind": "lesson",
+      "title": "比例问题的快速判断",
+      "narration": "[[go]]若一个电荷量变为两倍，另一个变为三倍，距离不变，库仑力大小变为六倍。[[combine]]若同时距离变为两倍，还要除以四，最终变为一点五倍。把两个电荷量的变化倍数放在分子，把距离倍数的平方放在分母，再约分。力的方向仍要根据正负判断。",
+      "visual": {
+        "type": "inverse",
+        "title": "分子乘积，分母平方",
+        "left": "2q",
+        "right": "3q",
+        "formula": "F′ ∝ (2q)(3q)/r²",
+        "notes": [
+          "电荷量乘积在分子",
+          "距离平方在分母",
+          "先写比例式再约分",
+          "方向仍需单独判断",
+          "单位统一后再代入"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]真空中静止理想点电荷的库仑力大小，等于静电力常量乘电荷量乘积的绝对值，再除以中心距的平方。[[w2]]电荷量固定时，力大小与距离平方成反比。[[w3]]同种相斥，异种相吸，两体所受静电力等大反向，作用于不同对象。[[w4]]球心等效须满足球对称分布等条件；相邻真实金属球可能极化，不可无条件套用。",
+    "points": [
+      "① 真空、静止理想点电荷",
+      "② 力大小随距离平方反比",
+      "③ 两体静电力等大反向，作用不同对象",
+      "④ 球心等效有条件，邻近金属球会极化"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "两点电荷电荷量不变，距离变为原来的 3 倍。库仑力变为原来的几分之几？",
+      "rows": [
+        {
+          "parts": [
+            "F′ = ",
+            {
+              "box": "1/9"
+            },
+            " F"
+          ],
+          "why": "F∝1/r²，距离变 3 倍，力变 1/9。",
+          "hint": "3 的平方是 9。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "距离不变，两个点电荷的电荷量都变为原来的 2 倍。库仑力变为原来的多少倍？",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "4"
+            },
+            " 倍"
+          ],
+          "why": "F∝q₁q₂，两个电荷量都变 2 倍，乘积变 4 倍。",
+          "hint": "两个 2 倍相乘。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "两个点电荷之间的库仑力，下列说法正确的是？",
+      "options": [
+        "电荷量大的受力更大",
+        "两电荷受力等大反向",
+        "距离越大受力越大",
+        "同种电荷相互吸引"
+      ],
+      "right": 1,
+      "why": "库仑力是一对作用力与反作用力，两电荷受力大小相等、方向相反；同种电荷相互排斥。",
+      "wrong": [
+        "作用力与反作用力大小相等。",
+        "距离越大，库仑力越小。",
+        "同种电荷相互排斥。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "两点电荷一个电荷量变 2 倍，另一个变 3 倍，距离不变。库仑力变为原来的多少倍？",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "6"
+            },
+            " 倍"
+          ],
+          "why": "F∝q₁q₂，2×3=6，所以力变 6 倍。",
+          "hint": "电荷量乘积变化倍数相乘。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "两个均匀带电球之间的库仑力，距离 r 应取？",
+      "options": [
+        "两球表面间距",
+        "两球球心距",
+        "较大球的半径",
+        "较小球的半径"
+      ],
+      "right": 1,
+      "why": "均匀带电球对球外电荷的电场力可等效为电荷集中在球心，因此取两球心距。",
+      "wrong": [
+        "表面间距不是中心距。",
+        "只取一个半径会漏掉另一球的位置。",
+        "两个半径都需要用于确定球心距。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先按公式做比例判断，再单独判断吸引或排斥方向。",
+  "finishNarration": "本节屏幕探究结束。请保留两次预测、静态记录和重构理由，同节完成 A、B 各十分钟的纸笔任务。下载或记录任务不代表已经完成，解释的因果是否成立，由教师结合纸笔讨论判断。",
+  "book_pages": [
+    6,
+    10
+  ],
+  "narration_all": {
+    "intro": "[[title]]把两个电荷放在一条直线上。先固定电性，只改变距离，看力变了多少。再固定距离，只把一个电荷换成异号，比较力的大小和方向分别会不会变。",
+    "law": "[[go]]两个点电荷 q₁、q₂ 之间的静电力大小 F=k|q₁q₂|/r²，其中 r 是两点电荷中心之间的距离。[[combine]]k 是静电力常量，约为 9.0×10⁹ N·m²/C²。力沿两电荷连线，同种电荷相斥，异种电荷相吸。公式中的电荷量取绝对值求大小，方向另外判断。",
+    "sphere": "[[go]]库仑定律适用于真空中静止的理想点电荷。带电体能否看成点，取决于距离与自身尺寸的比较。[[force]]孤立球对称分布的外场可等效为中心点电荷。两个球只有在分布保持球对称、互不重叠的限定下，才能这样取球心距。邻近真实金属球会极化，不能无条件套用。教材半径为 R、中心距为三 R 的金属球情形，不能直接当成两个中心点电荷。",
+    "q1": "小测。两个点电荷电荷量都不变，距离变为原来的 2 倍，库仑力变为原来的几分之几？",
+    "direction": "[[go]]计算库仑力大小后，再判断方向：同种电荷相互排斥，异种电荷相互吸引。[[force]]两个点电荷受到的库仑力大小相等、方向相反，是一对作用力与反作用力。不要因为一个电荷量大就认为它受到的力更大。",
+    "q2": "小测。两个点电荷一个带正电、一个带负电，它们之间的库仑力方向怎样？",
+    "ratio": "[[go]]若一个电荷量变为两倍，另一个变为三倍，距离不变，库仑力大小变为六倍。[[combine]]若同时距离变为两倍，还要除以四，最终变为一点五倍。把两个电荷量的变化倍数放在分子，把距离倍数的平方放在分母，再约分。力的方向仍要根据正负判断。",
+    "methodcard": "[[s1]]真空里，左边一个正点电荷，右边一个负点电荷。判断右边电荷受力朝哪边，再把距离加倍看看。[[s2]]先判方向。异号相吸，所以右边的负电荷被向左拉，左边的正电荷被向右拉。这两力分别作用在不同物体上。[[s3]]两电荷量不变，只把距离加倍。库仑力的分母是距离的平方，所以两个力的大小都变成原来的四分之一。[[s4]]q₁q₂",
+    "review": "回到两次预测。[[r1]]从五组记录中，距离加倍时力大小如何变化？[[r2]]改变右侧电荷的正负，两个有符号力怎样变化，零电荷又怎样？[[r3]]两个电荷受力等大反向，为什么不能说同一物体受力平衡？[[r4]]模型条件同样重要：球对称分布的外场等效，不可泛化到相邻真实金属球。请引用记录，解释你对原预测的保留或修改。",
+    "wrap": "收成四点。[[w1]]真空中静止理想点电荷的库仑力大小，等于静电力常量乘电荷量乘积的绝对值，再除以中心距的平方。[[w2]]电荷量固定时，力大小与距离平方成反比。[[w3]]同种相斥，异种相吸，两体所受静电力等大反向，作用于不同对象。[[w4]]球心等效须满足球对称分布等条件；相邻真实金属球可能极化，不可无条件套用。",
+    "final1": "完成五道原创练习。先按公式做比例判断，再单独判断吸引或排斥方向。",
+    "finish": "本节屏幕探究结束。请保留两次预测、静态记录和重构理由，同节完成 A、B 各十分钟的纸笔任务。下载或记录任务不代表已经完成，解释的因果是否成立，由教师结合纸笔讨论判断。"
+  },
+  "interaction_lab": {
+    "schema": 1,
+    "kind": "static-parameter-lab",
+    "modes": {
+      "distance": {
+        "control": "r_cm",
+        "min": 40,
+        "max": 200,
+        "step": 10,
+        "default": 100,
+        "q1_uC": 2,
+        "q2_uC": 3,
+        "required": [
+          40,
+          60,
+          80,
+          120,
+          160
+        ]
+      },
+      "charge": {
+        "control": "q2_uC",
+        "min": -4,
+        "max": 4,
+        "step": 0.5,
+        "default": 2,
+        "q1_uC": 2,
+        "r_m": 0.6,
+        "required": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    "scope": "真空、静止、外部固定的理想点电荷；每设置一行静态快照；无物理时间或运动求解",
+    "paper_minutes": [
+      10,
+      10
+    ],
+    "transferAnswers": {
+      "A": [
+        0.4,
+        0.1
+      ],
+      "B": [
+        0.3,
+        -0.3
+      ]
+    },
+    "summary_policy": "latest-session-summary; not contemporaneous per trial",
+    "p5_local_condition": "本题的均匀带电球假定球对称分布保持、互不重叠；不泛指相邻真实金属球。"
+  }
+};
+const BEATS=[
+  ['intro','先预测再观察',(m,D)=>Ch39UI.media('intro',m,D),{lead:false}],
+  ['a-predict','A · 先作预测',(m,D)=>Ch39UI.runGate('a-predict'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-predict',done)}],
+  ['a-fixed','A · 固定条件',(m,D)=>Ch39UI.runGate('a-fixed'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-fixed',done)}],
+  ['a-observe','A · 五组完整观察',(m,D)=>Ch39UI.runGate('a-observe'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-observe',done)}],
+  ['a-rebuild1','A · 重构第一问',(m,D)=>Ch39UI.runGate('a-rebuild1'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-rebuild1',done)}],
+  ['a-rebuild2','A · 重构第二问',(m,D)=>Ch39UI.runGate('a-rebuild2'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-rebuild2',done)}],
+  ['a-transfer','A · 新条件迁移',(m,D)=>Ch39UI.runGate('a-transfer'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-transfer',done)}],
+  ['a-paper','A · 同节纸笔10分钟',(m,D)=>Ch39UI.runGate('a-paper'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('a-paper',done)}],
+  ['b-predict','B · 先作预测',(m,D)=>Ch39UI.runGate('b-predict'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-predict',done)}],
+  ['b-fixed','B · 固定条件',(m,D)=>Ch39UI.runGate('b-fixed'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-fixed',done)}],
+  ['b-observe','B · 五组完整观察',(m,D)=>Ch39UI.runGate('b-observe'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-observe',done)}],
+  ['b-rebuild1','B · 重构第一问',(m,D)=>Ch39UI.runGate('b-rebuild1'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-rebuild1',done)}],
+  ['b-rebuild2','B · 重构第二问',(m,D)=>Ch39UI.runGate('b-rebuild2'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-rebuild2',done)}],
+  ['b-transfer','B · 新条件迁移',(m,D)=>Ch39UI.runGate('b-transfer'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-transfer',done)}],
+  ['b-paper','B · 同节纸笔10分钟',(m,D)=>Ch39UI.runGate('b-paper'),{dur:.1,lead:false,gate:true,ask:done=>Ch39UI.askGate('b-paper',done)}],
+  ['law','库仑定律',(m,D)=>Ch39UI.media('law',m,D),{lead:false}],
+  ['sphere','点电荷与球对称边界',(m,D)=>Ch39UI.media('sphere',m,D),{lead:false}],
+  ['q1','快速检查一',(m,D)=>Ch39UI.media('q1',m,D),{lead:false,ask:done=>V23.askBeat(LESSON23,3,done)}],
+  ['direction','大小与方向',(m,D)=>Ch39UI.media('direction',m,D),{lead:false}],
+  ['q2','快速检查二',(m,D)=>Ch39UI.media('q2',m,D),{lead:false,ask:done=>V23.askBeat(LESSON23,5,done)}],
+  ['ratio','比例与静态拓展',(m,D)=>Ch39UI.media('ratio',m,D),{lead:false}],
+  ['methodcard','例题精讲',(m,D)=>Ch39UI.media('methodcard',m,D),{lead:false}],
+  ['review','回看原预测',(m,D)=>Ch39UI.media('review',m,D),{lead:false}],
+  ['wrap','四点带走',(m,D)=>Ch39UI.media('wrap',m,D),{lead:false}],
+  ['final1','原有五道练习',(m,D)=>Ch39UI.media('final1',m,D),{lead:false,ask:done=>{Ch39UI.state.view.p.remove();V23.askPractice(LESSON23,done);Ch39UI.practiceBoundary();}}],
+  ['finish','屏幕探究结束',(m,D)=>Ch39UI.media('finish',m,D),{lead:false,ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));
+window.CH39_BEATS=BEATS;
+boot();
+</script></body></html>

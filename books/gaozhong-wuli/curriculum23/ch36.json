@@ -1,0 +1,323 @@
+{
+  "number": 36,
+  "section": "8.4",
+  "title": "机械能守恒定律",
+  "subtitle": "摆球向下摆时，绳子也在拉它，为什么仍可用机械能守恒？",
+  "unit": "必修二 · 第八章 机械能守恒定律",
+  "icon": "curve",
+  "workedExample": [
+    "轻绳系球，从比最低点高 0.80 m 处静止释放，忽略阻力。求最低点的速率。",
+    "系统取小球和地球。绳拉力始终与速度垂直，功为零。",
+    "减少的重力势能等于增加的动能：mgΔh = ½mv²，v = 4 m/s。",
+    "先判功再用守恒。这里虽有绳的拉力，该力不向系统传递机械能。"
+  ],
+  "methodNarration": "[[s1]]轻绳系着小球，绳始终绷紧。小球从比最低点高零点八米处由静止释放。忽略空气阻力，求最低点的速率。[[s2]]选小球和地球为系统。重力的功已经由重力势能记账。绳子沿半径拉，球沿切线运动，所以拉力不做功。[[s3]]以最低点为零面。初始只有重力势能，到最低点转成动能。取重力加速度为十，二乘十乘零点八等于十六，开平方得每秒四米。[[s4]]判断能否用这个等式，要逐个查力做不做功。这里有拉力，却没有沿运动方向的分量。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "机械能守恒定律",
+      "narration": "[[title]]摆球向最低点运动时，速度不断变大，同时绳子也一直在拉球。怎样判断绳拉力是否改变了机械能？先把研究系统定下来，再检查每个力和小球运动方向的夹角。",
+      "visual": {
+        "type": "ch36-scene",
+        "scene": "intro",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      }
+    },
+    {
+      "id": "sum",
+      "kind": "lesson",
+      "title": "机械能：动能与势能之和",
+      "narration": "[[go]]我们研究滑块加地球系统的机械能，是动能加重力势能，不是总能量。地面惯性系中，高度零面固定，滑块不转动。[[combine]]重力势能减少时，动能不一定等量增加。外部施加器的拉力也能改变机械能；施加器的能量没有在本模拟中计算。",
+      "visual": {
+        "type": "ch36-scene",
+        "scene": "sum",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      }
+    },
+    {
+      "id": "condition",
+      "kind": "lesson",
+      "title": "守恒条件：只有重力或弹力做功",
+      "narration": "[[go]]沿斜面看小车的位移。固定斜面的支持力始终垂直于运动方向，所以即使有支持力，做功还是零。再看向上坡的拉力。若小车上行，它做正功；若小车下行，它做负功。在转向的那一刻，速度可以为零，拉力仍在。[[force]]对这套模型，重力的功已计入重力势能，机械能的变化就由拉力的功决定。上行增加的机械能如果正好被下行抵消，初末总量一样，途中仍然发生过变化。",
+      "visual": {
+        "type": "ch36-scene",
+        "scene": "condition",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。只有重力做功时，物体下落过程中机械能怎样变化？",
+      "visual": {
+        "type": "ch36-neutral-question",
+        "scene": "q1",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      },
+      "question": {
+        "id": "c-conserve",
+        "type": "choice",
+        "prompt": "物体只受重力作用自由下落，关于它的机械能，正确的是？",
+        "options": [
+          "增加",
+          "减少",
+          "保持不变",
+          "先增加后减少"
+        ],
+        "right": 2,
+        "why": "只有重力做功，重力势能减少，动能增加，二者之和保持不变，所以机械能守恒。",
+        "wrong": [
+          "重力做正功使动能增加，但势能等量减少。",
+          "机械能不减少，减少的是重力势能。",
+          "整个下落过程总量保持不变。"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。物体沿粗糙斜面下滑，摩擦力做负功，机械能守恒吗？",
+      "visual": {
+        "type": "ch36-neutral-question",
+        "scene": "q2",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      },
+      "question": {
+        "id": "c-friction",
+        "type": "choice",
+        "prompt": "物体沿粗糙斜面下滑，除重力外还有摩擦力做负功。它的机械能？",
+        "options": [
+          "守恒",
+          "增加",
+          "减少",
+          "先减少后增加"
+        ],
+        "right": 2,
+        "why": "摩擦力做负功，机械能的一部分转化为内能，所以机械能减少，不满足机械能守恒条件。",
+        "wrong": [
+          "有其他力做负功，机械能不守恒。",
+          "摩擦力不会使机械能增加。",
+          "摩擦生热持续消耗机械能，不是先减后增。"
+        ]
+      }
+    },
+    {
+      "id": "method",
+      "kind": "lesson",
+      "title": "用守恒定律解题",
+      "narration": "[[go]]先明确系统、参考系、初末状态与势能零面，再逐力判断做功。固定约束下，机械能变化等于其他力的功。[[combine]]只有每个子过程其他力净功都为零，才支持全过程机械能恒定；一个区间净功为零，只能判断这一对初末。",
+      "visual": {
+        "type": "ch36-scene",
+        "scene": "method",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      }
+    },
+    {
+      "id": "applications",
+      "kind": "lesson",
+      "title": "摆球与过山车",
+      "narration": "[[go]]理想摆的支点固定、绳长不变、绳保持张紧，且忽略阻力时，绳拉力才始终垂直速度而不做功。静止光滑轨道也要没有其他做功的力，才能用机械能守恒。[[force]]有摩擦生热时，机械能可转化为内能，总能量并未消失。粗糙面、弹簧和施加器的能量都不在本课动态模拟之内。",
+      "visual": {
+        "type": "ch36-scene",
+        "scene": "applications",
+        "model": "smooth-incline-fixed-pull",
+        "note": "本课独立舞台；无旧conservation动画"
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]明确系统、参考系、初末和零面。[[w2]]光滑仍须逐力分析功。[[w3]]区间净功零，只保证初末能量相等。[[w4]]全过程恒定须逐个子过程检验。",
+    "points": [
+      "① 系统、参考系、初末、零面",
+      "② 光滑仍须逐力分析功",
+      "③ 初末相等不代表途中恒定",
+      "④ 逐个子过程检验守恒"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "质量 2 kg 的物体从 5 m 高处自由下落，g 取 10 m/s²，不计空气阻力。求落地前瞬间的动能。",
+      "rows": [
+        {
+          "parts": [
+            "Ek = ",
+            {
+              "box": "100"
+            },
+            " J"
+          ],
+          "why": "机械能守恒，重力势能全部转化为动能：Ek=mgh=2×10×5=100 J。",
+          "hint": "最高点动能为零，落地时重力势能取零。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "质量 1 kg 的物体从 2 m 高处滑下，初速度为零，忽略摩擦，g 取 10 m/s²。求到达地面时的速度。",
+      "rows": [
+        {
+          "parts": [
+            "v = ",
+            {
+              "box": "6.32"
+            },
+            " m/s"
+          ],
+          "why": "mgh=½mv²，v=√(2gh)=√40≈6.32 m/s。",
+          "hint": "质量会约去，速度由高度决定。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "下列过程中，机械能守恒的是？",
+      "options": [
+        "物体在粗糙斜面上滑下",
+        "物体只受重力自由下落",
+        "汽车刹车停下",
+        "物体被水平拉力加速"
+      ],
+      "right": 1,
+      "why": "只有重力做功时机械能守恒。粗糙斜面有摩擦做负功，刹车有摩擦，水平拉力属于外力做功，均不满足条件。",
+      "wrong": [
+        "摩擦力做负功，机械能减少。",
+        "只有重力做功，满足守恒条件。",
+        "刹车时机械能转化为内能。",
+        "外力做正功，机械能增加。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "物体机械能守恒，动能减少 30 J。它的重力势能变化量是多少？",
+      "rows": [
+        {
+          "parts": [
+            "ΔEp = ",
+            {
+              "box": "30"
+            },
+            " J"
+          ],
+          "why": "Ek+Ep=常量，ΔEk+ΔEp=0，ΔEp=−ΔEk=30 J，重力势能增加 30 J。",
+          "hint": "动能减少多少，势能就增加多少。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "物体沿光滑斜面下滑，支持力做功情况是？",
+      "options": [
+        "做正功",
+        "做负功",
+        "不做功",
+        "先做正功后做负功"
+      ],
+      "right": 2,
+      "why": "光滑斜面的支持力垂直于斜面，而物体沿斜面运动，支持力与位移垂直，所以不做功；只有重力做功，机械能守恒。",
+      "wrong": [
+        "支持力与位移垂直，不做正功。",
+        "支持力也不做负功。",
+        "整个过程中支持力始终垂直位移。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先判断机械能是否守恒，再选择初末状态写能量等式。",
+  "finishNarration": "本节结束。光滑、匀速、瞬时零速，以及回到原位置，都不能单独证明全过程机械能守恒。请用逐力做功和各子过程的证据，完成两段各十分钟的离屏纸笔；数值通过仍需教师判断推理。",
+  "book_pages": [
+    89,
+    94
+  ],
+  "reviewNarration": "用四点核查。[[r1]]机械能是动能与势能之和，不是总能量。[[r2]]光滑不排除其他外力做功。[[r3]]区间初末相等，不代表途中恒定。[[r4]]瞬时零速不推出加速度为零，恒向力仍然存在。",
+  "interaction": {
+    "model": "smooth fixed infinite incline; point slider + Earth mechanical energy",
+    "m_kg": 2,
+    "g_m_s2": 10,
+    "sin_theta": 0.6,
+    "cos_theta": 0.8,
+    "h0_m": 12,
+    "s0_m": 0,
+    "T_s": 2,
+    "zero_height_m": 0,
+    "system": "slider + Earth; actuator external, actuator energy not simulated",
+    "force": {
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "required": [
+        0,
+        12,
+        14,
+        16,
+        20
+      ],
+      "v0_m_s": 2
+    },
+    "return": {
+      "min": 0,
+      "max": 4,
+      "step": 0.25,
+      "default": 2,
+      "required": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "F_N": 16
+    },
+    "axes": {
+      "t_s": [
+        0,
+        2
+      ],
+      "v_s_m_s": [
+        -6,
+        14
+      ],
+      "E_J": [
+        160,
+        340
+      ]
+    },
+    "screen_minutes": [
+      15,
+      20
+    ],
+    "paper_minutes": [
+      10,
+      10
+    ],
+    "teacher_prediction_seconds_min": 30,
+    "prediction_timing": "teacher controlled, not automatic timer",
+    "transfer_answers": {
+      "A": [
+        51,
+        -45
+      ],
+      "B": [
+        71,
+        84.5
+      ]
+    },
+    "rough_surface": "static explanation/original question only, not simulated",
+    "elastic_energy": "static ideal-system discussion only, no simulated numeric field"
+  }
+}

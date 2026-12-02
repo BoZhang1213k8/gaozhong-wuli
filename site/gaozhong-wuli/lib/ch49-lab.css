@@ -1,0 +1,88 @@
+/* 第49课独占样式；共享引擎与前课只读。 */
+body.ch49-lab-open{overflow:hidden}
+#ch49-lab{position:fixed;inset:0 0 72px;z-index:80;overflow:auto;background:#fbfaf5;color:#1f2427;padding:20px 28px;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;box-sizing:border-box;overscroll-behavior:contain}
+#ch49-lab *{box-sizing:border-box}
+#ch49-lab [hidden]{display:none!important}
+#ch49-lab header{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid #c7c8be;padding-bottom:12px}
+#ch49-lab h2{margin:4px 0;font-size:27px}
+#ch49-lab h3{margin:8px 0 14px;font-size:20px}
+#ch49-lab p{margin:10px 0}
+.ch49-layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;margin-top:15px}
+.ch49-left,.ch49-right{min-width:0}
+.ch49-right{border-left:1px solid #c7c8be;padding-left:18px}
+.ch49-controls{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:12px}
+#ch49-lab label{display:block;margin:10px 0}
+#ch49-lab input[type=checkbox]{width:auto;margin-right:8px}
+#ch49-lab select,#ch49-lab textarea,#ch49-lab input[type=text]{font:inherit;background:#fffef9;color:#1f2427;border:1px solid #a4aba9;border-radius:5px;padding:8px;max-width:100%}
+#ch49-lab textarea,#ch49-lab input[type=text]{width:100%}
+#ch49-lab textarea[readonly]{background:#edece4}
+#ch49-lab button,#ch49-lab a,#ch49-finish button,#ch49-finish a{font:inherit;color:#174b8e;background:#eff4fb;border:1px solid #9aabc1;border-radius:6px;padding:8px 11px;margin:5px 7px 5px 0;display:inline-block;cursor:pointer;min-height:40px}
+#ch49-lab button:disabled{opacity:.45;cursor:default}
+#ch49-lab :focus-visible{outline:3px solid #d1741a;outline-offset:2px}
+.ch49-gates{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#ch49-lab .ch49-gates button{margin:0;font-size:14px;padding:8px 3px}
+#ch49-lab .ch49-gates [aria-current=true]{background:#d9e7f8;border-color:#2f6fd0}
+.ch49-science-scroll{overflow-x:auto;overflow-y:visible;max-width:100%;border:1px solid #d5d6cb;background:#fbfaf5;-webkit-overflow-scrolling:touch}
+#ch49-geometry,#ch49-preset-geometry{display:block;width:100%;min-width:780px;height:auto;aspect-ratio:1200/720;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#ch49-boundary-geometry{display:block;width:100%;min-width:780px;height:auto}
+#ch49-boundary-raw{overflow-x:auto}
+#ch49-lab details{border:1px solid #d1d4c9;border-radius:6px;padding:12px;margin:14px 0}
+#ch49-lab summary{cursor:pointer;font-weight:600}
+#ch49-reason-history{background:#edf2e9;padding:12px;border-left:3px solid #1f8a5f;margin:16px 0}
+#ch49-reason-history pre,#ch49-teacher-question-list{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.ch49-table-scroll,#ch49-preset{overflow-x:auto}
+#ch49-lab table{border-collapse:collapse;width:100%;font-size:14px}
+#ch49-lab caption{text-align:left;margin:10px 0;overflow-wrap:anywhere}
+#ch49-lab th,#ch49-lab td{border:1px solid #c7c8be;padding:7px;text-align:left;white-space:nowrap}
+#ch49-lab footer{margin:22px 0;padding-top:14px;border-top:1px solid #c7c8be}
+#ch49-live-status,#ch49-boundary-values{overflow-wrap:anywhere}
+#ch49-help{position:fixed;z-index:100;inset:12% 15%;overflow:auto;background:#fffef9;padding:25px;border:2px solid #2f6fd0;box-shadow:0 0 0 100vmax #0008}
+.ch49-question-condition{display:block;background:#edf2e9;color:#245e45;font-size:20px;line-height:1.5;padding:12px;margin-bottom:12px}
+#ch49-finish{max-height:85vh;overflow:auto}
+@media(max-width:1100px){.ch49-layout{grid-template-columns:1fr}.ch49-right{border-left:0;border-top:1px solid #c7c8be;padding:18px 0}.ch49-gates{grid-template-columns:repeat(7,minmax(85px,1fr));overflow-x:auto}#ch49-lab header{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){#ch49-lab{padding:14px 12px;bottom:78px}#ch49-lab h2{font-size:22px}#ch49-help{inset:7% 5%}.ch49-controls{gap:8px}.ch49-question-condition{font-size:18px}}
+
+/* ui-revision-001: keep the native player above the lab without a full-frame click shield. */
+body.ch49-lab-open{--ch49-player-space:calc(72px + env(safe-area-inset-bottom,0px))}
+body.ch49-lab-open #ch49-lab{bottom:var(--ch49-player-space)}
+body.ch49-lab-open #frame{
+  position:fixed;inset:0;left:0!important;top:0!important;
+  width:100%!important;height:100%!important;transform:none!important;
+  z-index:90;overflow:visible!important;background:transparent;box-shadow:none;border-radius:0;
+  pointer-events:none;cursor:auto!important;
+}
+body.ch49-lab-open #frame > :is(#stage,#ui,.paused-mark,#caption,#cover,#soundNote){display:none!important}
+body.ch49-lab-open #frame #bar{
+  position:fixed;left:0;right:0;top:auto!important;bottom:0!important;
+  width:100%!important;height:var(--ch49-player-space)!important;box-sizing:border-box;
+  transform:none!important;opacity:1!important;pointer-events:auto!important;visibility:visible;
+  z-index:1;display:flex;flex-wrap:nowrap;gap:8px;
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));
+  background:#e9e6dd!important;border-top:1px solid #bfc4ba;border-radius:0;cursor:auto;
+  font:16px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+}
+body.ch49-lab-open #bar #stepName{width:clamp(80px,18vw,240px);font-size:16px}
+body.ch49-lab-open #bar #bHelp{display:grid}
+body.ch49-lab-open #frame #help{
+  position:fixed;inset:0 0 var(--ch49-player-space);width:100%;height:auto;
+  z-index:2;pointer-events:auto;overflow:auto;box-sizing:border-box;padding:24px;
+}
+body.ch49-lab-open #help .help-box{width:min(900px,100%);box-sizing:border-box;padding:24px}
+body.ch49-lab-open #help dl{grid-template-columns:105px 1fr;font-size:17px}
+body.ch49-lab-open #help h2{font-size:25px}
+@media(max-width:700px){
+  body.ch49-lab-open{--ch49-player-space:calc(92px + env(safe-area-inset-bottom,0px))}
+  body.ch49-lab-open #frame #bar{
+    display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:40px 26px;
+    align-items:center;gap:6px 4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));
+  }
+  body.ch49-lab-open #bar .icon{width:100%!important;min-width:0;height:40px!important;box-sizing:border-box}
+  body.ch49-lab-open #bar #segs{grid-column:1/-1;grid-row:2;min-width:0;width:100%;height:26px;margin:0}
+  body.ch49-lab-open #bar #stepName{display:none}
+  body.ch49-lab-open #frame #help{padding:12px}
+  body.ch49-lab-open #help .help-box{padding:18px}
+  body.ch49-lab-open #help .help-cols{grid-template-columns:1fr;gap:18px}
+}
+
+/* Native transport remains visible; decorative pause text must not cover lesson content. */
+#frame > .paused-mark{display:none!important}

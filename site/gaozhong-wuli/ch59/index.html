@@ -1,0 +1,266 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>电磁波的发现及应用</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="ch59.css"><link rel="stylesheet" href="../lib/lesson-workspace.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/lesson-workspace.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 59, label: '第 13.4 节', title: "电磁波的发现及应用", minutes: 40, language: 'zh', next: '../ch60/' };
+const LESSON23 = {
+  "number": 59,
+  "section": "13.4",
+  "title": "电磁波的发现及应用",
+  "subtitle": "调高电磁波频率，会让信号更快到达吗？",
+  "unit": "必修三 · 第十三章 电磁感应与电磁波初步",
+  "icon": "wave",
+  "workedExample": [
+    "真空中，频率 100 MHz 的电磁波沿 600 m 的路径传播。求 λ 和传播时间。",
+    "λ = c/f = (3.0×10⁸)/(1.0×10⁸) = 3.0 m。",
+    "t = 600/(3.0×10⁸) = 2.0 μs。",
+    "频率减半，波长加倍到 6.0 m；同一路径的传播时间仍为 2.0 μs。"
+  ],
+  "methodNarration": "[[s1]]一束一百兆赫的电磁波在真空中沿同一条六百米路径传播。先求它的波长和传播时间。[[s2]]真空光速取每秒三亿米。一百兆赫就是每秒一亿次。光速除以频率，得到波长三米。[[s3]]传播时间用六百米除以每秒三亿米，得到二乘十的负六次方秒，也就是两微秒。[[s4]]若频率从一百兆赫减到五十兆赫，波长就变成六米。真空里的传播速率不变，走完同一条路径仍用两微秒。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "电磁波的发现及应用",
+      "narration": "[[title]]在同一真空路径中，改变发射频率。先预测每秒波峰数、波峰间距和到达时间会怎样变，再把同一段路径换成理想介质，比较传播时间。",
+      "visual": {
+        "type": "custom",
+        "title": "电磁波的发现及应用",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      }
+    },
+    {
+      "id": "origin",
+      "kind": "lesson",
+      "title": "A · 频率与波速",
+      "narration": "[[go]]先比较同一真空中的不同频率。振幅和路径固定，只改变频率。波峰更密，你猜同一个波峰会跑得更快吗？[[combine]]先留下判断和理由，累计三十有效秒后单独保存，再核对固定条件。之后手动选六个条件，自己的估读可以错，原稿会保留。图上纵坐标是场值，不是物体的位移。",
+      "visual": {
+        "type": "custom",
+        "title": "变化的电场与磁场相互激发",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      }
+    },
+    {
+      "id": "speed",
+      "kind": "lesson",
+      "title": "B · 路径与传播时间",
+      "narration": "[[go]]现在频率和振幅固定，只改变路径长度。跟踪同一个波峰几何标记，比较它到不同位置的时间。距离短、更早到达，是速度变小了吗？[[force]]路径为零时，你会怎样解释零时间和速度商？先保留判断，不让程序替你改。这里波列已经存在，标记不是光子或突然开机的第一波前，路径时间也不是网络总延迟。",
+      "visual": {
+        "type": "custom",
+        "title": "波速、波长与频率",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。电磁波频率 2×10⁸ Hz，真空中波速 3×10⁸ m/s，波长多少？",
+      "visual": {
+        "type": "custom",
+        "title": "快速检查",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      },
+      "question": {
+        "id": "c-wave",
+        "type": "blanks",
+        "prompt": "电磁波频率为 2×10⁸ Hz，真空中波速取 3×10⁸ m/s。求波长。",
+        "rows": [
+          {
+            "parts": [
+              "λ = ",
+              {
+                "box": "1.5"
+              },
+              " m"
+            ],
+            "why": "λ=c/f=3×10⁸/(2×10⁸)=1.5 m。",
+            "hint": "波速除以频率。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spectrum",
+      "kind": "lesson",
+      "title": "电磁波谱",
+      "narration": "[[go]]麦克斯韦从电磁规律出发预言电磁波，赫兹的实验随后支持了这一预言。无线电波，包括微波，以及红外线、可见光、紫外线、X射线和伽马射线，都是电磁波。[[combine]]它们有不同应用和特性，不能把频段不同理解为真空传播速度不同。谱段边界不在这里当成绝对分界，也不操作任何实物射线源。",
+      "visual": {
+        "type": "custom",
+        "title": "电磁波谱",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。不同频率的电磁波在真空中传播速度怎样？",
+      "visual": {
+        "type": "custom",
+        "title": "快速检查",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      },
+      "question": {
+        "id": "c-speed",
+        "type": "choice",
+        "prompt": "不同频率的电磁波在真空中传播速度？",
+        "options": [
+          "频率越高速度越大",
+          "频率越高速度越小",
+          "都相同",
+          "都为零"
+        ],
+        "right": 2,
+        "why": "真空中所有电磁波都以光速 c 传播，频率不同导致波长不同，但速度相同。",
+        "wrong": [
+          "频率改变时，真空中的波长和周期可变，但传播速度不因此增大。",
+          "频率越高波长越短，不表示真空中传播速度变小。",
+          "电磁波可在真空中传播，速度不是零。"
+        ]
+      }
+    },
+    {
+      "id": "safety",
+      "kind": "lesson",
+      "title": "电磁波的应用与防护",
+      "narration": "[[go]]电磁波携带能量，本课的条形只表示同一真空中给定的相对场能密度，不是绝对能量、光子个数或人体剂量。[[force]]场在传播，几何标记不是物体；两场同相，不是先后交替追逐。应用与防护要看具体场景，不能凭本动画给出安全阈值，也不要求用光子公式才能继续。",
+      "visual": {
+        "type": "custom",
+        "title": "电磁波的应用与防护",
+        "notes": [
+          "章内过程卡，不提前揭示答案"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "[[w1]]波长、频率和传播速度分别辨清。[[w2]]用不同原记录作证，首猜和修订版本都留下。[[w3]]给定模型的数据加工，不冒充真实通信实验。[[w4]]接下来离屏二十分钟，把图、方程、单位和条件写规范。领取任务单不代表完成，首分也不证明理解。",
+    "points": [
+      "分清频率/波长/传播",
+      "原ID保首猜与修订",
+      "给定模型不冒实测",
+      "离屏20分钟规范表达"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "电磁波频率 5×10⁷ Hz，真空中波速 3×10⁸ m/s，求波长。",
+      "rows": [
+        {
+          "parts": [
+            "λ = ",
+            {
+              "box": "6"
+            },
+            " m"
+          ],
+          "why": "λ=c/f=3×10⁸/(5×10⁷)=6 m。",
+          "hint": "波速除以频率。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "choice",
+      "prompt": "本课沿单一方向传播的理想真空线偏振平面行波，电场 E、磁场 B 与传播方向的关系是？",
+      "options": [
+        "三者平行",
+        "E 与 B 垂直，且都与传播方向垂直",
+        "E 与 B 平行，传播方向任意",
+        "E 和 B 都与传播方向相同"
+      ],
+      "right": 1,
+      "why": "在本课理想真空平面行波中，E 与 B 相互垂直，而且都垂直于传播方向；不是粒子沿波形上下运动。",
+      "wrong": [
+        "本课平面行波的三方向不平行：E与B相互垂直，也都垂直于传播方向。",
+        "E与B不平行，本课给定的场轴相互垂直；不能只说传播方向任意。",
+        "电场和磁场是横向场，都不沿传播方向。"
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "真空中不同频率的电磁波，传播速度？",
+      "options": [
+        "不同",
+        "都相同",
+        "频率越高越大",
+        "频率越高越小"
+      ],
+      "right": 1,
+      "why": "真空中所有电磁波都以光速 c 传播，频率不同导致波长不同，速度相同。",
+      "wrong": [
+        "真空中不同频率的电磁波传播速度相同，波长可不同。",
+        "频率变高不使真空传播速度变大，变化的是波长和周期。",
+        "频率变高不使真空传播速度变小；波长变短不能当成速度变小。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "choice",
+      "prompt": "下列属于电磁波的是？",
+      "options": [
+        "声波",
+        "水波",
+        "可见光",
+        "绳子上的机械波"
+      ],
+      "right": 2,
+      "why": "可见光是电磁波谱的一部分；声波、水波和绳波都是机械波。",
+      "wrong": [
+        "声波依赖物质介质传播，是机械波，不是电磁波。",
+        "水波依赖水等物质介质，是机械波，不是电磁波。",
+        "绳子上的波依赖绳子传播，是机械波，不是电磁波。"
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "关于电磁波安全，下列说法正确的是？",
+      "options": [
+        "所有电磁波都有害",
+        "所有电磁波都无害",
+        "要看频段、强度和暴露时间",
+        "频率越低越要屏蔽"
+      ],
+      "right": 2,
+      "why": "不能把电磁波一概判为有害或无害，影响与频段、强度、暴露时间及具体场景有关；本动画不提供安全剂量或屏蔽阈值。",
+      "wrong": [
+        "不能一概说所有电磁波都有害；需要结合频段、强度、暴露时间和具体场景。",
+        "不能一概说所有电磁波都无害；某些暴露可能造成伤害，须按具体场景规范防护。",
+        "仅凭频率更低不能推出更需要屏蔽；防护还取决于强度、暴露时间和具体设备场景。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先用电波速、波长和频率关系计算，再按频段判断应用和防护。",
+  "finishNarration": "本页保留了首猜、误读、修订和迁移反思，完成认证仍为假。请离开屏幕，用两份十分钟任务单写图、列式、标单位和解释边界，再交教师核查。"
+};
+const BEATS = [
+  ["intro", "电磁波的发现及应用", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ["origin", "变化的电场与磁场相互激发", (m, D) => V23.runBeat(LESSON23, 1, m, D)],
+  ["speed", "波速、波长与频率", (m, D) => V23.runBeat(LESSON23, 2, m, D)],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["spectrum", "电磁波谱", (m, D) => V23.runBeat(LESSON23, 4, m, D)],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["safety", "电磁波的应用与防护", (m, D) => V23.runBeat(LESSON23, 6, m, D)],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+</script><script src="../lib/ch59-lab.js"></script><script src="../lib/ch59-ui.js"></script><script>boot();</script></body></html>

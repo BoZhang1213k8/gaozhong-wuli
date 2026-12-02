@@ -1,0 +1,308 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>功与功率</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/explore.css"><link rel="stylesheet" href="../lib/inquiry.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="../lib/explore.js"></script><script src="../lib/inquiry.js"></script><script src="../lib/ch33-lab.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = {number:33,label:'第 8.1 节',title:'功与功率',minutes:40,guardStep:C33LAB.guardStep,language:'zh',next:'../ch34/'};
+const LESSON23 = {
+  "number": 33,
+  "section": "8.1",
+  "title": "功与功率",
+  "subtitle": "一边推小车一边有阻力，推的人到底做了多少功？",
+  "unit": "必修二 · 第八章 机械能守恒定律",
+  "icon": "curve",
+  "workedExample": [
+    "小车向右走 5 m，用时 2 s。水平推力 10 N，摩擦力 4 N。求推力功、合功及推力的平均功率。",
+    "推力同向，W推 = 50 J；摩擦反向，W摩 = −20 J。",
+    "重力与支持力不做功。各力功相加，合功为 30 J。",
+    "推力的平均功率用推力的功：50 ÷ 2 = 25 W。"
+  ],
+  "methodNarration": "[[s1]]小车向右移动五米，用了两秒。水平恒推力十牛，摩擦力四牛，方向向左。求推力的功、总功和推力的平均功率。[[s2]]先计算每个力。推力跟位移同向，十乘五是正五十焦。摩擦力跟位移反向，四乘五取负号，是负二十焦。[[s3]]重力和支持力都垂直于位移，所以功都为零。正五十和负二十相加，合功就是三十焦。[[s4]]题目问的是推力做功有多快。用它做的五十焦除以两秒，得到二十五瓦。三十焦对应的是各力总功。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "两段匀速观测",
+      "narration": "[[title]]小车往前走，手向前推，摩擦力向后。两支箭头方向相反，它们各做什么功？先把某个力的功和各力的总功分开，再用时间判断做功有多快。",
+      "visual": {
+        "type": "ch33-neutral-intro"
+      }
+    },
+    {
+      "id": "work",
+      "kind": "lesson",
+      "title": "功：力与位移的夹角决定正负",
+      "narration": "[[go]]恒力的功，等于力的大小、实际位移大小和夹角余弦的乘积。只计算力F的功时，要取F沿位移的分力。[[force]]驱动器施加的水平力D是另一外力，它的功须另算。各力的功作代数相加；本例合力为零，加速度为零，所以小车匀速。动能与动能变化只作选读核验，动能定理留到第三十五课正式学习。",
+      "visual": {
+        "type": "ch33-same-source",
+        "renderer": "C33LAB.work",
+        "notes": [
+          "使用本课同源SI模型绘制"
+        ]
+      }
+    },
+    {
+      "id": "graph",
+      "kind": "lesson",
+      "title": "F-x 图像的面积表示功",
+      "narration": "图像的纵轴应是沿位移方向的分力，横轴是实际位移。[[go]]图线与横轴间的代数面积表示这个力的功，横轴下方的面积计负。不能拿力的大小代替沿程分力。[[combine]]平均功率等于一段时间内的功除以这段时间，时间间隔必须大于零；瞬时功率等于力与速度的点积。只有两者同向时，才简写为力乘速度。",
+      "visual": {
+        "type": "ch33-same-source",
+        "renderer": "C33LAB.graph",
+        "notes": [
+          "使用本课同源SI模型绘制"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。用 50 N 的水平力推箱子前进 4 m，推力和位移同向，推力做功多少？",
+      "visual": {
+        "title": "独立作答，保留自己的判断",
+        "notes": [
+          "先读题目中的研究对象",
+          "记录已知量、未知量与单位",
+          "在右侧作答后核对理由"
+        ]
+      },
+      "question": {
+        "id": "c-work",
+        "type": "blanks",
+        "prompt": "用 50 N 的水平力推箱子沿力的方向前进 4 m。求推力做的功。",
+        "rows": [
+          {
+            "parts": [
+              "W = ",
+              {
+                "box": "200"
+              },
+              " J"
+            ],
+            "why": "力与位移同向，cos0=1，W=50×4=200 J。",
+            "hint": "同向时直接用力和位移相乘。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "angle",
+      "kind": "lesson",
+      "title": "夹角与正负功",
+      "narration": "[[go]]恒力与位移夹角小于九十度时，这个力做正功；大于九十度时做负功。[[force]]夹角等于九十度时，沿位移的分力为零，不做功。重力和支持力在本课都与水平位移垂直。小车速度不变来自各外力平衡，不能把F的功直接当成合功。",
+      "visual": {
+        "type": "ch33-same-source",
+        "renderer": "C33LAB.angle",
+        "notes": [
+          "使用本课同源SI模型绘制"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。物体水平运动，竖直向上的支持力对物体做功吗？",
+      "visual": {
+        "title": "独立作答，保留自己的判断",
+        "notes": [
+          "先读题目中的研究对象",
+          "记录已知量、未知量与单位",
+          "在右侧作答后核对理由"
+        ]
+      },
+      "question": {
+        "id": "c-normal",
+        "type": "choice",
+        "prompt": "物体沿水平方向运动，地面对它的支持力竖直向上。支持力对物体做的功是？",
+        "options": [
+          "正功",
+          "负功",
+          "零",
+          "无法判断"
+        ],
+        "right": 2,
+        "why": "支持力与水平位移垂直，夹角为 90°，cos90°=0，所以支持力不做功。",
+        "wrong": [
+          "力和位移垂直，没有正功。",
+          "垂直也不是负功。",
+          "夹角和位移都明确，可以判断。"
+        ]
+      }
+    },
+    {
+      "id": "power",
+      "kind": "lesson",
+      "title": "功率与机械的限度",
+      "narration": "[[go]]平均功率描述一段时间的做功快慢，瞬时功率描述某一时刻。设备的额定功率是标定能力，不等于任何工况下的实际输出。[[combine]]只有实际输出功率恒定，才可以讨论牵引力与速度的相互制约。真实传动和牵引能力有有限范围，不能在低速时外推无限大的牵引力。本实验采用理想匀速约束，不模拟传动、效率或功率上限。",
+      "visual": {
+        "type": "ch33-same-source",
+        "renderer": "C33LAB.power",
+        "notes": [
+          "使用本课同源SI模型绘制"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，恒力功要看实际位移和夹角。[[w2]]第二，沿程分力图像的代数面积，表示这个力的功。[[w3]]第三，逐力求功后代数相加，匀速用力平衡解释。[[w4]]第四，区分平均与瞬时功率，核查时间、方向和实际工况。",
+    "points": [
+      "① 恒力功W_F=F s cosθ",
+      "② Fx-x代数面积对应这个力的功",
+      "③ 逐力求功后代数相加；力平衡解释匀速",
+      "④ 平均P=ΔW/Δt；瞬时P=F·v（分清条件）"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "用 20 N 的力沿水平方向推物体前进 5 m。求做功。",
+      "rows": [
+        {
+          "parts": [
+            "W = ",
+            {
+              "box": "100"
+            },
+            " J"
+          ],
+          "why": "W=Fs=20×5=100 J。",
+          "hint": "同向时直接相乘。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "某力做 300 J 的功，用时 10 s。求平均功率。",
+      "rows": [
+        {
+          "parts": [
+            "P = ",
+            {
+              "box": "30"
+            },
+            " W"
+          ],
+          "why": "P=W/t=300/10=30 W。",
+          "hint": "功率等于功除以时间。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "力与位移夹角为 120° 时，该力做功的正负是？",
+      "options": [
+        "正功",
+        "负功",
+        "零功",
+        "无法判断"
+      ],
+      "right": 1,
+      "why": "120° 大于 90°，cos120°为负，因此力做负功，力在位移方向上的分量与位移方向相反。",
+      "wrong": [
+        "夹角大于 90° 时做负功。",
+        "垂直时才是零功。",
+        "夹角已知，可以判断符号。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "物体受到 50 N 的力，若力与速度同向，速度为 4 m/s，求功率。",
+      "rows": [
+        {
+          "parts": [
+            "P = ",
+            {
+              "box": "200"
+            },
+            " W"
+          ],
+          "why": "力与速度同向时 P=Fv=50×4=200 W。",
+          "hint": "P=Fv 中速度单位用 m/s。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "关于功和功率，下列说法正确的是？",
+      "options": [
+        "做功越多，功率一定越大",
+        "功率越大，做功一定越多",
+        "功率表示做功的快慢",
+        "力与位移垂直时功率一定最大"
+      ],
+      "right": 2,
+      "why": "功率是功与时间的比值，表示做功快慢；做功多少还与时间有关。",
+      "wrong": [
+        "做功多但用时很长时，功率不一定大。",
+        "功率大但时间短时，做功也不一定多。",
+        "力与位移垂直时不做功，功率为零。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先判断力与位移的同向、反向或垂直，再计算功、功率或速度。",
+  "finishNarration": "本节完成。功看力和位移的夹角，功率看做功的快慢。",
+  "book_pages": [
+    74,
+    78
+  ],
+  "inquiry": {
+    "angle": {
+      "control": {
+        "min": 0,
+        "max": 180,
+        "step": 15,
+        "default": 60
+      },
+      "required": [
+        0,
+        60,
+        90,
+        120,
+        180
+      ]
+    },
+    "speed": {
+      "control": {
+        "min": 0,
+        "max": 4,
+        "step": 0.5,
+        "default": 2
+      },
+      "required": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    "paper_minutes": [
+      10,
+      10
+    ],
+    "kinetic_energy": "选读核验；第35课正式学习动能定理，不作本课必经推导门槛",
+    "D1_candidates": "θ90符号临界；v0有限距离任务未达，非两个机械失稳，适用性由验收组判定"
+  }
+};
+const BEATS = [
+ ['intro','两段匀速观测',C33LAB.intro],
+ ['anglelab','探究一：改变施力方向',()=>C33LAB.angleLab.stage(),{dur:1,ask:done=>C33LAB.angleLab.ask(done)}],
+ ['speedlab','探究二：改变匀速设定',()=>C33LAB.speedLab.stage(),{dur:1,ask:done=>C33LAB.speedLab.ask(done)}],
+ ['work','分清各个力的功',C33LAB.work],
+ ['graph','沿程分力的代数面积',C33LAB.graph],
+ ['q1','快速检查',(m,D)=>V23.runBeat(LESSON23,3,m,D),{ask:done=>V23.askBeat(LESSON23,3,done)}],
+ ['angle','夹角与逐力功',C33LAB.angle],
+ ['q2','快速检查',(m,D)=>V23.runBeat(LESSON23,5,m,D),{ask:done=>V23.askBeat(LESSON23,5,done)}],
+ ['power','功率的条件与机械边界',C33LAB.power],
+ ['methodcard','例题精讲',(m,D)=>V23.runMethod(LESSON23,m,D)],
+ ['review','本课条件速查',C33LAB.conditions],
+ ['wrap','本节小结',C33LAB.conditions],
+ ['final1','课后练习',()=>panel(0),{ask:done=>V23.askPractice(LESSON23,done)}],
+ ['finish','本节完成',()=>panel(0),{ask:finishCard}]]
+ .map(([id,title,run,extra])=>({id,title,run,...extra}));
+boot();
+</script></body></html>

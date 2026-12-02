@@ -1,0 +1,61 @@
+/* 第50课局部布局；原生播放器保留。 */
+html, body { height: auto; min-height: 100%; overflow: auto; }
+body { font: 17px/1.65 "PingFang SC", "Microsoft YaHei", sans-serif; padding-bottom: 110px; background: #e9e6dd; color: #1f2427; }
+#frame { position: relative; left: auto; top: auto; width: 100%; height: 0; transform: none; overflow: visible; border-radius: 0; box-shadow: none; }
+#stage, #ui { display: none; }
+body.ch50-quiz #frame { width: min(100%, 1200px); height: min(70vw, 675px); margin: 0 auto; overflow: hidden; }
+body.ch50-quiz #stage, body.ch50-quiz #ui { display: block; transform: scale(var(--ch50-quiz-scale, .75)); transform-origin: top left; }
+.paused-mark { display: none !important; }
+#bar, :root.full #bar { position: fixed !important; left: 0; top: auto; bottom: 0; z-index: 100; width: 100%; height: auto; min-height: 64px; padding: 9px 14px; transform: none !important; opacity: 1 !important; pointer-events: auto !important; flex-wrap: wrap; background: #fbfaf5; border-top: 1px solid #b8bbb4; }
+#bHelp { display: grid !important; }
+#bar .step { font-size: 13px; width: 180px; }
+#bar .icon { min-width: 40px; min-height: 40px; }
+#bar .segs { min-width: 110px; }
+#help { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 300; font-size: 20px; }
+#cover { position: fixed; inset: 0; width: 100%; height: calc(100vh - 80px); z-index: 150; background: #fbfaf5f5; }
+#cover .cover-t { max-width: 90vw; font-size: clamp(30px, 5vw, 64px); }
+#cover small { font-size: 16px; }
+#caption { position: fixed; bottom: 84px; left: 5%; width: 90%; z-index: 110; font-size: 18px; }
+#soundNote { position: fixed; top: 0; left: 5%; z-index: 200; }
+#ch50-app { max-width: 1680px; margin: 24px auto; padding: 0 24px; }
+#ch50-app * { box-sizing: border-box; }
+#ch50-app h1 { font-size: clamp(26px, 3vw, 42px); line-height: 1.25; margin: 6px 0 16px; }
+#ch50-app h2 { font-size: 23px; margin: 0 0 12px; }
+#ch50-app h3 { font-size: 19px; margin: 16px 0 8px; }
+#ch50-app p { margin: 8px 0 14px; }
+.ch50-kicker { letter-spacing: .12em; color: #1f8a5f; font-size: 13px; font-weight: 700; }
+.ch50-top, .ch50-toolbar, .ch50-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ch50-top { justify-content: space-between; margin-bottom: 16px; }
+.ch50-card { padding: 22px; border: 1px solid #d2d2c8; border-radius: 16px; background: #fbfaf5; }
+.ch50-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 18px; align-items: start; }
+.ch50-science { min-width: 0; }
+.ch50-scroll { overflow-x: auto; margin-top: 14px; }
+#ch50-geometry { display: block; width: 100%; min-width: 780px; height: auto; background: #fffef9; }
+#ch50-geometry text, .ch50-special-svg text { fill: #1f2427; font: 17px "PingFang SC", sans-serif; }
+#ch50-app button, #ch50-app select, #ch50-app input, #ch50-app textarea { font: inherit; }
+#ch50-app button, #ch50-app .ch50-link { display: inline-block; padding: 9px 15px; border-radius: 9px; border: 1px solid #b9c4ba; background: #fffef9; color: #1f2427; text-decoration: none; min-height: 44px; }
+#ch50-app button.ch50-primary { background: #255d4b; color: white; border-color: #255d4b; }
+#ch50-app button:disabled { opacity: .45; cursor: default; }
+#ch50-app select, #ch50-app input[type=number], #ch50-app input[type=text], #ch50-app textarea { width: 100%; border: 1px solid #b1b9b3; border-radius: 7px; padding: 9px; background: white; color: #1f2427; }
+#ch50-app textarea { min-height: 100px; resize: vertical; }
+#ch50-app label { display: block; margin: 10px 0; }
+#ch50-app select { width: auto; min-width: 115px; }
+#ch50-app details { border-top: 1px solid #d2d2c8; margin-top: 16px; padding-top: 10px; }
+#ch50-app summary { cursor: pointer; }
+.ch50-muted { color: #62695f; font-size: 14px; }
+.ch50-note { border-left: 4px solid #2f6fd0; padding: 8px 14px; background: #edf3f7; }
+.ch50-gates { list-style: none; padding: 0; margin: 0 0 16px; display: flex; gap: 4px; flex-wrap: wrap; }
+.ch50-gates li { border: 1px solid #bfc5bd; padding: 3px 7px; border-radius: 5px; font-size: 12px; }
+.ch50-gates li.ch50-pass { background: #e0efe5; border-color: #78a88d; }
+#ch50-app table { border-collapse: collapse; width: 100%; font-size: 14px; white-space: nowrap; }
+#ch50-app th, #ch50-app td { border-bottom: 1px solid #d4d7ce; padding: 7px 10px; text-align: right; }
+#ch50-app th:first-child, #ch50-app td:first-child { text-align: left; }
+#ch50-status { color: #255d4b; min-height: 28px; }
+#ch50-timer { font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 700; }
+.ch50-special-svg { width: 100%; min-width: 900px; background: #fffef9; }
+.ch50-media-copy { max-width: 860px; font-size: 21px; line-height: 1.9; }
+#ch50-teacher-panel { margin-bottom: 16px; }
+.ch50-warning { color: #a44828; }
+[hidden] { display: none !important; }
+@media(max-width: 1050px) { .ch50-layout { grid-template-columns: 1fr; } #ch50-app { padding: 0 12px; } #bar .step { display: none; } }
+@media print { #bar, #frame, .ch50-toolbar, #ch50-teacher-panel { display: none !important; } body { background: white; padding: 0; } .ch50-card { break-inside: avoid; } }

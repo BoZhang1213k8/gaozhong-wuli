@@ -1,0 +1,281 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>磁场 磁感线</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="ch56.css"><link rel="stylesheet" href="../lib/lesson-workspace.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/lesson-workspace.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 56, label: '第 13.1 节', title: "磁场 磁感线", minutes: 40, language: 'zh', next: '../ch57/' };
+const LESSON23 = {
+  "number": 56,
+  "section": "13.1",
+  "title": "磁场 磁感线",
+  "subtitle": "小磁针为什么偏转？有两个磁场时，它听谁的？",
+  "unit": "必修三 · 第十三章 电磁感应与电磁波初步",
+  "icon": "wave",
+  "workedExample": [
+    "P 点的导线分场向东 30 μT，背景分场向西 20 μT。求 P 点合场。",
+    "两分场在同一条直线上。取东为正，记为 +30 和 −20 μT。",
+    "B合 = +30 − 20 = +10 μT。小磁针北极稳定后指向东。",
+    "若背景改为向西 30 μT，合场为零，两个分场仍各自存在。"
+  ],
+  "methodNarration": "[[s1]]观察点 P 处，已用安培定则和给定数据得到直导线的分场，向东三十微特。另有一个向西二十微特的背景场。求合磁场。[[s2]]导线场和背景场都作用在同一个点，方向正好相反。取向东为正，分别写成正三十和负二十微特。[[s3]]两个场带符号相加，得到正十微特。所以合场向东，支点固定的小磁针在这个理想模型里，北极稳定后指向东。[[s4]]把背景增强到向西三十微特，两场等大反向，合场是零。这时只凭这两个场不能给磁针定一个方向。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "磁场 磁感线",
+      "narration": "[[title]]直导线通电以后，旁边的小磁针转了一个方向。磁针指向的是电流方向，还是这个点的磁场方向？再给同一个点加上背景磁场，比较两支箭头怎样合成。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "field",
+      "kind": "lesson",
+      "title": "A · 先辨磁针方向",
+      "narration": "[[go]]导线垂直穿过纸面，观察点固定在导线上方，小磁针支点也固定。[[force]]只改变电流，先猜磁针稳定时朝哪，会不会沿圆形磁感线绕线跑。听完先留下判断和理由，再看给定校准的结果。",
+      "visual": {
+        "type": "magnetic",
+        "mode": "field",
+        "title": "磁体外部磁感线由 N 极到 S 极",
+        "notes": [
+          "小磁针 N 极指磁场方向",
+          "外部磁感线 N→S",
+          "内部磁感线 S→N",
+          "磁感线越密磁场越强",
+          "磁感线不相交"
+        ]
+      }
+    },
+    {
+      "id": "current",
+      "kind": "lesson",
+      "title": "电流也能产生磁场",
+      "narration": "[[go]]奥斯特实验说明，电流周围存在磁场。直线电流周围的磁感线是闭合同心圆。[[combine]]右手拇指指向电流，四指弯曲方向就是磁感线方向。电流向纸外，从纸外看就是逆时针；圆形线不是磁针的运动轨迹。",
+      "visual": {
+        "type": "magnetic",
+        "mode": "field",
+        "title": "通电导线周围存在磁场",
+        "notes": [
+          "奥斯特实验",
+          "电流产生磁场",
+          "直线电流磁感线为同心圆",
+          "右手螺旋定则判断方向",
+          "电流反向，磁场反向"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。磁体外部磁感线的方向是怎样的？",
+      "visual": {
+        "title": "快速检查 · 独立作答",
+        "notes": [
+          "先作答，不提前揭示答案"
+        ]
+      },
+      "question": {
+        "id": "c-lines",
+        "type": "choice",
+        "prompt": "磁体外部磁感线的方向是？",
+        "options": [
+          "从 S 极到 N 极",
+          "从 N 极到 S 极",
+          "从任意方向出发",
+          "没有方向"
+        ],
+        "right": 1,
+        "why": "磁体外部磁感线从 N 极指向 S 极，内部从 S 极指向 N 极，形成闭合曲线。",
+        "wrong": [
+          "内部才是 S→N。",
+          "外部是 N→S。",
+          "磁感线有方向。"
+        ]
+      }
+    },
+    {
+      "id": "earth",
+      "kind": "lesson",
+      "title": "B · 人工背景与合场",
+      "narration": "[[go]]真实地磁场会影响指南针，但下面不测当地地磁。我们人工给定一个向右的均匀背景，观察点和背景保持不变，只改电流。[[force]]先猜断电是否一定无场，合场为零是否表示两个场源都消失。",
+      "visual": {
+        "type": "magnetic",
+        "mode": "field",
+        "title": "地磁场与指南针",
+        "notes": [
+          "地球周围存在磁场",
+          "小磁针 N 极指北",
+          "地理北极附近是地磁 S 极附近",
+          "地磁两极与地理两极不重合",
+          "存在磁偏角"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。两条磁感线能不能相交？",
+      "visual": {
+        "title": "快速检查 · 独立作答",
+        "notes": [
+          "先作答，不提前揭示答案"
+        ]
+      },
+      "question": {
+        "id": "c-cross",
+        "type": "choice",
+        "prompt": "关于磁感线，下列说法正确的是？",
+        "options": [
+          "可以相交",
+          "不能相交",
+          "一定是直线",
+          "只存在于磁体内部"
+        ],
+        "right": 1,
+        "why": "非零磁场处方向唯一，磁感线不相交；合场为零处方向无定义，不是多方向相交。",
+        "wrong": [
+          "非零场处不能有两个不同方向；零场方向无定义。",
+          "磁感线可以是曲线，不一定是直线。",
+          "磁体内部和外部都可用磁感线描述。"
+        ]
+      }
+    },
+    {
+      "id": "strength",
+      "kind": "lesson",
+      "title": "用磁感线判断强弱",
+      "narration": "[[go]]磁感线是假想的描述线，不是实际存在的细线，也不是小磁针的运动轨迹。[[combine]]在相同作图约定下，用疏密表示强弱，不能多画几条就说真实磁场变大。本课用统一箭长尺和给定数值比较大小；零场方向无定义。",
+      "visual": {
+        "type": "magnetic",
+        "mode": "field",
+        "title": "磁感线密度表示磁场强弱",
+        "notes": [
+          "密处磁场强",
+          "疏处磁场弱",
+          "磁感线是假想曲线",
+          "不是电荷运动轨迹",
+          "小磁针不沿磁感线运动"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "[[w1]]保留首猜、误读和修订，不用改答案抹掉错误。[[w2]]用安培定则辨认直线电流周围的圆周方向。[[w3]]断电仍可有背景场，两分场非零也能抵消。[[w4]]回到纸笔，画方向，写带符号的合成方程与零场判据，把想通落实为写对。",
+    "points": [
+      "保留首猜和修订",
+      "安培定则辨方向",
+      "两非零分场可抵消",
+      "离屏写合成式与判据"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "choice",
+      "prompt": "磁体外部磁感线方向是？",
+      "options": [
+        "S→N",
+        "N→S",
+        "无方向",
+        "从中心向外"
+      ],
+      "right": 1,
+      "why": "磁体外部磁感线从 N 极出发指向 S 极。",
+      "wrong": [
+        "内部才是 S→N。",
+        "外部方向是 N→S。",
+        "外部磁感线从N极出发指向S极，不是从磁体中心向四周径向发散。"
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "choice",
+      "prompt": "关于磁感线，下列说法正确的是？",
+      "options": [
+        "是实际存在的线",
+        "越密磁场越强",
+        "可以相交",
+        "就是电荷运动轨迹"
+      ],
+      "right": 1,
+      "why": "磁感线是假想曲线，越密表示磁场越强；磁感线不相交，也不是电荷运动轨迹。",
+      "wrong": [
+        "磁感线是假想的。",
+        "密度表示强弱。",
+        "非零磁场处方向唯一；零场无定义方向，不是磁感线相交。",
+        "轨迹取决于运动条件。"
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "奥斯特实验说明？",
+      "options": [
+        "磁体产生电流",
+        "电流周围存在磁场",
+        "电荷不受磁场作用",
+        "磁感线不存在"
+      ],
+      "right": 1,
+      "why": "通电导线使附近小磁针偏转，说明电流周围存在磁场。",
+      "wrong": [
+        "奥斯特实验说明电流产生磁场。",
+        "电荷在磁场中可能受力。",
+        "磁感线是描述工具。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "choice",
+      "prompt": "在非零磁场中，小磁针稳定平衡时N极所指方向表示？",
+      "options": [
+        "电场方向",
+        "该点磁场方向",
+        "电流方向",
+        "重力方向"
+      ],
+      "right": 1,
+      "why": "在非零磁场中，小磁针稳定平衡时N极指向该点磁场方向；零场不指定指向。",
+      "wrong": [
+        "磁针N极指向不是电场方向。",
+        "电流方向与周围磁场方向不能混同。",
+        "重力方向由地球引力确定，不是磁针稳定N极所指的磁场方向。"
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "用等效条形磁体模型描述地球磁场时，地理北极附近相当于哪种磁极？",
+      "options": [
+        "N 极",
+        "S 极",
+        "无磁极",
+        "两个 N 极"
+      ],
+      "right": 1,
+      "why": "用等效条形磁体模型描述时，地理北极附近相当于S极；实际地磁场不是理想条形磁体，也不与地理轴完全重合。",
+      "wrong": [
+        "小磁针 N 极会被地磁 S 极吸引。",
+        "地磁极附近有磁场。",
+        "地磁不会出现两个 N 极。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先判断磁感线方向，再用小磁针和电流的磁场解释现象。",
+  "finishNarration": "两核的过程记录可以带走，但保存和领取不等于已经理解。请在同一节课完成两份十分钟纸笔单，画方向、写合成式和零场判据，交由教师检查。及时下载原始记录，关页后本页内存会丢失。"
+};
+const BEATS = [
+  ["intro", "磁场 磁感线", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ["field", "磁场方向与磁感线", (m, D) => V23.runBeat(LESSON23, 1, m, D)],
+  ["current", "电流也能产生磁场", (m, D) => V23.runBeat(LESSON23, 2, m, D)],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["earth", "地磁场与指南针", (m, D) => V23.runBeat(LESSON23, 4, m, D)],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["strength", "用磁感线判断强弱", (m, D) => V23.runBeat(LESSON23, 6, m, D)],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+</script><script src="../lib/ch56-lab.js"></script><script src="../lib/ch56-ui.js"></script><script>boot();</script></body></html>

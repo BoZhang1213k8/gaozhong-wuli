@@ -1,0 +1,16 @@
+.c22-lab { overflow-y: auto; overscroll-behavior: contain; }
+.c22-lab [hidden] { display: none !important; }
+.c22-lab .c22-field { display: flex; gap: 10px; align-items: center; margin: 8px 0; font-size: 18px; }
+.c22-lab select, .c22-lab textarea, .c22-lab input[type="number"] { font: inherit; color: var(--chalk); background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; padding: 6px; }
+.c22-lab textarea { display: block; resize: vertical; width: 100%; box-sizing: border-box; margin: 6px 0; min-height: 48px; }
+.c22-lab input[type="range"] { flex: 1; min-width: 70px; accent-color: var(--quiz); touch-action: none; }
+.c22-lab output { min-width: 75px; }
+.c22-lab fieldset { border: 1px solid var(--edge); border-radius: 10px; margin: 10px 0; padding: 10px; font-size: 18px; }
+.c22-lab legend { color: var(--chalk); font-weight: 600; }
+.c22-lab .c22-predict > label { display: inline-flex; gap: 4px; align-items: center; margin: 4px 12px 4px 0; min-height: 36px; }
+.c22-lab .c22-table { width: 100%; border-collapse: collapse; font-size: 17px; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.c22-lab th, .c22-lab td { text-align: left; border-bottom: 1px solid var(--edge); padding: 5px 4px; }
+.c22-lab .c22-answer, .c22-lab [data-role="feedback"] { font-size: 18px; line-height: 1.45; }
+.c22-lab .c22-answer label { display: block; margin: 8px 0; }
+.c22-lab input[type="number"] { width: 100px; }
+.c22-lab .ex-task > label { display: flex; align-items: center; min-height: 36px; }

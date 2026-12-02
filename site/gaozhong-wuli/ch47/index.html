@@ -1,0 +1,335 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第47课 · 电源和电流</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/ch47-lab.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="audio/zh/timings.js"></script><script src="../lib/ch47-lab.js"></script><script>
+'use strict';
+const CHAPTER={number:47,label:'第11.1节',title:'电源和电流',minutes:20,language:'zh',next:'../ch48/',guardStep:i=>Ch47UI.guardStep(i)};
+const LESSON23={
+  "number": 47,
+  "section": "11.1",
+  "title": "电源和电流",
+  "subtitle": "灯能一直亮，维持电流的电源做了什么？",
+  "unit": "必修三 · 第十一章 电路及其应用",
+  "icon": "electric",
+  "workedExample": [
+    "金属导线上，2 s 内有电荷量大小为 6 C 的电子向左通过截面。求电流大小和方向。",
+    "电流看单位时间通过截面的电荷量：I = 6 ÷ 2 = 3 A。",
+    "电子带负电，向左运动；约定电流方向向右。",
+    "换另一个截面，稳态单支路的电流仍相同。"
+  ],
+  "methodNarration": "[[s1]]一个金属导线中的电流恒定。两秒内，向左通过所选截面的电子总电荷量大小是六库。求电流大小和方向。[[s2]]用六库除以两秒，电流大小是三安。也就是每秒通过这个截面的电荷量大小为三库。[[s3]]再判方向。约定电流方向是正电荷定向运动的方向，在金属里与电子的定向运动方向相反，所以向右。[[s4]]如果仍在同一条不分支的稳态导线上，换一个截面，单位时间通过的净电荷量仍一样。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "电源和电流",
+      "narration": "[[title]]闭合电路以后，先盯住导线的一处横截面，数一段时间有多少净电荷通过。再看导线里的电子运动方向和约定电流方向。最后把电源放回回路，理解它怎样维持两端的电势差。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "definition",
+      "kind": "lesson",
+      "title": "电流：单位时间通过截面的电荷量",
+      "narration": "[[go]]一段时间内通过截面的电荷量除以这段时间，得到区间平均电流。只有在恒流段，电流才处处等于这个比值，才能直接用电荷量等于电流乘时间。[[combine]]电流是标量，方向按正电荷定向移动的方向规定。金属中电子带负电，平均漂移方向与电流方向相反。微观公式计算电流大小时，单个电荷量用正的大小；电子用正的元电荷，不把负号代成负的电流大小。",
+      "visual": {
+        "type": "circuit",
+        "mode": "source",
+        "title": "电流方向与电子移动方向",
+        "formula": "I = q/t",
+        "notes": [
+          "I = q/t",
+          "电流是标量",
+          "正电荷定向移动方向为电流方向",
+          "金属中电子移动方向与电流相反",
+          "横截面和时间要对应"
+        ]
+      }
+    },
+    {
+      "id": "source",
+      "kind": "lesson",
+      "title": "电源维持电势差",
+      "narration": "[[go]]接下来研究理想电池和受控恒流负载。电压给定为六伏，容量两安时，也就是七千二百库仑，观察七千二百秒。唯一改变的是负载要求的电流。[[force]]容量是能向外电路输送的电荷量预算，也对应能量预算，不是自由电子的库存。先预测电流图和通过电荷量图怎样变化，再用完整过程检验。这里不模拟电池化学，也不模拟接通时的电磁建立过程。",
+      "visual": {
+        "type": "circuit",
+        "mode": "source",
+        "title": "电源维持电路两端的电势差",
+        "formula": "非静电力做功 → 电能",
+        "notes": [
+          "电源不创造电子",
+          "电源维持电势差",
+          "非静电力做功",
+          "其他能转化为电能",
+          "外电路形成持续电流"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。2 s 内通过某截面的电荷量为 6 C，电流多大？",
+      "visual": {
+        "title": "用 I=q/t",
+        "notes": [
+          "q 用 C",
+          "t 用 s",
+          "I 单位 A"
+        ],
+        "formula": "I = 6 / 2"
+      },
+      "question": {
+        "id": "c-current",
+        "type": "blanks",
+        "prompt": "2 s 内通过导体横截面的电荷量为 6 C。求电流大小。",
+        "rows": [
+          {
+            "parts": [
+              "I = ",
+              {
+                "box": "3"
+              },
+              " A"
+            ],
+            "why": "I=q/t=6/2=3 A。",
+            "hint": "电荷量除以时间。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "micro",
+      "kind": "lesson",
+      "title": "电流的微观表达",
+      "narration": "[[go]]第二个模型保持材料、温度和平均散射统计不变，给定稳态电场与电子的平均漂移速度，只改变整个匀质导体的截面积。图中的轨迹是统计平均轨迹，不是单个电子的热运动。[[combine]]先预测截面变化对通过电荷量和平均漂移的影响，再比较。没有导体截面时，微观量不适用，不能把缺失画成零。电流方向按正电荷定义；观察时请分别检查电场力、平均碰撞力和合力。",
+      "visual": {
+        "type": "circuit",
+        "mode": "source",
+        "title": "I = nqSv",
+        "formula": "I = nqSv",
+        "notes": [
+          "n：载流子数密度",
+          "q：单个载流子电荷量",
+          "v：定向移动速度",
+          "S：横截面积",
+          "热运动不等于定向移动"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。金属导体中自由电子带负电，电子定向移动方向与电流方向有什么关系？",
+      "visual": {
+        "title": "电流方向按正电荷规定",
+        "notes": [
+          "电子带负电",
+          "电流方向与电子移动方向相反",
+          "电流方向是人为规定"
+        ],
+        "formula": "I方向 ⇄ e移动方向"
+      },
+      "question": {
+        "id": "c-direction",
+        "type": "choice",
+        "prompt": "金属导体中，自由电子定向移动的方向与电流方向的关系是？",
+        "options": [
+          "相同",
+          "相反",
+          "垂直",
+          "没有关系"
+        ],
+        "right": 1,
+        "why": "电流方向规定为正电荷定向移动方向；自由电子带负电，其定向移动方向与电流方向相反。",
+        "wrong": [
+          "正电荷才与电流方向相同。",
+          "电子带负电，方向相反。",
+          "两者在同一直线上，方向关系明确。"
+        ]
+      }
+    },
+    {
+      "id": "constant",
+      "kind": "lesson",
+      "title": "恒定电流",
+      "narration": "[[go]]如果电流方向不随时间改变、大小也不随时间改变，就叫恒定电流。[[force]]恒定电流并不意味着电荷静止，也不意味着电子速度恒为某一个很大值。它表示单位时间内通过任一截面的电荷量保持恒定。实际电路达到稳定状态后，可以近似看作恒定电流。",
+      "visual": {
+        "type": "circuit",
+        "mode": "source",
+        "title": "恒定电流：方向大小不随时间变",
+        "formula": "q = It",
+        "notes": [
+          "方向不随时间改变",
+          "大小不随时间改变",
+          "电荷仍在定向移动",
+          "q=It 可求一段时间内通过的电荷量",
+          "稳定状态可近似为恒定电流"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，电流 I=q/t，表示单位时间通过截面的电荷量。[[w2]]第二，电流方向规定为正电荷定向移动方向，金属中电子移动方向相反。[[w3]]第三，电源维持电势差，把其他形式的能转化为电能。[[w4]]第四，恒定电流的方向和大小都不随时间改变。",
+    "points": [
+      "① I = q/t",
+      "② 电流方向看正电荷",
+      "③ 电源维持电势差",
+      "④ 恒定电流方向大小不变"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "5 s 内通过截面的电荷量为 20 C，求电流。",
+      "rows": [
+        {
+          "parts": [
+            "I = ",
+            {
+              "box": "4"
+            },
+            " A"
+          ],
+          "why": "I=q/t=20/5=4 A。",
+          "hint": "用 I=q/t。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "电流为 2 A，通电 10 s，通过截面的电荷量是多少？",
+      "rows": [
+        {
+          "parts": [
+            "q = ",
+            {
+              "box": "20"
+            },
+            " C"
+          ],
+          "why": "q=It=2×10=20 C。",
+          "hint": "把 I=q/t 变形。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "关于电流方向，正确的是？",
+      "options": [
+        "规定自由电子移动方向为电流方向",
+        "规定正电荷定向移动方向为电流方向",
+        "电流方向与电荷移动无关",
+        "电流方向随电源颜色改变"
+      ],
+      "right": 1,
+      "why": "习惯上规定正电荷定向移动方向为电流方向；金属中自由电子带负电，移动方向与电流相反。",
+      "wrong": [
+        "电子移动方向与电流相反。",
+        "这是电流方向的约定。",
+        "电流方向由电荷移动和电路决定。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "choice",
+      "prompt": "电源在电路中的主要作用是？",
+      "options": [
+        "创造自由电子",
+        "维持导体两端电势差，提供持续电流",
+        "让电子停止运动",
+        "增加导体质量"
+      ],
+      "right": 1,
+      "why": "电源通过非静电力做功维持电势差，使外电路形成持续电流，并不是创造电子。",
+      "wrong": [
+        "导体本身已有自由电子。",
+        "维持电势差是电源作用。",
+        "电源使电荷定向移动，不是停止。"
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "恒定电流是指？",
+      "options": [
+        "电子静止",
+        "电流方向不变而大小可以任意变化",
+        "电流方向、大小都不随时间改变",
+        "电流只流一瞬间"
+      ],
+      "right": 2,
+      "why": "恒定电流的方向和大小都不随时间改变，但电荷仍在定向移动。",
+      "wrong": [
+        "恒定电流仍有电荷移动。",
+        "大小也必须不随时间改变。",
+        "持续电流需要持续的电势差。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先区分电荷量与电流，再判断方向和电源作用。",
+  "finishNarration": "本节材料已浏览。请保存完整试次、第一次预测、修订与迁移记录，并完成两段各十分钟的纸笔任务。页面领取与非空理由不代表理解已经核验，教学成效仍待教师和正式验收组核查。",
+  "narration_all": {
+    "intro": "[[title]]闭合电路以后，先盯住导线的一处横截面，数一段时间有多少净电荷通过。再看导线里的电子运动方向和约定电流方向。最后把电源放回回路，理解它怎样维持两端的电势差。",
+    "definition": "[[go]]一段时间内通过截面的电荷量除以这段时间，得到区间平均电流。只有在恒流段，电流才处处等于这个比值，才能直接用电荷量等于电流乘时间。[[combine]]电流是标量，方向按正电荷定向移动的方向规定。金属中电子带负电，平均漂移方向与电流方向相反。微观公式计算电流大小时，单个电荷量用正的大小；电子用正的元电荷，不把负号代成负的电流大小。",
+    "source": "[[go]]接下来研究理想电池和受控恒流负载。电压给定为六伏，容量两安时，也就是七千二百库仑，观察七千二百秒。唯一改变的是负载要求的电流。[[force]]容量是能向外电路输送的电荷量预算，也对应能量预算，不是自由电子的库存。先预测电流图和通过电荷量图怎样变化，再用完整过程检验。这里不模拟电池化学，也不模拟接通时的电磁建立过程。",
+    "q1": "小测。2 s 内通过某截面的电荷量为 6 C，电流多大？",
+    "micro": "[[go]]第二个模型保持材料、温度和平均散射统计不变，给定稳态电场与电子的平均漂移速度，只改变整个匀质导体的截面积。图中的轨迹是统计平均轨迹，不是单个电子的热运动。[[combine]]先预测截面变化对通过电荷量和平均漂移的影响，再比较。没有导体截面时，微观量不适用，不能把缺失画成零。电流方向按正电荷定义；观察时请分别检查电场力、平均碰撞力和合力。",
+    "q2": "小测。金属导体中自由电子带负电，电子定向移动方向与电流方向有什么关系？",
+    "constant": "[[go]]如果电流方向不随时间改变、大小也不随时间改变，就叫恒定电流。[[force]]恒定电流并不意味着电荷静止，也不意味着电子速度恒为某一个很大值。它表示单位时间内通过任一截面的电荷量保持恒定。实际电路达到稳定状态后，可以近似看作恒定电流。",
+    "methodcard": "[[s1]]一个金属导线中的电流恒定。两秒内，向左通过所选截面的电子总电荷量大小是六库。求电流大小和方向。[[s2]]用六库除以两秒，电流大小是三安。也就是每秒通过这个截面的电荷量大小为三库。[[s3]]再判方向。约定电流方向是正电荷定向运动的方向，在金属里与电子的定向运动方向相反，所以向右。[[s4]]如果仍在同一条不分支的稳态导线上，换一个截面，单位时间通过的净电荷量仍一样。",
+    "review": "用本节的四个问题复查。[[r1]]零负载时，电压和电流是否必须同时为零？[[r2]]容量截止后，电流图与电荷量图的连接方式有何不同？[[r3]]截面增大时，更多载流子通过与单个电子平均漂移加快是一回事吗？[[r4]]电子平均漂移稳定，能否据此说电场力为零？回到自己的完整试次找证据，保留原预测与两次修订，再说明模型不适用的边界。",
+    "wrap": "收成四点。[[w1]]第一，电流 I=q/t，表示单位时间通过截面的电荷量。[[w2]]第二，电流方向规定为正电荷定向移动方向，金属中电子移动方向相反。[[w3]]第三，电源维持电势差，把其他形式的能转化为电能。[[w4]]第四，恒定电流的方向和大小都不随时间改变。",
+    "final1": "完成五道原创练习。先区分电荷量与电流，再判断方向和电源作用。",
+    "finish": "本节材料已浏览。请保存完整试次、第一次预测、修订与迁移记录，并完成两段各十分钟的纸笔任务。页面领取与非空理由不代表理解已经核验，教学成效仍待教师和正式验收组核查。"
+  },
+  "book_pages": [
+    53,
+    56
+  ],
+  "pdf_pages": [
+    57,
+    60
+  ],
+  "interaction47": {
+    "kernel": "../lib/ch47-lab.js",
+    "scope": "physics-contract.md",
+    "gates_per_mode": [
+      "prediction",
+      "conditions",
+      "six-complete-trials",
+      "reconstruct-one",
+      "reconstruct-two",
+      "transfer",
+      "paper-claim"
+    ],
+    "screen_design_minutes": [
+      15,
+      20
+    ],
+    "paper_minutes_per_mode": 10,
+    "causalVerified": false,
+    "completionVerified": false,
+    "teachingGrade": null,
+    "modelGenerated": true
+  }
+};
+const BEATS=[
+  {id:"intro",title:"从持续电流到两条证据链",run:(m,D)=>Ch47Media.run('intro',m,D,LESSON23)},
+  {id:"definition",title:"平均电流与恒流段",run:(m,D)=>Ch47Media.run('definition',m,D,LESSON23)},
+  {id:"source",title:"A 容量预算",run:(m,D)=>Ch47Media.run('source',m,D,LESSON23),ask:done=>Ch47UI.mount('capacity',done)},
+  {id:"q1",title:"快速检查",run:(m,D)=>Ch47Media.run('q1',m,D,LESSON23),ask:done=>V23.askBeat(LESSON23,3,done)},
+  {id:"micro",title:"B 截面与平均漂移",run:(m,D)=>Ch47Media.run('micro',m,D,LESSON23),ask:done=>Ch47UI.mount('section',done)},
+  {id:"q2",title:"快速检查",run:(m,D)=>Ch47Media.run('q2',m,D,LESSON23),ask:done=>V23.askBeat(LESSON23,5,done)},
+  {id:"constant",title:"恒定电流",run:(m,D)=>Ch47Media.run('constant',m,D,LESSON23)},
+  {id:"methodcard",title:"例题精讲",run:(m,D)=>Ch47Media.run('methodcard',m,D,LESSON23)},
+  {id:"review",title:"本课速查",run:(m,D)=>Ch47Media.run('review',m,D,LESSON23)},
+  {id:"wrap",title:"本节小结",run:(m,D)=>Ch47Media.run('wrap',m,D,LESSON23)},
+  {id:"final1",title:"课后练习",run:(m,D)=>Ch47Media.run('final1',m,D,LESSON23),ask:done=>V23.askPractice(LESSON23,done)},
+  {id:"finish",title:"保存记录与纸笔",run:(m,D)=>Ch47Media.run('finish',m,D,LESSON23),ask:()=>Ch47Media.finish()}
+];
+boot();
+</script></body></html>

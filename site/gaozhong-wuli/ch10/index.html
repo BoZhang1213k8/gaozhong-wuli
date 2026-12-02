@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>摩擦力</title><link rel="stylesheet" href="../lib/engine.css"><style>
+.c10-explore { font-size: 20px; }
+.c10-explore .c10-kicker { margin: 0 0 6px; color: var(--quiz); font-size: 20px; font-weight: 700; }
+.c10-explore .c10-q { margin: 0 0 10px; font-size: 23px; line-height: 1.35; }
+.c10-explore .c10-hint { margin: 4px 0 0; color: var(--dim); font-size: 18px; }
+.c10-explore .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.c10-explore .opt { min-height: 44px; padding: 6px 14px; font-size: 19px; text-align: start; border-radius: 12px; }
+.c10-explore .c10-controls { margin-top: 14px; border-top: 1px solid var(--edge); padding-top: 12px; }
+.c10-explore .c10-range { display: grid; grid-template-columns: auto minmax(90px, 1fr) auto; gap: 10px; align-items: center; font-size: 19px; }
+.c10-explore .c10-range input { width: 100%; accent-color: var(--quiz); }
+.c10-explore .c10-readout { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--chalk) 7%, transparent); font: 20px/1.5 var(--math-font, "STIX Two Text", "Cambria Math", Georgia, serif); }
+.c10-explore .c10-state { margin-top: 8px; font-size: 19px; color: var(--dim); }
+.c10-explore .c10-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.c10-explore .c10-check { display: inline-flex; gap: 6px; align-items: center; color: var(--dim); font-size: 17px; }
+.c10-explore .c10-task { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 12px; color: var(--dim); font-size: 17px; line-height: 1.45; }
+.c10-explore .c10-task summary { cursor: pointer; color: var(--chalk); font-weight: 600; font-size: 18px; }
+.c10-explore .c10-task ol { margin: 8px 0 0; padding-inline-start: 22px; }
+.c10-explore .c10-task li { margin: 4px 0; }
+</style></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER={number:10,label:'第 3.2 节',title:'摩擦力',minutes:5,language:'zh',next:'../ch11/'};
+function c10Head(p,s){txt(p,s,140,132,.1,{size:36,weight:650});rule(p);}
+function c10Notes(p,rows){rows.forEach(([s,c],i)=>txt(p,s,1284,205+i*57,.3+i*.1,{size:23,fill:c||COL.dim}));}
+function c10Block(p,x,y){const z=G(p,{x,y});mk('rect',{x:-55,y:-80,width:110,height:80,rx:5,fill:'#dae5f1',stroke:INK,'stroke-width':3},z);return z;}
+function c10DynArrow(p,c){return[path(p,'',{stroke:c,'stroke-width':5}),path(p,'',{fill:c,stroke:c})];}
+
+/* ch10 pilot: a single-variable friction model. N and μ stay fixed; only F is adjustable. */
+const C10L={N:20,mu:.2,m:2,fsMax:6,fk:4};
+let c10Lab=null;
+function c10LabState(F){
+  const sliding=F>C10L.fsMax+1e-9;
+  const f=sliding?C10L.fk:Math.min(F,C10L.fsMax);
+  const a=sliding?Math.max(0,(F-C10L.fk)/C10L.m):0;
+  return {F,sliding,f,a};
+}
+function c10LabCsv(){
+  const rows=['F_N,N_N,mu,f_N,a_m_s2,state'];
+  for(let i=0;i<=20;i++){
+    const x=i*.5,s=c10LabState(x);
+    rows.push([x.toFixed(1),C10L.N.toFixed(1),C10L.mu.toFixed(2),s.f.toFixed(1),s.a.toFixed(2),s.sliding?'滑动':'静止'].join(','));
+  }
+  const blob=new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='ch10-friction-f-F.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function c10LabStage(){
+  const p=panel(0);
+  txt(p,'单变量实验：只改变推力 F',140,132,undefined,{size:36,weight:650});
+  txt(p,'锁定  N = 20 N    μ = 0.20    m = 2 kg',150,170,undefined,{size:29,fill:BLUE,font:MATH});
+  txt(p,'先预测，再拖动滑杆',150,215,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，图像与受力读数才会解锁',150,295,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  ground(stage,400,110,760);
+  const b=c10Block(stage,420,400);
+  const [fs,fh]=c10DynArrow(stage,GRN);
+  const [ps,ph]=c10DynArrow(stage,RED);
+  const fl=txt(stage,'f',190,340,undefined,{size:28,fill:GRN,font:MATH});
+  const Fl=txt(stage,'F',590,340,undefined,{size:28,fill:RED,font:MATH});
+  const state=txt(stage,'',150,475,undefined,{size:33,fill:GRN});
+  const read=txt(stage,'',150,525,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const px=F=>110+F*56,py=f=>820-f*34;
+  frame(stage,{px,py,xmax:10,ymax:6,xs:2,ys:2,xunit:'N',yunit:'N',xlabel:'F',ylabel:'f',size:20});
+  const diag=path(stage,`M${px(0)} ${py(0)}L${px(6)} ${py(6)}`,{stroke:COL.dim,'stroke-width':4});
+  const drop=path(stage,`M${px(6)} ${py(6)}L${px(6)} ${py(4)}`,{stroke:ORAN,'stroke-width':3,'stroke-dasharray':'8 7'});
+  const flat=path(stage,`M${px(6)} ${py(4)}L${px(10)} ${py(4)}`,{stroke:GRN,'stroke-width':4});
+  line(stage,`M${px(6)} 610V820`,2,COL.faint,{'stroke-dasharray':'6 8'});
+  txt(stage,'F = 6 N 临界',px(6)+10,600,undefined,{size:20,fill:ORAN,font:MATH});
+  txt(stage,'静止：f = F',170,660,undefined,{size:21,fill:COL.dim});
+  txt(stage,'滑动：f = μN = 4 N',500,720,undefined,{size:21,fill:GRN});
+  const cur=spot(stage,px(5),py(5),9,RED);put(cur,{o:1,s:1});
+  stage.querySelectorAll('text').forEach(e=>e.setAttribute('opacity','1'));
+  let F=5;
+  function set(v){
+    F=Math.max(0,Math.min(10,+v||0));
+    const s=c10LabState(F), bx=420+(s.sliding?Math.min(112,(F-6)*28):0);
+    put(b,{x:bx,y:400});
+    const fx=bx+55, fL=42+F*17, ff=bx-55, ffL=36+s.f*17;
+    setArw(ps,ph,fx,360,fx+fL,360);
+    setArw(fs,fh,ff,360,ff-ffL,360);
+    Fl.setAttribute('x',fx+fL/2);Fl.setAttribute('y',332);Fl.textContent=`F = ${F.toFixed(1)} N`;
+    fl.setAttribute('x',ff-ffL/2);fl.setAttribute('y',332);fl.textContent=`f = ${s.f.toFixed(1)} N`;
+    put(cur,{x:px(F),y:py(s.f)});
+    state.textContent=s.sliding?'已发生相对滑动：摩擦改用 f = μN':'仍静止：静摩擦按需调整';
+    state.setAttribute('fill',s.sliding?ORAN:GRN);
+    read.textContent=`F = ${F.toFixed(1)} N    f = ${s.f.toFixed(1)} N    a = ${s.a.toFixed(2)} m/s²`;
+    c10Lab.F=F;c10Lab.s=s;
+    return s;
+  }
+  c10Lab={set,csv:c10LabCsv,F:5,s:null,reveal(){
+    put(stage,{o:1});stage.style.visibility='visible';put(placeholder,{o:0});
+  },setTeacher(hide){
+    state.style.visibility=hide?'hidden':'visible';
+    read.style.visibility=hide?'hidden':'visible';
+  }};
+  set(5);
+  P.cleanup.push(()=>{c10Lab=null;});
+}
+function c10LabPanel(done){
+  let answered=false;
+  const c=card({x:880,y:70,w:650,maxH:760,cls:'side'},'c10-explore');
+  const kick=h('p','c10-kicker');kick.textContent='预测锁 · 先押判断';
+  const q=h('p','c10-q');q.textContent='N = 20 N，μ = 0.20，最大静摩擦为 6 N。用 5 N 的水平推力推木块，木块仍静止。此时静摩擦是多大？';
+  const hint=h('p','c10-hint');hint.textContent='先作答，滑杆才会解锁。';
+  const buttons=[['6 N，因为静摩擦最大是 6 N'],['5 N，因为木块仍静止'],['4 N，因为滑动摩擦是 4 N']].map(([t],i)=>{
+    const b=h('button','opt');b.type='button';b.textContent=t;
+    b.onclick=()=>{
+      if(answered)return;answered=true;
+      buttons.forEach(x=>x.disabled=true);
+      if(i===1)b.classList.add('good');else b.classList.add('bad');
+      if(i!==1)buttons[1].classList.add('good');
+      if(!Object.hasOwn(SCORE,'c10-explore-predict'))SCORE['c10-explore-predict']={right:i===1?1:0,total:1};
+      fb.className='fb '+(i===1?'ok':'no');
+      fb.textContent=i===1?'对：F=5 N 仍静止，静摩擦等于 5 N，而不是最大值 6 N。':'再想：静摩擦先满足平衡；6 N 只是上限，4 N 是已经滑动后的摩擦。';
+      ctr.hidden=false;finish.disabled=reset.disabled=csv.disabled=false;slider.disabled=false;
+      conclusion.hidden=hideAnswer.checked;c10Lab.reveal();c10Lab.set(+slider.value);
+      setTimeout(()=>slider.focus({preventScroll:true}),0);
+    };
+    return b;
+  });
+  const opts=h('div','opts',buttons);
+  const fb=h('div','fb');fb.setAttribute('aria-live','polite');
+  const ctr=h('div','c10-controls');ctr.hidden=true;
+  const row=h('label','c10-range');row.append(document.createTextNode('推力 F'));
+  const slider=h('input');Object.assign(slider,{type:'range',min:'0',max:'10',step:'.1',value:'5',disabled:true});slider.setAttribute('aria-label','推力 F，单位牛顿');row.append(slider);
+  const unit=h('span');unit.textContent='N';row.append(unit);
+  const read=h('div','c10-readout');read.setAttribute('aria-live','polite');
+  const conclusion=h('div','c10-state');conclusion.hidden=true;conclusion.textContent='滑到 F = 6 N：静摩擦达到上限；再增大 F，物块开始滑动，摩擦降到 4 N。';
+  const actions=h('div','c10-actions');
+  const reset=h('button','btn quiet');reset.type='button';reset.textContent='重置';reset.disabled=true;reset.onclick=()=>{slider.value='5';c10Lab.set(5);slider.focus();};
+  const csv=h('button','btn quiet');csv.type='button';csv.textContent='导出 CSV';csv.disabled=true;csv.onclick=()=>c10Lab.csv();
+  const print=h('button','btn quiet');print.type='button';print.textContent='打印纸笔任务';print.onclick=()=>{
+    const w=window.open('','_blank','width=760,height=900');
+    if(!w)return;
+    w.document.write('<title>摩擦力探究任务单</title><style>body{font:18px/1.7 system-ui;padding:28px;color:#111}h1{font-size:28px}li{margin:14px 0}.line{height:34px;border-bottom:1px solid #999;margin:8px 0 18px}</style><h1>摩擦力探究任务单</h1><p>固定 N=20 N、μ=0.20、m=2 kg。只改变推力 F。</p><ol><li>F=5 N 时，木块为什么仍静止？写出水平方向方程。<div class="line"></div></li><li>F=6 N 时，为什么是临界状态？写出最大静摩擦条件。<div class="line"></div></li><li>F=7 N 时，摩擦力为什么不是 7 N？写出 f=μN 的代入过程。<div class="line"></div><div class="line"></div></li><li>用一句话解释 f-F 图为什么在 F=6 N 处向下跳。<div class="line"></div></li></ol>');
+    w.document.close();setTimeout(()=>w.print(),200);
+  };
+  const finish=h('button','btn go');finish.type='button';finish.textContent='完成实验';finish.disabled=true;finish.onclick=()=>done();
+  const check=h('label','c10-check');const hideAnswer=h('input');hideAnswer.type='checkbox';check.append(hideAnswer,document.createTextNode(' 教师模式：隐藏结论'));
+  actions.append(reset,csv,print,finish,check);
+  const task=h('details','c10-task');const summary=h('summary');summary.textContent='纸笔任务（课上写）';task.append(summary);
+  const list=h('ol');['F=5 N：写水平方向方程。','F=6 N：写临界条件。','F=7 N：写 f=μN 并解释摩擦为何下降。'].forEach(t=>{const li=h('li');li.textContent=t;list.append(li);});task.append(list);
+  hideAnswer.onchange=()=>{conclusion.hidden=hideAnswer.checked;c10Lab.setTeacher(hideAnswer.checked);};
+  c.append(kick,q,opts,fb,ctr,read,conclusion,actions,task);
+  ctr.append(row);
+  slider.oninput=()=>{const s=c10Lab.set(+slider.value);read.textContent=`F = ${s.F.toFixed(1)} N    f = ${s.f.toFixed(1)} N    a = ${s.a.toFixed(2)} m/s²`;conclusion.textContent=s.sliding?'已滑动：摩擦改用 f = μN；a = (F − 4)/2':'仍静止：静摩擦按需调整，f = F';};
+  c10Lab.set(5);
+}
+
+const BEATS=[
+['intro','先看相对状态',(m,D)=>{const p=panel(0);txt(p,'必修一 · 第三章 · 第 2 节',150,150,.1,{size:25,fill:COL.dim});txt(p,'摩擦力',150,250,m('go'),{size:76,weight:700});ground(p,590,180,1160);c10Block(p,420,590);arw(p,475,550,625,550,RED,5);arw(p,420,590,270,590,GRN,5);txt(p,'推了没动：也可能有摩擦',220,730,.2,{size:38,fill:GRN});txt(p,'看接触面之间的相对运动 / 趋势',220,810,m('go',.5),{size:34,fill:BLUE});}],
+['sliding','滑动摩擦：沿面，反相对滑动',(m,D)=>{const p=panel(0);c10Head(p,'研究对象：在固定水平面上滑动的木块');ground(p,570,180,1170);const b=c10Block(p,360,570);arw(b,55,-40,175,-40,RED,5);arw(b,0,0,-120,0,GRN,5);txt(b,'F = 4 N',130,-80,.2,{size:27,fill:RED,anchor:'middle'});txt(b,'f = 4 N',-130,55,.2,{size:27,fill:GRN,anchor:'middle'});const initial=txt(p,'运动初态示意',220,705,.2,{size:28,fill:COL.dim});hide(initial,m('run'),.15);prog(q=>put(b,{x:360+450*q,y:570}),m('run'),D-m('run')-.3,lin);arw(p,350,320,550,320,ORAN,4);txt(p,'相对地面向右',620,330,m('go'),{size:32,fill:ORAN});txt(p,'匀速：水平拉力与摩擦平衡',220,790,m('run'),{size:36,fill:GRN});c10Notes(p,[['接触并挤压'],['发生相对滑动',ORAN],['摩擦沿接触面'],['反相对滑动方向',GRN],['本图仅画水平力'],['匀速才有 F = f',RED]]);}],
+['formula','f = μN：N 是正压力',(m,D)=>{const p=panel(0);c10Head(p,'滑动摩擦大小的模型');fml(p,'f = μN',230,295,m('go'),{size:76,fill:RED});ground(p,630,240,1080);c10Block(p,640,630);arw(p,640,630,640,440,BLUE,5);arw(p,640,590,640,780,RED,5);arw(p,640,630,520,630,GRN,5);txt(p,'N',685,480,m('go'),{size:36,fill:BLUE,font:MATH});txt(p,'G',685,750,m('go'),{size:36,fill:RED,font:MATH});txt(p,'仅重力与支持力作用于竖直方向',200,840,m('condition'),{size:30,fill:GRN});c10Notes(p,[['μ：动摩擦因数'],['材料、粗糙情况'],['μ 无单位'],['N：正压力',BLUE],['不总等于 mg',RED],['本图竖直平衡'],['所以 N = mg',GRN],['水平滑动示意']]);}],
+['example','改变按压力，摩擦也改变',(m,D)=>{const p=panel(0);c10Head(p,'m = 2 kg，μ = 0.2，g = 10 N/kg');fml(p,'N = mg = 20 N',210,275,m('go'),{size:46,fill:BLUE});fml(p,'f = 0.2 × 20 = 4 N',210,390,m('go',.4),{size:48,fill:GRN});line(p,'M190 465H1150',2,COL.faint);txt(p,'再竖直向下按 6 N，仍竖直平衡',210,565,m('press'),{size:36,fill:RED});fml(p,'N = 20 + 6 = 26 N',210,675,m('press',.3),{size:46,fill:BLUE});fml(p,'f = 0.2 × 26 = 5.2 N',210,795,m('press',.6),{size:48,fill:GRN});c10Notes(p,[['均已相对滑动'],['没有其他竖直力'],['时才有 N = mg'],['向下按：N 增大',BLUE],['摩擦随 N 增大',GRN],['不是只看质量',RED]]);}],
+['q1','小测：正压力',()=>{panel(0);},{ask:done=>quiz(SCREEN,[{id:'c-normal',prompt:['木块在水平面上滑动，正压力为 30 N，动摩擦因数为 0.2。滑动摩擦力大小是多少？'],build:blanks([{parts:[{box:'6'},' N'],why:'f = μN = 0.2 × 30 = 6 N。此处直接使用题给正压力。',hint:'正压力乘动摩擦因数。'}])}],done)}],
+['measure','匀速拉动，才读出摩擦',(m,D)=>{const p=panel(0);c10Head(p,'教学模拟数据：保持接触面条件不变');[['N /N','10','20','30'],['f /N','2','4','6']].forEach((row,i)=>row.forEach((s,j)=>txt(p,s,j?500+(j-1)*210:200,240+i*75,m('go',i*.2),{size:32,font:MATH,fill:i?GRN:BLUE})));const px=N=>300+N*20,py=f=>740-f*48;frame(p,{px,py,xmax:30,ymax:6,xs:10,ys:2,xlabel:'N',xunit:'N',ylabel:'f',yunit:'N',size:22});const graph=path(p,`M300 740L900 452`,{stroke:GRN,'stroke-width':4},{d:0});draw(graph,m('data'),1.2);[10,20,30].forEach((N,i)=>pop(spot(p,px(N),py(.2*N),8,BLUE),m('data',i*.3),.3));c10Notes(p,[['相对木板在滑动'],['水平匀速拉动',GRN],['测力计读数 = f'],['改变负载求 N'],['μ = f/N = 0.2'],['不取起滑峰值',RED],['模拟不替代实测']]);}],
+['static','没滑动：摩擦按需调整',(m,D)=>{const p=panel(0);c10Head(p,'固定水平面，木块始终静止');ground(p,570,190,1140);c10Block(p,650,570);const [fs,fh]=c10DynArrow(p,RED),[ss,sh]=c10DynArrow(p,GRN);const val=txt(p,'推力 = 0.0 N；静摩擦 = 0.0 N',230,780,undefined,{size:40,fill:GRN});const t0=m('run');prog(q=>{const F=6*q;setArw(fs,fh,705,530,705+25*F,530);setArw(ss,sh,650,570,650-25*F,570);val.textContent=`推力 = ${F.toFixed(1)} N；静摩擦 = ${F.toFixed(1)} N`;},t0,D-t0-.4,lin);txt(p,'水平力平衡，但大小可变',230,340,m('run'),{size:40,fill:BLUE});const edge=txt(p,'达到 6 N：最大静摩擦临界状态',230,690,undefined,{size:30,fill:RED});put(edge,{o:0});show(edge,D-.4,.2);c10Notes(p,[['相对接触面静止'],['有向右滑动趋势'],['静摩擦向左',GRN],['本例 f = F'],['f 随需要调整',GRN],['最大值设为 6 N'],['只演示到临界值']]);}],
+['limit','最大静摩擦：调整有上限',(m,D)=>{const p=panel(0);c10Head(p,'本组示例：fₛ,max = 6 N，f滑 = 4 N');const rows=[['推力 F /N','0','2','5','6'],['静摩擦 f /N','0','2','5','6']];rows.forEach((row,i)=>row.forEach((s,j)=>txt(p,s,j?530+(j-1)*175:190,265+i*95,m('go',i*.3),{size:j?36:30,font:j?MATH:UI,fill:i?GRN:RED})));txt(p,'6 N：临界状态，刚要发生滑动',200,535,m('max'),{size:39,fill:RED});txt(p,'再增大推力 → 不能保持相对静止',200,665,m('max',.4),{size:36,fill:GRN});fml(p,'0 ≤ fₛ ≤ fₛ,max',240,800,m('max',.7),{size:48,fill:BLUE});c10Notes(p,[['6 N：实测示例值'],['不是 μN 算出的'],['一般静摩擦按需'],['不总等于最大值',RED],['滑动后另用模型'],['最大值通常略大'],['于滑动摩擦']]);}],
+['explore','自己把摩擦推到临界',()=>{c10LabStage();},{ask:done=>c10LabPanel(done),dur:1}],
+['q2','小测：静摩擦不是最大值',()=>{panel(0);},{ask:done=>quiz(SCREEN,[{id:'c-static',prompt:['水平木块的最大静摩擦力为 6 N。现用 3 N 水平推力推它，木块仍静止。静摩擦力大小是多少？'],build:blanks([{parts:[{box:'3'},' N'],why:'木块静止，水平力平衡，所以静摩擦等于3 N，不是直接取最大值6 N。',hint:'最大值是上限；看当前推力需要多大的摩擦来平衡。'}])}],done)}],
+['belt','对地向右，摩擦也可向右',(m,D)=>{const p=panel(0);c10Head(p,'带速 3 m/s 向右；木块初速 1 m/s 向右');mk('rect',{x:200,y:540,width:920,height:70,rx:30,fill:'#e0e9dc',stroke:GRN,'stroke-width':3},p);const marks=Array.from({length:11},(_,i)=>line(p,'M0 0l28 0',4,GRN));const b=c10Block(p,360,540);arw(b,0,0,120,0,GRN,5);txt(b,'f = 4 N',110,-110,.2,{size:28,fill:GRN,anchor:'middle'});arw(p,790,700,1010,700,ORAN,4);txt(p,'传送带向右',760,765,m('go'),{size:32,fill:ORAN});const clock=txt(p,'t = 0.00 s；v块 = 1.00 m/s',220,320,undefined,{size:34,fill:BLUE,font:MATH});const t0=m('run');const initial=txt(p,'初态定格：速度 / 受力分析',220,395,.2,{size:28,fill:COL.dim});hide(initial,t0,.12);const slow=txt(p,'慢放演示：7 s 演示 0.8 s',220,395,t0,{size:28,fill:ORAN});hide(slow,t0+7,.12);txt(p,'末态定格（t = 0.80 s）',220,395,t0+7,{size:28,fill:COL.dim});prog(q=>{const t=.8*q;put(b,{x:360+100*(t+t*t),y:540});marks.forEach((e,i)=>put(e,{x:210+(i*80+300*t)%880,y:580}));const tr=Math.round(t*100)/100;clock.textContent=`t = ${tr.toFixed(2)} s；v块 = ${(1+2*tr).toFixed(2)} m/s`;},t0,7,lin);txt(p,'相对带向左滑 → 带对木块摩擦向右',220,830,m('go'),{size:32,fill:GRN});c10Notes(p,[['m = 2 kg，N = 20 N'],['μ = 0.2 → f = 4 N'],['本段 a = 2 m/s²'],['只演示 0–0.8 s'],['块速始终小于带速',BLUE],['画面慢放',ORAN],['不是完整受力图']]);}],
+['fluid','流体阻力不能套 μN',(m,D)=>{const p=panel(0);c10Head(p,'固体接触摩擦，与流体阻力要分清');[['空气、水：也是有阻力的流体',BLUE],['阻力与相对流体速度、形状、面积有关',ORAN],['不直接套用固体接触模型 f = μN',RED],['摩擦可以帮行走，也可以驱动传送',GRN]].forEach(([s,c],i)=>{mk('rect',{x:190,y:215+i*145,width:940,height:105,rx:12,fill:'#fff',stroke:'#ddd8c9','stroke-width':2},p);txt(p,s,220,282+i*145,i===3?m('end'):m('go',i*.3),{size:32,fill:c});});c10Notes(p,[['先定研究对象'],['再定接触面'],['比较相对状态'],['不能见运动就反向',RED]]);}],
+['wrap','判断摩擦的四步',(m,D)=>{const p=panel(0);txt(p,'摩擦力：先相对，再分类',150,180,.1,{size:48,weight:650});[['① 研究对象、接触面说清楚',BLUE],['② 滑动：沿面，反相对滑动；f = μN',GRN],['③ 静摩擦：按需调整，不超过最大值',RED],['④ 先求正压力；摩擦可让对地运动加速',ORAN]].forEach(([s,c],i)=>txt(p,s,180,325+i*135,m('w'+(i+1)),{size:36,fill:c}));}],
+['final1','课后练习',()=>{panel(0);},{ask:done=>quiz(SCREEN,C10P,done,'课后练习')}],['finish','完成',()=>{panel(0);},{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));
+const C10P=[
+{id:'p-1',prompt:['2 kg 木块在水平面上滑动，没有其他竖直力且竖直平衡。g = 10 N/kg，μ = 0.2。滑动摩擦大小是多少？'],build:blanks([{parts:[{box:'4'},' N'],why:'N = mg = 20 N，f = μN = 4 N。',hint:'先求正压力。'}])},
+{id:'p-2',prompt:['传送带对地向右 3 m/s，木块对地向右 1 m/s，二者有挤压且相对滑动。带对木块的摩擦方向是？'],build:choice([['向左'],['向右'],['没有摩擦']],1,'木块相对传送带向左滑，所以带对木块的滑动摩擦向右。',['不能只看木块对地向右，就把摩擦判成向左。',null,'同向运动不代表相对静止，二者速度不同。'])},
+{id:'p-3',prompt:['最大静摩擦为 6 N。对水平木块施加 5 N 向右推力，木块仍静止。所受静摩擦大小是多少？'],build:blanks([{parts:[{box:'5'},' N'],why:'木块静止，水平力平衡，静摩擦等于5 N，方向向左。',hint:'静摩擦不是总取最大值6N。'}])},
+{id:'p-4',prompt:['木块滑动时正压力 25 N，摩擦力 5 N。动摩擦因数 μ 是多少？'],build:blanks([{parts:[{box:'0.2'}],why:'μ = f/N = 5/25 = 0.2，没有单位。',hint:'摩擦力除以正压力。'}])},
+{id:'p-5',prompt:['下列关于摩擦力的说法，哪一个正确？'],build:choice([['有摩擦就一定阻碍物体对地运动'],['静摩擦总等于 μN'],['静摩擦按需要调整，但有上限']],2,'静摩擦与相对滑动趋势有关，实际大小按约束需要调整，不能超过最大值。',['摩擦阻碍相对运动或趋势，传送带上可使物体对地加速。','μ是动摩擦因数，不能据此计算任意静摩擦。',null])}
+];boot();</script></body></html>

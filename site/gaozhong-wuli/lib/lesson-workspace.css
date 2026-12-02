@@ -1,0 +1,38 @@
+/* One player shell for chapters with a persistent experiment notebook. */
+html, body { height: 100% !important; overflow: hidden !important; }
+body { padding: 0; display: grid; place-items: center; }
+#frame {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: min(1600px, 100%) !important;
+  height: 100% !important;
+  margin: 0;
+  overflow: hidden;
+}
+#lesson-workspace, #frame #cover { grid-area: 1 / 1; }
+#lesson-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  min-height: 0;
+}
+.lesson-screen, #lesson-workspace > main { min-width: 0; overflow: auto; }
+.lesson-screen { display: flex; flex-direction: column; }
+.lesson-screen > * { flex: none; }
+.lesson-screen #stage { margin-block: auto; }
+#lesson-workspace > main {
+  width: 100%; max-width: none; margin: 0; padding: 16px;
+  background: transparent; border: 0; border-left: 1px solid #d8d4c7;
+  border-radius: 0; box-shadow: none;
+}
+#frame #cover { position: relative; min-height: 0; overflow: auto; }
+#frame #bar { grid-area: 2 / 1; position: relative !important; width: 100% !important; }
+#frame:has(#cover:not([hidden])) #lesson-workspace { grid-template-columns: 1fr; }
+/* Chapter 52 hides the stage once the core experiment is ready. */
+.ch52-core-ready #lesson-workspace { display: flex; flex-direction: column; }
+.ch52-core-ready #lesson-workspace > main { flex: 1; border: 0; }
+@media (max-width: 800px) {
+  #lesson-workspace { display: block; overflow: auto; }
+  .lesson-screen, #lesson-workspace > main { overflow: visible; }
+  #lesson-workspace > main { border-left: 0; }
+  .ch52-core-ready #lesson-workspace { display: block; }
+}

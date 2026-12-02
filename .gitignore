@@ -1,0 +1,10 @@
+# Local tooling and session data
+/.codegraph/
+/.playwright-cli/
+/.workbuddy/
+/.claude/launch.json
+
+# Operating system and Python cache files
+.DS_Store
+__pycache__/
+*.py[cod]

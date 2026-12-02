@@ -1,0 +1,365 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>静电的防止与利用</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><style>.ch41-control{position:absolute;left:1045px;top:125px;width:495px;max-height:690px;overflow-y:auto;box-sizing:border-box;padding:20px 22px;border:1px solid #d8d4c7;border-radius:16px;background:#f6f4eb;color:#1f2427;pointer-events:auto;font:19px/1.45 "PingFang SC",sans-serif;box-shadow:0 4px 18px #2020200a}.ch41-control h2{font-size:25px;line-height:1.25;margin:0 0 14px}.ch41-control p{margin:10px 0}.ch41-control label{display:block;margin:12px 0}.ch41-control input[type=range]{display:block;width:100%;accent-color:#2f6fd0;margin:14px 0}.ch41-control textarea,.ch41-control select,.ch41-control input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:9px;border:1px solid #b9b6aa;border-radius:7px;background:#fffef9;color:#1f2427;font:19px/1.35 "PingFang SC",sans-serif}.ch41-control textarea{min-height:74px;resize:vertical}.ch41-button{display:inline-block;border:1px solid #9ba59f;border-radius:8px;padding:10px 12px;margin:8px 6px 0 0;background:#fffef9;color:#1f2427;font:18px "PingFang SC",sans-serif;cursor:pointer}.ch41-button:hover{background:#e6eee7}.ch41-button:disabled{opacity:.45;cursor:default}.ch41-small,.ch41-original{font-size:16px;line-height:1.45;color:#59615d}.ch41-original{padding:9px;border-left:3px solid #87988d}.ch41-teacher{font-size:16px;border-top:1px dashed #bcb9ac;padding-top:10px}.ch41-teacher input{margin-right:8px}.ch41-control :focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}.ch41-table-scroll{max-width:100%;overflow-x:auto;margin:12px 0}.ch41-records{border-collapse:collapse;font:13px/1.4 "PingFang SC",sans-serif}.ch41-records td,.ch41-records th{padding:5px 6px;border-bottom:1px solid #ddd8c9;white-space:nowrap;text-align:right}.ch41-records caption{font-size:16px;text-align:left;margin-bottom:7px}.ch41-local-condition{font-size:18px;line-height:1.45;padding:10px 14px;border-left:4px solid #1f8a5f;background:#f0f3e9;color:#1f2427}</style></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="audio/zh/timings.js"></script><script src="../lib/ch41-lab.js"></script><script>
+'use strict';
+const CHAPTER={number:41,label:'第 9.4 节',title:'静电的防止与利用',minutes:20,language:'zh',next:'../ch42/',guardStep:target=>Ch41UI.guardStep(target)};
+const LESSON23 = {
+  "number": 41,
+  "section": "9.4",
+  "title": "静电的防止与利用",
+  "subtitle": "金属放进电场后，内部的电场为什么可以消失？",
+  "unit": "必修三 · 第九章 静电场及其应用",
+  "icon": "electric",
+  "workedExample": [
+    "中性金属块放入向右的外电场，等到电荷分布稳定。",
+    "电子带负电，开始向左移动。左侧积累负电，右侧相对缺电子。",
+    "表面感应电荷在金属内部产生向左的场，与外场抵消。",
+    "零场说的是导体材料内部；有电荷的空腔要另作分析。"
+  ],
+  "methodNarration": "[[s1]]一个中性金属块被放入向右的外电场。观察金属里的自由电子怎样重排，以及金属材料内部最后的电场。[[s2]]外场向右，电子受力向左，最初向左移动。左侧表面积累负电，右侧电子减少，留下净正电荷。[[s3]]由表面感应电荷产生的场，在金属内部从右边的正电指向左边的负电。重新分布到平衡时，这个场与外场大小相等、方向相反。[[s4]]稳定以后，金属材料内部的总电场为零。空腔里另有电荷时，腔内电场必须单独判断。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "静电的防止与利用",
+      "narration": "[[title]]把金属放进一个外电场。金属里的自由电子刚开始会移动。它们移到表面以后，自己产生的电场能怎样改变金属内部的总场？再用这一点理解屏蔽和接地各管什么。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "balance",
+      "kind": "lesson",
+      "title": "导体静电平衡",
+      "narration": "[[go]]把中性金属导体放入外电场，自由电子重新分布，没有创造正负电荷。达到静电平衡时，金属材料内部的合场为零。[[force]]表面附近场方向垂直表面。对闭合空腔还要另看条件：腔内无电荷、导体完整、已达静电平衡，才能用空腔零场结论。",
+      "visual": {
+        "title": "金属材料与空腔要区分",
+        "notes": [
+          "中性导体自由电子重新分布",
+          "金属材料内部合场为零",
+          "空腔零场须闭合、腔内无电荷、静态平衡",
+          "表面附近场方向垂直表面"
+        ]
+      }
+    },
+    {
+      "id": "shield",
+      "kind": "lesson",
+      "title": "静电屏蔽",
+      "narration": "[[go]]观察闭合导体壳内同一个点。若移走导体，外源在这里给出外施场；有导体时，感应电荷也在这里贡献电场。[[force]]两者等大反向，合场为零，是叠加抵消，不是外源被消灭。无内部电荷的闭合导体不必接地也能屏蔽外静电场。开口、网孔和腔内带电情形，不能直接套本模型的理想零场。",
+      "visual": {
+        "title": "同一P的两种贡献",
+        "notes": [
+          "外施场是移走导体时外源在P的贡献",
+          "感应电荷场在同一P叠加",
+          "外源未消失；合场为零有条件",
+          "接地不是本闭合空腔屏蔽的必要条件"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。导体达到静电平衡后，内部电场强度多大？",
+      "visual": {
+        "title": "快速检查",
+        "notes": [
+          "先独立作答，再看反馈"
+        ]
+      },
+      "question": {
+        "id": "c-balance",
+        "type": "choice",
+        "prompt": "导体达到静电平衡后，其内部电场强度为？",
+        "options": [
+          "无穷大",
+          "零",
+          "与外部场强相同",
+          "方向沿导体表面"
+        ],
+        "right": 1,
+        "why": "静电平衡时导体内部合场强为零，自由电荷不再发生宏观定向移动；净电荷分布在外表面。",
+        "wrong": [
+          "平衡时内部不会有无穷大场强。",
+          "内部合场强为零。",
+          "表面附近场强垂直于表面，内部为零。"
+        ]
+      }
+    },
+    {
+      "id": "prevent",
+      "kind": "lesson",
+      "title": "防止静电危害",
+      "narration": "[[go]]泄放与屏蔽要分清：泄放给积累电荷提供通路，屏蔽靠电荷重新分布改变区域内合场。教材金属链只作泄放概念，不能当作现实油气设施充分措施。[[combine]]等电位连接与对地接地不能混称。实际加油防护由专业人员依适用规程实施，本课不给操作步骤。光滑表面与尖端局部强场的差别，也关系到静电防护。",
+      "visual": {
+        "title": "泄放与屏蔽分清",
+        "notes": [
+          "泄放：提供电荷通路",
+          "屏蔽：重新分布改变合场",
+          "等电位连接不等于对地接地",
+          "教材金属链只作概念，不是充分工程措施",
+          "实际防护由专业人员依适用规程实施"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。油罐车尾部拖一条金属链，主要作用是什么？",
+      "visual": {
+        "title": "快速检查",
+        "notes": [
+          "先独立作答，再看反馈"
+        ]
+      },
+      "question": {
+        "id": "c-ground",
+        "type": "choice",
+        "prompt": "油罐车尾部拖一条金属链，主要目的是？",
+        "options": [
+          "增大车速",
+          "把车体积累的静电导走",
+          "减少汽油质量",
+          "增加车体磁性"
+        ],
+        "right": 1,
+        "why": "金属链把油罐车与大地连接，使积累的静电及时泄放，降低火花放电引燃的风险。",
+        "wrong": [
+          "金属链不用于提高车速。",
+          "静电泄放是主要目的。",
+          "金属链不会减少汽油质量。",
+          "这不涉及增加磁性。"
+        ]
+      }
+    },
+    {
+      "id": "use",
+      "kind": "lesson",
+      "title": "利用静电",
+      "narration": "[[go]]静电除尘、喷漆和复印利用带电微粒受电场作用。这里用水平光滑支承平面上的示踪颗粒作定量类比，画面是俯视图，重力与支持力在画面外平衡。[[force]]固定向下的电场，只改变电荷量。负电荷受力朝正收集板，但能否来得及到板，还要看横向位移与停留时间。本模型在首次到板前或出口截断，不算撞板吸附和工业效率。",
+      "visual": {
+        "title": "水平支承平面上的俯视类比",
+        "notes": [
+          "除尘、喷漆、复印：定性应用",
+          "课堂模型仅以F=qE类比运动",
+          "重力与支持力在平面外平衡",
+          "首次接触前或出口截断，不算吸附"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]静电平衡时金属材料内部合场为零，自由电子重新分布。[[w2]]闭合且腔内无电荷时可屏蔽外静电场，开口网孔不能直接套零场。[[w3]]泄放不同于屏蔽，尖端局部场较强，防雷系统提供导电通路而不保证不落雷。[[w4]]带电微粒受力和运动要结合方向、停留时间与位移判断，除尘、喷漆和复印是定性应用。",
+    "points": [
+      "① 金属内部零场与空腔条件分清",
+      "② 同P外施与感应叠加抵消",
+      "③ 泄放、屏蔽与尖端区别",
+      "④ 偏转还要看时间和位移"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "choice",
+      "prompt": "导体达到静电平衡时，净电荷主要分布在哪里？",
+      "options": [
+        "导体内部",
+        "导体外表面",
+        "导体中心",
+        "均匀分布在整个导体"
+      ],
+      "right": 1,
+      "why": "静电平衡时导体内部场强为零，净电荷分布在导体外表面。",
+      "wrong": [
+        "内部没有净电荷分布。",
+        "外表面是净电荷主要分布处。",
+        "不是集中在几何中心。",
+        "内部场强为零，不做均匀体分布。"
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "choice",
+      "prompt": "静电屏蔽的主要原理是？",
+      "options": [
+        "金属能吸收所有电荷",
+        "导体静电平衡后内部场强为零",
+        "金属没有电阻",
+        "电场不存在"
+      ],
+      "right": 1,
+      "why": "空腔导体或金属网罩达到静电平衡后，内部合场强近似为零，从而屏蔽外电场。",
+      "wrong": [
+        "金属并不吸收所有外部电荷。",
+        "静电平衡使内部场强为零。",
+        "金属有电阻，与屏蔽原理不是直接对应。",
+        "电场仍然存在于外部。"
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "加油作业采用适用的等电位连接等静电防护措施，主要目的是什么？",
+      "options": [
+        "提高燃油温度",
+        "降低静电火花放电引燃的风险",
+        "增加飞机质量",
+        "改变飞行速度"
+      ],
+      "right": 1,
+      "why": "等电位连接有助于减小导体间电势差及静电火花风险，不能与对地接地混称。这里只判断防静电目的，不给出现实加油操作步骤；实际应遵循适用规程，由专业人员实施。",
+      "wrong": [
+        "静电防护不是为了加热燃油。",
+        "降低静电火花风险是主要目的。",
+        "静电防护不是为了增加质量。",
+        "这与改变飞行速度无关。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "choice",
+      "prompt": "静电除尘利用的是？",
+      "options": [
+        "重力使粉尘下落",
+        "电场力使带电粉尘偏转沉积",
+        "磁场使粉尘带电",
+        "空气浮力"
+      ],
+      "right": 1,
+      "why": "粉尘先带电，再在电场中受电场力偏转并沉积到极板上。",
+      "wrong": [
+        "重力不是主要控制手段。",
+        "电场力控制带电粉尘运动。",
+        "磁场不是主要机制。",
+        "空气浮力不能完成除尘。"
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "关于静电屏蔽，下列说法正确的是？",
+      "options": [
+        "金属网一定屏蔽所有电磁波",
+        "空腔导体可屏蔽外电场，网孔越小效果通常越好",
+        "屏蔽后内部一定没有电荷",
+        "静电屏蔽只与金属颜色有关"
+      ],
+      "right": 1,
+      "why": "空腔导体可屏蔽外电场，金属网孔越小通常屏蔽效果越好；屏蔽效果与频率、结构完整性等有关，不能绝对化。",
+      "wrong": [
+        "金属网不一定屏蔽所有频率。",
+        "内部仍可能有电荷或被保护对象。",
+        "与颜色无关。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先判断是导体静电平衡、屏蔽还是静电应用，再分析电荷的运动路径。",
+  "finishNarration": "屏幕探究结束。保留原预测、完整试次和重复记录、两问重构及迁移尝试。同节纸笔任务分两段，各十分钟；记录或下载不代表完成，因果解释与离屏任务仍需教师核验。",
+  "book_pages": [
+    18,
+    22
+  ],
+  "narration_all": {
+    "intro": "[[title]]把金属放进一个外电场。金属里的自由电子刚开始会移动。它们移到表面以后，自己产生的电场能怎样改变金属内部的总场？再用这一点理解屏蔽和接地各管什么。",
+    "balance": "[[go]]把中性金属导体放入外电场，自由电子重新分布，没有创造正负电荷。达到静电平衡时，金属材料内部的合场为零。[[force]]表面附近场方向垂直表面。对闭合空腔还要另看条件：腔内无电荷、导体完整、已达静电平衡，才能用空腔零场结论。",
+    "shield": "[[go]]观察闭合导体壳内同一个点。若移走导体，外源在这里给出外施场；有导体时，感应电荷也在这里贡献电场。[[force]]两者等大反向，合场为零，是叠加抵消，不是外源被消灭。无内部电荷的闭合导体不必接地也能屏蔽外静电场。开口、网孔和腔内带电情形，不能直接套本模型的理想零场。",
+    "q1": "小测。导体达到静电平衡后，内部电场强度多大？",
+    "prevent": "[[go]]泄放与屏蔽要分清：泄放给积累电荷提供通路，屏蔽靠电荷重新分布改变区域内合场。教材金属链只作泄放概念，不能当作现实油气设施充分措施。[[combine]]等电位连接与对地接地不能混称。实际加油防护由专业人员依适用规程实施，本课不给操作步骤。光滑表面与尖端局部强场的差别，也关系到静电防护。",
+    "q2": "小测。油罐车尾部拖一条金属链，主要作用是什么？",
+    "use": "[[go]]静电除尘、喷漆和复印利用带电微粒受电场作用。这里用水平光滑支承平面上的示踪颗粒作定量类比，画面是俯视图，重力与支持力在画面外平衡。[[force]]固定向下的电场，只改变电荷量。负电荷受力朝正收集板，但能否来得及到板，还要看横向位移与停留时间。本模型在首次到板前或出口截断，不算撞板吸附和工业效率。",
+    "methodcard": "[[s1]]一个中性金属块被放入向右的外电场。观察金属里的自由电子怎样重排，以及金属材料内部最后的电场。[[s2]]外场向右，电子受力向左，最初向左移动。左侧表面积累负电，右侧电子减少，留下净正电荷。[[s3]]由表面感应电荷产生的场，在金属内部从右边的正电指向左边的负电。重新分布到平衡时，这个场与外场大小相等、方向相反。[[s4]]稳定以后，金属材料内部的总电场为零。空腔里另有电荷时，腔内电场必须单独判断。",
+    "review": "回看四个检查点。[[r1]]金属材料内部零场，不能无条件推广到所有空腔。[[r2]]闭合无内部电荷空腔中，是同一点的两场抵消。[[r3]]负颗粒方向正确，也不一定来得及到收集板；电荷为零不等于电场为零。[[r4]]本课电场力做功等于动能增量，只讨论接触前或出口的运动。保留预测、重复试次和迁移中的错误尝试。",
+    "wrap": "收成四点。[[w1]]静电平衡时金属材料内部合场为零，自由电子重新分布。[[w2]]闭合且腔内无电荷时可屏蔽外静电场，开口网孔不能直接套零场。[[w3]]泄放不同于屏蔽，尖端局部场较强，防雷系统提供导电通路而不保证不落雷。[[w4]]带电微粒受力和运动要结合方向、停留时间与位移判断，除尘、喷漆和复印是定性应用。",
+    "final1": "完成五道原创练习。先判断是导体静电平衡、屏蔽还是静电应用，再分析电荷的运动路径。",
+    "finish": "屏幕探究结束。保留原预测、完整试次和重复记录、两问重构及迁移尝试。同节纸笔任务分两段，各十分钟；记录或下载不代表完成，因果解释与离屏任务仍需教师核验。"
+  },
+  "interaction": {
+    "screen_minutes": [
+      15,
+      20
+    ],
+    "paper_minutes": 20,
+    "paper_completion_verified": false,
+    "modes": [
+      "shield",
+      "particle"
+    ],
+    "kernel": "../lib/ch41-lab.js",
+    "safety_question_correction": "p-3 only; other six complete objects preserved",
+    "beat_order": [
+      "intro",
+      "a-predict",
+      "a-fixed",
+      "a-observe",
+      "balance",
+      "shield",
+      "a-rebuild1",
+      "a-rebuild2",
+      "a-transfer",
+      "a-paper",
+      "q1",
+      "prevent",
+      "q2",
+      "b-predict",
+      "b-fixed",
+      "b-observe",
+      "use",
+      "b-rebuild1",
+      "b-rebuild2",
+      "b-transfer",
+      "b-paper",
+      "tips",
+      "boundaries",
+      "applications",
+      "methodcard",
+      "review",
+      "wrap",
+      "final1",
+      "finish"
+    ]
+  }
+};
+window.CH41_SOURCE=LESSON23;
+const mediaBeat=(id,title)=>({id,title,run:(m,D)=>Ch41UI.media(id,m)});
+const gateBeat=(id,title)=>({id,title,gate:true,dur:.2,run:()=>Ch41UI.runGate(id),ask:done=>Ch41UI.askGate(id,done)});
+const quizBeat=(id,index)=>({id,title:'快速检查',run:m=>Ch41UI.media(id,m),ask:done=>{
+ const q=LESSON23.beats[index].question;
+ quiz({x:1045,y:125,w:495,cls:'side'},[{id:q.id,prompt:q.prompt,build:choice(q.options,q.right,q.why,q.wrong)}],done,'快速检查');
+}});
+const BEATS=[
+mediaBeat('intro','静电的防止与利用'),
+ gateBeat('a-predict','A · 预测与原理由'),
+ gateBeat('a-fixed','A · 固定模型条件'),
+ gateBeat('a-observe','A · 五设置与重复观察'),
+ mediaBeat('balance','导体静电平衡'),
+ mediaBeat('shield','同P外施与感应叠加'),
+ gateBeat('a-rebuild1','A · 第一追问'),
+ gateBeat('a-rebuild2','A · 第二追问'),
+ gateBeat('a-transfer','A · 新条件迁移'),
+ gateBeat('a-paper','A · 同节纸笔10分钟'),
+ quizBeat('q1',3),
+ mediaBeat('prevent','防止静电危害'),
+ quizBeat('q2',5),
+ gateBeat('b-predict','B · 预测与原理由'),
+ gateBeat('b-fixed','B · 固定模型条件'),
+ gateBeat('b-observe','B · 七设置与重复观察'),
+ mediaBeat('use','带电颗粒运动的课堂类比'),
+ gateBeat('b-rebuild1','B · 第一追问'),
+ gateBeat('b-rebuild2','B · 第二追问'),
+ gateBeat('b-transfer','B · 新条件迁移'),
+ gateBeat('b-paper','B · 同节纸笔10分钟'),
+ ...[['tips','尖端与光滑表面'],['boundaries','泄放、屏蔽与边界'],['applications','除尘、喷漆与复印']].map(([id,title])=>({id,title,dur:6,run:()=>Ch41UI.supplementBeat(id),ask:done=>Ch41UI.askSupplement(id,done)})),
+ mediaBeat('methodcard','例题精讲'),
+ mediaBeat('review','回看证据与原理由'),
+ mediaBeat('wrap','本节小结'),
+ {id:'final1',title:'课后练习',run:m=>Ch41UI.media('final1',m),ask:done=>{
+   Ch41UI.practiceBoundary();
+   const qs=LESSON23.practice.map(q=>({id:q.id,prompt:q.prompt,build:choice(q.options,q.right,q.why,q.wrong)}));
+   quiz({x:1045,y:125,w:495,cls:'side'},qs,done,'课后练习');
+ }},
+ {id:'finish',title:'屏幕探究结束',run:m=>Ch41UI.media('finish',m),ask:finishCard}
+];
+window.CH41_BEATS=BEATS;
+boot();
+</script></body></html>

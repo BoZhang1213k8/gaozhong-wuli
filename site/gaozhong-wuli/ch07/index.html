@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>匀变速直线运动的位移与时间的关系</title><link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER={number:7,label:'第 2.3 节',title:'匀变速直线运动的位移与时间的关系',minutes:4,language:'zh',next:'../ch08/'};
+function c7Head(p,s){txt(p,s,140,132,.1,{size:36,weight:650});rule(p);}
+function c7Notes(p,rows,t=.3){rows.forEach(([s,c],i)=>txt(p,s,1284,205+i*58,t+i*.12,{size:23,fill:c||COL.dim}));}
+function c7Graph(p,{v0=2,a=2,tmax=4,vmax=12,xmax=4}={}){const px=t=>260+t*(820/xmax),py=v=>720-v*(440/vmax);frame(p,{px,py,xmax,ymax:vmax,xs:xmax>4?2:1,ys:vmax===12?2:1,ylabel:'v',yunit:'(m/s)'});return{px,py,v0,a,tmax};}
+function c7Shade(p,g,d,c,t){const z=path(p,d,{fill:c,'fill-opacity':.24,stroke:'none'},{o:0});show(z,t,.6);return z;}
+function c7Slope(p,g,t0){draw(path(p,`M${g.px(0)} ${g.py(g.v0)}L${g.px(g.tmax)} ${g.py(g.v0+g.a*g.tmax)}`,{stroke:ORAN,'stroke-width':5},{d:0}),t0,1.4);}
+
+/* ch07 pilot: fixed v0=4 m/s and a=2 m/s²; the clock changes the trapezoid area under v-t. */
+let c07Explore=null;
+function c07State(t){
+  const T=Math.max(0,Math.min(4,+t||0)),v0=4,a=2;
+  return {t:T,v0,a,v:v0+a*T,rect:v0*T,tri:.5*a*T*T,x:v0*T+.5*a*T*T};
+}
+function c07ExploreStage(){
+  const p=panel(0);
+  txt(p,'位移就是 v-t 图下的面积',140,110,undefined,{size:38,weight:650});
+  txt(p,'固定 v₀=4 m/s，a=2 m/s²；只改变时刻 t',150,160,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，车辆和面积图才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  const car=carShape(stage);put(car,{x:150,y:360});
+  const [vs,vh]=[path(stage,'',{stroke:BLUE,'stroke-width':5}),path(stage,'',{fill:BLUE})];
+  txt(p,'位移 = 矩形面积 + 三角形面积',150,420,undefined,{size:23,fill:COL.dim});
+  const px=t=>170+t/4*560,py=v=>650-v/12*180;
+  arw(stage,145,650,750,650,COL.dim,3);arw(stage,170,670,170,450,COL.dim,3);
+  for(const t of [0,1,2,3,4]){line(stage,`M${px(t)} 642V658`,2.5,COL.faint);txt(stage,String(t),px(t),682,undefined,{size:18,fill:COL.dim,anchor:'middle',font:MATH});}
+  for(const v of [0,4,8,12]){line(stage,`M162 ${py(v)}H178`,2.5,COL.faint);txt(stage,String(v),154,py(v)+7,undefined,{size:18,fill:COL.dim,anchor:'end',font:MATH});}
+  txt(stage,'t / s',755,690,undefined,{size:20,fill:COL.dim,font:MATH});txt(stage,'v / (m/s)',145,450,undefined,{size:20,fill:COL.dim,font:MATH});
+  const lineV=path(stage,`M${px(0)} ${py(4)}L${px(4)} ${py(12)}`,{stroke:GRN,'stroke-width':4});
+  const rect=path(stage,'',{fill:BLUE,stroke:'none'},{o:.16});
+  const tri=path(stage,'',{fill:ORAN,stroke:'none'},{o:.2});
+  const cursor=path(stage,'',{stroke:COL.faint,'stroke-width':2,'stroke-dasharray':'7 7'});
+  const dot=spot(stage,px(3),py(10),8,RED);put(dot,{o:1,s:1});
+  const tim=txt(stage,'',600,420,undefined,{size:27,fill:BLUE,font:MATH,anchor:'end'});
+  const area=txt(stage,'',150,500,undefined,{size:22,fill:COL.dim});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const state=txt(stage,'',150,785,undefined,{size:23,fill:COL.dim});
+  function update(raw){
+    const s=c07State(raw);put(car,{x:150+s.x/32*570,y:360});setArw(vs,vh,150+s.x/32*570,315,150+s.x/32*570+s.v*10,315);
+    const base=py(4),zero=py(0),x1=px(s.t);
+    rect.setAttribute('d',`M${px(0)} ${zero}L${px(0)} ${base}L${x1} ${base}L${x1} ${zero}Z`);
+    tri.setAttribute('d',`M${px(0)} ${base}L${x1} ${base}L${x1} ${py(s.v)}Z`);
+    cursor.setAttribute('d',`M${x1} ${zero}V${py(s.v)}`);put(dot,{x:x1,y:py(s.v)});
+    tim.textContent=`t = ${s.t.toFixed(1)} s`;
+    area.textContent=`矩形 = ${s.rect.toFixed(1)} m    三角形 = ${s.tri.toFixed(1)} m`;
+    read.textContent=`v = ${s.v.toFixed(1)} m/s    x = ${s.x.toFixed(1)} m`;
+    state.textContent=s.t===0?'t=0：面积为零，位移为零':`位移 = ${s.rect.toFixed(1)} + ${s.tri.toFixed(1)} = ${s.x.toFixed(1)} m`;
+    return s;
+  }
+  c07Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){area.style.visibility=hidden?'hidden':'visible';read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};
+  update(3);P.cleanup.push(()=>{c07Explore=null;});
+}
+
+const BEATS=[
+['intro','速度怎样累积位移',(m,D)=>{const p=panel(0);txt(p,'必修一 · 第二章 · 第 3 节',150,150,.1,{size:25,fill:COL.dim});txt(p,'位移与时间的关系',350,215,m('go'),{size:54,weight:700});const g=c7Graph(p);c7Shade(p,g,`M${g.px(0)} 720V${g.py(2)}L${g.px(4)} ${g.py(10)}V720Z`,BLUE,.2);c7Slope(p,g,m('go'));txt(p,'图线下的面积 → 位移',500,570,m('go',.4),{size:36,fill:BLUE});}],
+['rectangle','匀速：矩形面积',(m,D)=>{const p=panel(0);c7Head(p,'先从匀速开始');const g=c7Graph(p,{v0:2,a:0,tmax:4,vmax:3});c7Shade(p,g,`M260 720V${g.py(2)}H${g.px(4)}V720Z`,BLUE,m('area'));c7Slope(p,g,m('go'));fml(p,'x = vt = 2 × 4 = 8 m',350,540,m('area'),{size:38,fill:BLUE});c7Notes(p,[['横边：时间 /s'],['纵边：速度 /(m/s)'],['物理面积单位：m',BLUE],['不是量屏幕像素',GRN]]);}],
+['slice','小矩形逼近梯形',(m,D)=>{const p=panel(0);c7Head(p,'分割越细，近似越好');const g=c7Graph(p);c7Slope(p,g,m('go'));const groups=[4,12,40].map(n=>{const z=G(p,{o:0});for(let i=0;i<n;i++){const t=4*i/n,v=2+2*t;mk('rect',{x:g.px(t),y:g.py(v),width:820/n,height:720-g.py(v),fill:'#bad1ef',stroke:BLUE,'stroke-width':n>12?.6:1.2},z);}return z;});show(groups[0],m('go'),.5);hide(groups[0],m('fine'),.3);show(groups[1],m('fine'),.5);hide(groups[1],m('fine',2),.3);show(groups[2],m('fine',2),.5);c7Notes(p,[['每段近似匀速'],['起点取值：偏小'],['4 段 → 12 段 → 40 段',BLUE],['总和接近真实位移',GRN]]);}],
+['trapezoid','矩形加三角形',(m,D)=>{const p=panel(0);c7Head(p,'四秒位移：两块面积相加');const g=c7Graph(p);c7Shade(p,g,`M260 720V${g.py(2)}H1080V720Z`,BLUE,m('go'));c7Shade(p,g,`M260 ${g.py(2)}H1080V${g.py(10)}Z`,ORAN,m('calc'));c7Slope(p,g,.2);txt(p,'8 m',650,684,m('calc'),{size:30,fill:BLUE,font:MATH});txt(p,'16 m',850,500,m('calc',.2),{size:34,fill:ORAN,font:MATH});c7Notes(p,[['v₀ = 2 m/s',ORAN],['v = 10 m/s',ORAN],['矩形：2 × 4 = 8',BLUE],['三角：½ × 4 × 8',ORAN],['= 16 m',ORAN],['位移：24 m',RED]]);}],
+['q1','小测：图线下面积',()=>{const p=panel(0);txt(p,'匀变速直线运动 · 速度均为正',170,215,.1,{size:34});fml(p,'v₀ = 2 m/s，v = 10 m/s，t = 4 s',170,335,.2,{size:40});txt(p,'梯形 = 矩形 + 三角形',170,455,.3,{size:34,fill:BLUE});},{ask:done=>quiz(BAND,[{id:'c-area',prompt:['这段运动的位移是多少？'],build:blanks([{parts:['x = ',{box:'24'},' m'],why:'x = 2 × 4 + ½ × 4 × (10 − 2) = 8 + 16 = 24 m。',hint:'也可用梯形面积：(2 + 10) × 4 / 2。'}])}],done)}],
+['formula','位移时间公式',(m,D)=>{const p=panel(0);c7Head(p,'把图形里的数换成字母');fml(p,'矩形：v₀t',220,280,m('go'),{size:46,fill:BLUE});fml(p,'三角形：½t(v − v₀)',220,405,m('go',.3),{size:46,fill:ORAN});fml(p,'v − v₀ = at',220,530,m('calc'),{size:44,fill:RED});mk('rect',{x:180,y:595,width:950,height:125,rx:16,fill:'#eef2fa',stroke:BLUE,'stroke-width':2},p);fml(p,'x = v₀t + ½at²',230,680,m('calc',.5),{size:58,fill:BLUE});c7Notes(p,[['条件：a 恒定',GRN],['x 表示位移',BLUE],['非零初位置时：'],['末位置 = 初位置 + x'],['各量带正负号',RED]]);}],
+['average','平均速度的特殊关系',(m,D)=>{const p=panel(0);c7Head(p,'同一梯形，另一种算法');fml(p,'x = ½(v₀ + v)t',220,280,m('go'),{size:52,fill:BLUE});fml(p,'平均速度 = x / t',220,420,m('go',.4),{size:46,fill:ORAN});fml(p,'= (v₀ + v) / 2',220,540,m('end'),{size:52,fill:ORAN});fml(p,'= (2 + 10) / 2 = 6 m/s',220,690,m('example'),{size:42,fill:ORAN});c7Notes(p,[['首末速度取平均'],['仅限匀变速',RED],['一般定义：位移/时间',GRN],['不能任意套用']]);}],
+['explore','拖动时刻，看矩形加三角形',()=>{c07ExploreStage();},{ask:done=>EXPLORE.mount({
+ id:'ch07-area-displacement',title:'v-t 图下的位移面积',
+ question:'v₀=4 m/s，a=2 m/s²。t=3 s 时位移是多少？',
+ options:['12 m','21 m','30 m'],right:1,
+ correct:'对：x=v₀t+½at²=4×3+½×2×3²=21 m。矩形面积 12 m，三角形面积 9 m。',
+ wrong:'再想：位移是矩形面积 4t 与三角形面积 ½at² 的和，不是只取矩形或只取末速度乘时间。',
+ fixed:'固定 v₀=4 m/s、a=2 m/s²；只改变时刻 t。',printFixed:'固定 v₀=4 m/s、a=2 m/s²，只改变时刻 t。',
+ control:{type:'range',label:'时刻 t',value:3,min:0,max:4,step:0.1,unit:'s'},
+ reveal:()=>c07Explore.reveal(),update:value=>{const s=c07Explore.update(value);return{readout:`t=${s.t.toFixed(1)} s：矩形=${s.rect.toFixed(1)} m，三角形=${s.tri.toFixed(1)} m，x=${s.x.toFixed(1)} m`,state:s.t===0?'t=0：面积为零':`位移 = 矩形 + 三角形 = ${s.x.toFixed(1)} m`};},
+ hide:hidden=>c07Explore.setTeacher(hidden),
+ data:()=>{const rows=[];for(let i=0;i<=8;i++){const s=c07State(i*.5);rows.push([s.t.toFixed(1),s.v.toFixed(1),s.rect.toFixed(1),s.tri.toFixed(1),s.x.toFixed(1)]);}return{filename:'ch07-area-displacement.csv',headers:['t_s','v_m_s','rect_m','triangle_m','x_m'],rows};},
+ paper:['在 v-t 图上标出 t=3 s 的矩形和三角形。','分别计算矩形、三角形面积和总位移。','解释为什么位移等于图线与时间轴围成的面积。'],done}),dur:1}],['eliminate','不给时间，消去时间',(m,D)=>{const p=panel(0);c7Head(p,'相同模型，消去 t');fml(p,'v = v₀ + at',210,265,m('go'),{size:44,fill:ORAN});fml(p,'x = ½(v₀ + v)t',210,380,m('go',.4),{size:44,fill:BLUE});fml(p,'v² − v₀² = 2ax',210,525,m('relation',2),{size:62,fill:RED});fml(p,'10² − 2² = 2 × 2 × 24',210,675,m('calc',.4),{size:42});txt(p,'96 = 96',210,760,m('calc',.7),{size:38,fill:GRN,font:MATH});c7Notes(p,[['适合：不涉及时间'],['仍要求 a 恒定',GRN],['x 是带符号位移',BLUE],['平方不能决定方向',RED]]);}],
+['q2','小测：不求时间',()=>{const p=panel(0);txt(p,'物体从静止向正方向匀加速',170,220,.1,{size:34});fml(p,'a = 2 m/s²，x = 9 m',170,340,.2,{size:44});fml(p,'v² − v₀² = 2ax',170,465,.3,{size:44,fill:RED});},{ask:done=>quiz(BAND,[{id:'c-no-time',prompt:['末速度的大小是多少？'],build:blanks([{parts:[{box:'6'},' m/s'],why:'v² = 2 × 2 × 9 = 36，速度沿正方向，故 v = 6 m/s。',hint:'先算平方，再按题意取正向速度。'}])}],done)}],
+['brake','停止后不再增加位移',(m,D)=>{const p=panel(0);c7Head(p,'刹车距离由三角形面积求出');const g=c7Graph(p,{v0:12,a:-3,tmax:4,vmax:12,xmax:6});c7Shade(p,g,`M260 720V${g.py(12)}L${g.px(4)} 720Z`,BLUE,m('go'));c7Slope(p,g,.2);draw(path(p,`M${g.px(4)} 720H${g.px(6)}`,{stroke:GRN,'stroke-width':6},{d:0}),m('stop'),1.2);txt(p,'24 m',430,590,m('go',.3),{size:40,fill:BLUE,font:MATH});txt(p,'无新增面积',880,640,m('stop'),{size:28,fill:GRN});c7Notes(p,[['v₀ = 12 m/s'],['a = −3 m/s²',RED],['t停 = 4 s'],['x停 = ½ × 4 × 12'],['= 24 m',BLUE],['6 s 总位移仍24 m',GRN]]);}],
+['wrap','选公式，也看条件',(m,D)=>{const p=panel(0);txt(p,'位移的三条线索',150,160,.1,{size:46,weight:650});[['v-t 带符号面积 → 位移',BLUE],['x = v₀t + ½at²',BLUE],['v² − v₀² = 2ax',RED],['匀变速：平均速度 = (v₀+v)/2',ORAN]].forEach(([s,c],i)=>fml(p,s,200,295+i*125,m('go',i*.3),{size:38,fill:c}));txt(p,'轴上方正、下方负：代数和是位移',200,785,m('go',1.1),{size:27,fill:BLUE});txt(p,'绝对面积和是路程；停车或变 a 先分段',200,835,m('go',1.5),{size:27,fill:GRN});}],
+['final1','课后练习',()=>{panel(0);},{ask:done=>quiz(SCREEN,C7P,done,'课后练习')}],['finish','完成',()=>{panel(0);},{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));
+const C7P=[
+{id:'p-1',prompt:['物体从静止沿正方向做匀加速直线运动，a = 2 m/s²，3 s 内位移是多少？'],build:blanks([{parts:[{box:'9'},' m'],why:'x = ½at² = ½ × 2 × 3² = 9 m。',hint:'时间要平方。'}])},
+{id:'p-2',prompt:['取向右为正，物体匀加速直线运动，v₀ = 3 m/s，a = 2 m/s²，2 s 内位移是多少？'],build:blanks([{parts:[{box:'10'},' m'],why:'x = 3 × 2 + ½ × 2 × 2² = 6 + 4 = 10 m。',hint:'不要漏掉初速度贡献。'}])},
+{id:'p-3',prompt:['物体匀变速直线运动，初速度 4 m/s，末速度 12 m/s，均沿正方向。这段的平均速度是多少？'],build:blanks([{parts:[{box:'8'},' m/s'],why:'匀变速运动平均速度为 (4 + 12)/2 = 8 m/s。',hint:'使用初末速度的算术平均。'}])},
+{id:'p-4',prompt:['沿原行驶方向为正，汽车 v₀ = 12 m/s，以 a = −3 m/s² 刹车至静止后不再运动。开始刹车后 6 s 内的路程是多少？'],build:blanks([{parts:[{box:'24'},' m'],why:'4 s 已停下，停车路程为 (0² − 12²)/(2 × −3) = 24 m；之后不再增加。',hint:'先看是否已经停车。'}])},
+{id:'p-5',prompt:['哪一种运动可以直接用 (v₀ + v)/2 求整段平均速度？'],build:choice([['任意变速直线运动'],['匀变速直线运动'],['只要速度一直增大就行']],1,'此关系来自速度时间图的梯形面积，要求整段加速度恒定。',['一般变速运动需用位移除以时间。',null,'速度增加不代表加速度恒定。'])}
+];boot();</script></body></html>

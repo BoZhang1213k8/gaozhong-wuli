@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ch53 纸笔两单｜课堂支持</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeece5;color:#202625;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:1.65rem}h2{font-size:1.35rem}h3{font-size:1.08rem;margin:1rem 0 .4rem}p{margin:.5rem 0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px}a{color:#155c77}button{font:inherit;padding:.5rem 1rem;border:1px solid #53685d;border-radius:6px;background:white;color:#202625;cursor:pointer}a:focus-visible,button:focus-visible,.scroll:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}.sheet{background:#fffdf7;border:1px solid #c9c8bf;border-radius:8px;padding:24px;margin:20px 0}.tag{font-weight:700;color:#536255}.meta{border-bottom:1px solid #89958e;padding-bottom:10px}.blank{min-height:86px;border:1px solid #b7c0b8;border-radius:3px;margin:9px 0;background:repeating-linear-gradient(transparent,transparent 28px,#e2e6df 29px)}.small{min-height:58px}.scroll{max-width:100%;overflow-x:auto}table{width:100%;min-width:440px;border-collapse:collapse;margin:9px 0}th,td{border:1px solid #9ca89e;padding:8px;text-align:center}.notice{border-left:4px solid #667c6b;padding:8px 12px;background:#f1f4ed}.write-line{border-bottom:1px solid #89958e;display:inline-block;min-width:120px}.hint{font-size:.92rem;color:#47554c}footer{margin-top:16px;border-top:1px solid #acb6ad;padding-top:8px}
+@media(max-width:600px){main{padding:10px}.sheet{padding:14px}h1{font-size:1.4rem}table{font-size:.94rem}.toolbar{gap:10px}.blank{min-height:100px}}
+@page{size:A4;margin:14mm}@media print{body{background:white;font-size:10.5pt;line-height:1.45}main{padding:0;max-width:none}.screen-only{display:none!important}.sheet{margin:0;padding:0;border:0;border-radius:0;break-after:page}.sheet:last-child{break-after:auto}.blank{min-height:17mm;break-inside:avoid}.small{min-height:12mm}.scroll{overflow:visible}table{min-width:0}h2,h3{break-after:avoid}footer{font-size:9pt}}
+</style></head><body><main>
+<header class="screen-only"><h1>闭合电路：两张纸笔单</h1><p class="notice">课堂支持材料。两单合计建议20分钟；每单基础6分钟＋提升4分钟。领取不代表做完，也不是软件理解认证。此学生页不含教师答案。</p><nav class="toolbar" aria-label="纸笔导航"><button type="button" onclick="window.print()">打印两张任务单</button><a href="#A">A单</a><a href="#B">B单</a><a href="handfill.html">模型读数手填表</a></nav></header>
+<section class="sheet" id="A" aria-labelledby="A-title">
+<p class="tag">A单 · 新源的电流与路端电压 · 10分钟</p><h2 id="A-title">先写条件，再用证据解释</h2><p class="meta">姓名 <span class="write-line"></span> 日期 <span class="write-line"></span> 原run/记录编号 <span class="write-line"></span></p>
+<p>基础工况：静态电源 <strong>E=9 V、r=1 Ω</strong>，恒温欧姆外阻 <strong>R=2 Ω</strong>；理想导线，测表无加载。不讨论启动、温升或电池耗尽。</p>
+<h3>基础 · 6分钟</h3><p>1. 画一个包含理想源、内阻和外阻的串联闭合电路，标明源两端与实物电源输出端、正向电流、路端电压与内降。</p><div class="blank" aria-label="A电路作图区"></div>
+<p>2. 列方程并求I、U、内降，写清A/V/Ω单位；用电压关系检查结果。不要只填数字。</p><div class="blank" aria-label="A基础计算区"></div>
+<h3>提升 · 4分钟</h3><p>3. 一份未标定源的两组读数如下：来自<strong>同一静态源、不同恒温欧姆负载、理想测表无加载，且两次电流不同</strong>。由读数画U(I)线、求E与r；不能直接抄基础题已知值代替推导。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="A提升题给定读数"><table><thead><tr><th>读数</th><th>I / A</th><th>U / V</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>8</td></tr><tr><td>2</td><td>3</td><td>6</td></tr></tbody></table></div><div class="blank small" aria-label="A提升图线与推导区"></div>
+<p>4. 对这份读数对应的源，真开路时U与效率如何表述？若电压表输入电阻有限，为什么读数不一定等于E？未给表内阻，只需定性说明，不编造数值误差。</p><div class="blank small" aria-label="A边界解释区"></div>
+<footer>自查：□ 条件完整　□ 单位完整　□ 写明使用的两条原证据　□ 仍有疑问并如实标出<br>实际用时：______ 分钟；疑问：________________________________________________</footer>
+</section>
+<section class="sheet" id="B" aria-labelledby="B-title">
+<p class="tag">B单 · 新条件下的功率与效率 · 10分钟</p><h2 id="B-title">比较“输出多”与“比例高”</h2><p class="meta">姓名 <span class="write-line"></span> 日期 <span class="write-line"></span> 原run/记录编号 <span class="write-line"></span></p>
+<p>基础工况：同一静态电源 <strong>E=8 V、r=2 Ω</strong>，只比较恒温欧姆外阻 <strong>R=2 Ω</strong> 与 <strong>R=6 Ω</strong>。理想导线、测表无加载，源参数固定；不计额定功率限制。</p>
+<h3>基础 · 6分钟</h3><p>1. 两个条件分别求I、U、源功率、外功率、内功率及效率。功率用W；效率无量纲。写出每个条件的功率账本。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="B基础空白结果表，可横滚"><table><thead><tr><th>R / Ω</th><th>I / A</th><th>U / V</th><th>P源 / W</th><th>P外 / W</th><th>P内 / W</th><th>η / 1</th></tr></thead><tbody><tr><td>2</td><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>6</td><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div class="blank small" aria-label="B基础计算区"></div>
+<p>2. 哪个条件外功率更大？哪个条件效率更高？用上表两条新条件的计算记录说明比较理由；不要把两者当成同一指标。</p><div class="blank small" aria-label="B比较理由区"></div>
+<h3>提升 · 4分钟</h3><p>3. 在E&gt;0、r&gt;0、R≥0的静态欧姆模型下，从P外=EI−rI²出发，用平方非负证明最大外功率条件；再求本纸笔源的最大值及当时效率。注明“不计额定限制”。</p><div class="blank" aria-label="B配方证明区"></div>
+<p>4. 仅作虚拟推理：此<strong>8 V</strong>新源的外阻变为0，内阻仍为2 Ω，求I、U与三种功率，解释为什么不能沿用主课6 V源的短路数值。</p><div class="blank small" aria-label="B外短边界计算区"></div>
+<p class="notice">禁止实物短接。此模型不模拟瞬态、温升或损坏，不提供任何安全时长；r=0理想源短路不在本模型适用范围。</p>
+<footer>自查：□ W轴与无量纲η分开　□ 写清源条件　□ 未把领取当完成<br>实际用时：______ 分钟；仍不能解释的问题：______________________________________</footer>
+</section></main></body></html>

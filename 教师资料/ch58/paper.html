@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第58课 · 电磁感应 · A/B离屏纸笔</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1f2427; background: #e9e6dd; font: 9.5pt/1.3 "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .screen-note { max-width: 186mm; margin: 16px auto; font-size: 12pt; }
+    .sheet { width: 186mm; height: 270mm; margin: 16px auto; background: #fbfaf5; display: grid; grid-template-rows: 14mm 36mm 55mm 70mm 72mm 8mm; gap: 3mm; }
+    header { border-bottom: 1.5px solid #1f2427; }
+    h1 { margin: 0 0 1mm; font-size: 15pt; line-height: 1.2; }
+    h2 { margin: 0 0 1.4mm; font-size: 11pt; line-height: 1.25; }
+    p { margin: 0 0 1.4mm; }
+    .identity { font-size: 9pt; }
+    .model { border: 1px solid #59645f; padding: 2mm; font-size: 9pt; line-height: 1.25; }
+    .model p { margin-bottom: 1mm; }
+    .small { font-size: 9pt; }
+    .task { border-top: 1px solid #67746d; padding-top: 1.5mm; break-inside: avoid; }
+    table { border-collapse: collapse; width: 100%; font-size: 9pt; table-layout: fixed; }
+    th, td { border: 1px solid #777; padding: 1mm; text-align: left; font-weight: normal; overflow-wrap: anywhere; }
+    th { font-size: 8.5pt; }
+    tbody tr { height: 7mm; }
+    .foundation { display: grid; grid-template-columns: 72mm 1fr; gap: 3mm; margin-top: 2mm; }
+    .sketches { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+    .draw { height: 25mm; border: 1px solid #8a8a8a; padding: 1mm; font-size: 8.5pt; }
+    .line { height: 6.5mm; border-bottom: 1px solid #969696; font-size: 9pt; }
+    .revision { margin-top: 1.5mm; }
+    .split { display: grid; grid-template-columns: 99mm 1fr; gap: 3mm; margin-top: 1.5mm; }
+    .graph { width: 100%; height: 30mm; display: block; }
+    footer { border-top: 1px solid #777; padding-top: 1mm; display: flex; justify-content: space-between; align-items: start; gap: 3mm; font-size: 8pt; }
+    @media print {
+      html, body { margin: 0; padding: 0; background: white; }
+      .screen-note { display: none; }
+      .sheet { margin: 0; background: white; break-after: page; page-break-after: always; }
+      .sheet:last-of-type { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <p class="screen-note">两张 A4，各10分钟。打印选 A4、100%比例并关闭浏览器页眉页脚；请保留首稿，再写修订。领取本单不表示完成或理解。</p>
+  <section class="sheet" id="A" aria-labelledby="a-title">
+    <header>
+      <h1 id="a-title">第58课 A · 有磁通量就有持续电流？</h1>
+      <p class="identity">10分钟：基础3 / 中档4 / 拓展3　姓名________ 班级________ 日期________</p>
+    </header>
+    <aside class="model" aria-label="A模型与给定工具">
+      <p>给定模型，非实测：静止单匝闭合线圈，面积 S = 0.020 m²，总电阻 R = 2 Ω；+z 为纸外，从 +z 侧看逆时针为正绕行。给定匀强外场 B<sub>z</sub>(t) = 0.50 + kt（T）。</p>
+      <p>A 唯一可改 k ∈ {−0.40, −0.20, 0, +0.20, +0.40} T/s；各行为独立配置。主记录 t = 0.50 s，动态关系仅在 0 &lt; t &lt; 1 s 内使用。</p>
+      <p class="small">先写定性首稿，再用给定工具：Φ = SB<sub>z</sub>，ε = −Sk，I = ε/R；不要求导数、积分。无其它电源，忽略自感、电容、辐射与反作用；只讨论感应场方向，不计算其大小。</p>
+    </aside>
+    <section class="task" aria-labelledby="a-basic">
+      <h2 id="a-basic">1 · 基础 / 3分钟：先判断变化，再核数值</h2>
+      <p>比较 k = 0 与 +0.20 T/s：外 B 随时间变不变？在左框画正法线、外 B 和电流方向（为零请写明，不画假箭）；右表求主时刻各量，另写带单位方程。</p>
+      <div class="foundation">
+        <div class="sketches"><div class="draw">k = 0：线圈 / 正法线 / B / I</div><div class="draw">k = +0.20：线圈 / 正法线 / B / I</div></div>
+        <table aria-label="A基础计算留空"><thead><tr><th>k / (T/s)</th><th>Φ / Wb</th><th>ε / V</th><th>I / A</th></tr></thead><tbody><tr><td>0</td><td></td><td></td><td></td></tr><tr><td>+0.20</td><td></td><td></td><td></td></tr></tbody></table>
+      </div>
+      <div class="line">方程 / 单位：________________________________________________________</div>
+    </section>
+    <section class="task" aria-labelledby="a-middle">
+      <h2 id="a-middle">2 · 中档 / 4分钟：引用原记录，解释“阻碍变化”</h2>
+      <p>抄自己的两条不同非零 k（尽量一正一负）的原 ID，不用行号冒原 ID。首稿照抄，程序值另列；用给定式核 I，注明符号对应的绕行方向。</p>
+      <table aria-label="A原记录证据留空"><colgroup><col style="width:23%"><col style="width:13%"><col style="width:18%"><col style="width:18%"><col style="width:28%"></colgroup><thead><tr><th>原 ID（完整）</th><th>k / (T/s)</th><th>首稿 I（原文/单位）</th><th>程序 I / A</th><th>带单位方程 / 方向</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+      <p class="small revision">外 B 始终向纸外：k &lt; 0 时，感应场为何可以与外 B 同向？指出电流的条件是“非零 Φ”还是“Φ 在变化”，并补上闭合条件。画箭时分清物理量；箭长不代表感应场强。</p>
+      <div class="line">我的首稿解释：______________________________________________________</div>
+      <div class="line">依据原 ID 的修订 / 适用条件：__________________________________________</div>
+    </section>
+    <section class="task" aria-labelledby="a-transfer">
+      <h2 id="a-transfer">3 · 共同迁移与拓展解释 / 3分钟：先猜 → 核算 → 反思</h2>
+      <p>独立新配置：仅把外场初值 B₀ 从 0.50 改为 2.00 T；k = +0.20 T/s，S、R、主时刻及区间均不变。先猜 ε、I 并写理由，教师确认后另行核算。数值迁移人人尝试，可错；拓展解释可分层。</p>
+      <table aria-label="A迁移首稿与核算留空"><thead><tr><th>首猜 ε / V；I / A（保留原字）</th><th>另写核算式与结果（ε、I；可补 Φ）</th></tr></thead><tbody><tr style="height:12mm"><td></td><td></td></tr></tbody></table>
+      <div class="line">首猜理由 → 修订反思（哪些变 / 哪些不变）：_______________________________</div>
+      <p class="small revision">边界追问：未给 t = 0 以前及 t = 1 以后外场过程。端点 ε、I、方向、负载功率记 null，原因 endpoint_transient_not_modeled。它为何不能改写成物理量为 0？能否用内区间值断言端点瞬态？</p>
+      <div class="line">适用条件 / 端点解释：________________________________________________</div>
+      <div class="line">迁移仍疑惑或待核查：________________________________________________</div>
+    </section>
+    <footer><span>给定模型计算不等于独立实测；首分、计秒、领取均不认证理解。图式与理由待教师批阅。</span><span>第 1 / 2 页 · A</span></footer>
+  </section>
+  <section class="sheet" id="B" aria-labelledby="b-title">
+    <header>
+      <h1 id="b-title">第58课 B · 开路就没有感应电动势？</h1>
+      <p class="identity">10分钟：基础3 / 中档4 / 拓展3　姓名________ 班级________ 日期________</p>
+    </header>
+    <aside class="model" aria-label="B模型与给定工具">
+      <p>给定模型，非实测：同一静止单匝线圈，S = 0.020 m²；+z 纸外，逆时针为正。外场 B<sub>z</sub>(t) = 0.50 + 0.20t（T），主时刻 t = 0.50 s，动态量仅用于 0 &lt; t &lt; 1 s。</p>
+      <p>B 唯一可改：单一负载配置 R1 / R2 / R4 / R8 / open，闭合总电阻依次为 1 / 2 / 4 / 8 Ω。open 是独立开路配置，无持续传导电流；不是通电中途切断，不研究自感/电容瞬态。</p>
+      <p class="small">工具：ε = −Sk；闭合正阻 I = ε/R。ε 指沿取向几何闭合轮廓（含开口数学延拓）的感应电动势，不是任意引线两端电压。模型其余忽略条件同 A；端点未建模量仍记 null。</p>
+    </aside>
+    <section class="task" aria-labelledby="b-basic">
+      <h2 id="b-basic">1 · 基础 / 3分钟：分开判断 ε 与持续 I</h2>
+      <p>先猜只换负载时 ε/I 变不变，再核 R1、R2、open 的 ε 和 I（带单位）。左框画闭合/开口及正法线，标电流方向或无持续电流；哪个配置可检验“没有 I 就没有 ε”？</p>
+      <div class="foundation">
+        <div class="sketches"><div class="draw">R2：闭合轮廓 / 正向 / I</div><div class="draw">open：开口 / 正向 / I</div></div>
+        <table aria-label="B基础计算留空"><thead><tr><th>配置</th><th>ε / V</th><th>I / A</th></tr></thead><tbody><tr><td>R1</td><td></td><td></td></tr><tr><td>R2</td><td></td><td></td></tr><tr><td>open</td><td></td><td></td></tr></tbody></table>
+      </div>
+      <div class="line">方程 / 反例理由：____________________________________________________</div>
+    </section>
+    <section class="task" aria-labelledby="b-middle">
+      <h2 id="b-middle">2 · 中档 / 4分钟：原 ID、固定量与 I—G</h2>
+      <p>引用 open 与一个闭合配置的原 ID；首稿和程序值分列。写共同固定量和唯一变化项。闭合 G = 1/R，open 等效 G = 0；G 的单位 S（西门子）不同于面积 S（m²）。</p>
+      <table aria-label="B原记录证据留空"><thead><tr><th>原 ID / 配置</th><th>首稿 ε、I（原文）</th><th>程序 ε / V、I / A</th><th>G / S</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+      <div class="split">
+        <div class="small"><p>提升：按实际 G 分度描两点并写 I—G 关系；基础可用上表和定性解释起步。</p><div class="line">固定量 / 唯一变量：____________________</div><div class="line">首稿 → 修订（据原 ID）：________________</div><div class="line">open 的 R 为 null 而 I 可为 0，原因：______</div></div>
+        <svg class="graph" viewBox="0 0 260 112" role="img" aria-label="待学生标分度并描点的I-G坐标轴，I单位毫安，G单位西门子">
+          <path d="M22 18H239M235 15L239 18L235 21M30 4V103M27 8L30 4L33 8" fill="none" stroke="#333" stroke-width="1"/>
+          <path d="M70 15V21M110 15V21M150 15V21M190 15V21M27 42H33M27 66H33M27 90H33" fill="none" stroke="#777"/>
+          <text x="12" y="14" font-size="10">0</text><text x="178" y="11" font-size="11">G / S</text><text x="38" y="103" font-size="11">I / mA（正向上）</text>
+          <text x="53" y="44" font-size="10" fill="#555">自行标等距分度 / 描点</text>
+        </svg>
+      </div>
+    </section>
+    <section class="task" aria-labelledby="b-transfer">
+      <h2 id="b-transfer">3 · 共同迁移与拓展解释 / 3分钟：先猜 → 核算 → 反思</h2>
+      <p>保持 open，仅把 k 从 +0.20 改为 +0.40 T/s，其余不变。首猜 ε、持续 I 与理由；教师确认后另行核算，再独立写反思。共同数值迁移须尝试，可错，不能用“拓展”跳过。</p>
+      <table aria-label="B迁移首稿与核算留空"><thead><tr><th>首猜 ε / V；I / A（保留原字）</th><th>另写核算式与结果</th></tr></thead><tbody><tr style="height:10mm"><td></td><td></td></tr></tbody></table>
+      <div class="line">首猜理由 → 修订反思：I 仍为零能推出通量不变吗？_________________________</div>
+      <p class="small revision">另取独立闭合 R2 主配置（k = +0.20）：用 P<sub>R</sub> = I²R 与 εI 核负载耗散，写带单位方程。能否把它当场源全部输入？本模型缺少什么？open 时能否直接算 0² × null？</p>
+      <div class="line">功率方程 / 数值 / 单位：______________________________________________</div>
+      <div class="line">功率范围 / 开路与端点条件 / 仍待核查：__________________________________</div>
+    </section>
+    <footer><span>保留原 ID、首稿和另写修订；提交不认证理解。实际用时、实体打印与纸笔批阅尚未验证。</span><span>第 2 / 2 页 · B</span></footer>
+  </section>
+</body>
+</html>

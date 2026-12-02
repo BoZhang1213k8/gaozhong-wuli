@@ -1,0 +1,339 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实验：练习使用多用电表</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><style>
+#ch51-lab{position:absolute;left:1260px;top:110px;width:290px;max-height:720px;overflow:auto;box-sizing:border-box;padding:16px;background:#f7f8f1;border:1px solid #cbd4cd;border-radius:14px;font:17px/1.5 system-ui,sans-serif;color:#253945;pointer-events:auto;overscroll-behavior:contain}
+#ch51-lab h2{font-size:25px;margin:0 0 8px}#ch51-lab h3{font-size:20px;margin:16px 0 8px}
+#ch51-lab p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}#ch51-lab label{display:block;margin:12px 0}
+#ch51-lab input:not([type=checkbox]),#ch51-lab select,#ch51-lab textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #8eaaa5;border-radius:6px;background:white;color:#253945}
+#ch51-lab textarea{min-height:85px;resize:vertical}#ch51-lab button{display:block;width:100%;font:inherit;padding:10px;margin:9px 0;border:1px solid #6d9392;border-radius:8px;background:#edf4ed;color:#253945;text-align:left;cursor:pointer}
+#ch51-lab button:disabled{opacity:.45;cursor:default}#ch51-lab a{display:block;margin:10px 0;color:#235f84}#ch51-lab table{font-size:14px;border-collapse:collapse;min-width:720px}#ch51-lab td,#ch51-lab th{border:1px solid #cad3ce;padding:7px}#ch51-lab details{overflow-x:auto}#ch51-lab pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}#ch51-lab .ch51-original{font-size:15px;border-left:3px solid #789a91;padding-left:8px}
+#ch51-message{color:#964638}#ch51-pause-status{font-weight:600}#ch51-teacher-tools{position:absolute;left:1260px;top:10px;width:290px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:4px 8px;font:14px/1.2 system-ui;color:#253945;z-index:9}#ch51-teacher-tools button{font:inherit;border:1px solid #a0b1a6;border-radius:4px;padding:5px;background:#f7f8f1}#ch51-teacher-tools label{display:flex;align-items:center;gap:3px}
+.paused-mark{display:none!important}.ch51-hide-conclusions .fb,.ch51-hide-conclusions .explain,.ch51-hide-conclusions .feedback,.ch51-hide-conclusions .why,.ch51-hide-conclusions .hint,.ch51-hide-conclusions .answer{visibility:hidden!important}
+#ch51-question-clarifiers{position:absolute;left:100px;top:150px;width:1090px;font:20px/1.5 system-ui;background:#fff8e5;border:1px solid #d9c89b;border-radius:10px;padding:12px;color:#674d2b;box-sizing:border-box;pointer-events:auto}#ch51-question-clarifiers p{margin:0}
+#ui > .card.quiz{left:100px!important;top:255px!important;width:1100px!important;max-height:575px;overflow:auto;box-sizing:border-box}#ui > .card.quiz .body{max-width:100%}
+</style></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 51, label: '第 11.5 节', title: '实验：练习使用多用电表', minutes: 45, language: 'zh', film: false, next: '../ch52/' };
+const LESSON23 = {
+  "number": 51,
+  "section": "11.5",
+  "title": "实验：练习使用多用电表",
+  "subtitle": "同一个指针位置，换量程后还能直接读原来的数字吗？",
+  "unit": "必修三 · 第十一章 电路及其应用",
+  "icon": "electric",
+  "workedExample": [
+    "电表直流电压盘均匀分 30 格，指到第 12 格，量程为 15 V。求读数。",
+    "满偏 15 V 对应 30 格，每格 0.50 V。",
+    "第 12 格对应 12 × 0.50 = 6.0 V。",
+    "换成 3 V 挡，同一针位读 1.2 V；欧姆刻度不能照搬等分算法。"
+  ],
+  "methodNarration": "[[s1]]这是单独的刻度练习。直流电压盘从零到满偏均匀分三十格，针指到十二格，量程十五伏。先读这一挡。[[s2]]先确定满偏值。十五伏对应三十格，每一格就是零点五伏。[[s3]]从零数到第十二格，十二乘零点五，读数是六伏。[[s4]]如果只做刻度换算，三伏挡的同一针位代表一点二伏。真实接入电路换挡时，读数和针位还要重新观察。欧姆盘也不能用这套等分算法。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "实验：练习使用多用电表",
+      "narration": "[[title]]同一只表的指针指在同一格，换挡以后这格代表多少伏？接入电路后，换量程还可能改变表对电路的影响。先分开思考指针位置、所用量程和电路实际的电压，再用模型核对。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "voltage",
+      "kind": "lesson",
+      "title": "A · 只换电压量程",
+      "narration": "[[go]]准备第一段探究。这台直流电压表始终并联在同一只定值电阻两端，红笔接高电势端，电源和接法都固定。你只改变电压量程。[[force]]从五百伏挡换到十伏挡，表针怎样变，电阻两端的实际电压又怎样变？先保存预测和理由，再观察。模型数值与人工估读要分开记录，不要把多位数字当作实物精度。",
+      "visual": {
+        "type": "ch51-kernel-controller",
+        "title": "A · 只换电压量程",
+        "notes": [
+          "先预测并保留理由，再在固定条件下逐次观察。"
+        ]
+      }
+    },
+    {
+      "id": "current",
+      "kind": "lesson",
+      "title": "测电流：串联并注意极性",
+      "narration": "[[go]]这是独立的电流测量示意，不加入刚才的量程记录。电流表从断开的支路缺口串入，电流从红表笔流入、黑表笔流出；真实实验换接前应先断开电路。[[combine]]电流挡的低内阻若跨接有电势差的两点，可能形成低阻旁路并改变原电路。后果取决于电源、回路和保护条件，不能靠实接电源来试。",
+      "visual": {
+        "type": "ch51-kernel-controller",
+        "title": "独立成表RA=1 Ω闭路，无针位模型"
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。用多用电表测电压时，表应怎样连接？",
+      "visual": {
+        "title": "电压挡并联",
+        "notes": [
+          "与被测元件并联",
+          "红笔高电势",
+          "黑笔低电势"
+        ],
+        "formula": "V 挡 → 并联"
+      },
+      "question": {
+        "id": "c-voltage",
+        "type": "choice",
+        "prompt": "用多用电表的电压挡测某元件两端电压，正确接法是？",
+        "options": [
+          "与元件串联",
+          "与元件并联",
+          "直接接电源两端且不限量程",
+          "断开元件"
+        ],
+        "right": 1,
+        "why": "测电压时电压表与被测元件并联，并选择合适量程，红表笔接高电势端。",
+        "wrong": [
+          "串联会改变电路并测不到两端电压。",
+          "并联是正确接法。",
+          "必须选择合适量程，避免损坏。"
+        ]
+      }
+    },
+    {
+      "id": "resistance",
+      "kind": "lesson",
+      "title": "B · 只换参比电阻",
+      "narration": "[[go]]第二段只改变待测的参比电阻。主实验固定一百倍挡，采用已完成欧姆调零的教学等效模型；待测电阻已隔离，没有外部电源或残余储能。[[force]]把两千欧换成四千欧，指针会往哪边？偏转分数会减半吗？先押一个判断，再用六条记录检验。观察用时不是电阻随时间变化的过程。",
+      "visual": {
+        "type": "ch51-kernel-controller",
+        "title": "B · 只换参比电阻",
+        "notes": [
+          "先预测并保留理由，再在固定条件下逐次观察。"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。欧姆挡读数 12，倍率为 ×100，所测电阻多大？",
+      "visual": {
+        "title": "读数乘倍率",
+        "notes": [
+          "表盘读数 12",
+          "倍率 ×100",
+          "电阻 1200 Ω"
+        ],
+        "formula": "R = 12 × 100"
+      },
+      "question": {
+        "id": "c-ohm",
+        "type": "blanks",
+        "prompt": "欧姆挡表盘读数为 12，所选倍率为 ×100。求所测电阻。",
+        "rows": [
+          {
+            "parts": [
+              "R = ",
+              {
+                "box": "1200"
+              },
+              " Ω"
+            ],
+            "why": "R=12×100=1200 Ω。",
+            "hint": "欧姆挡读数要乘以倍率。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "safety",
+      "kind": "lesson",
+      "title": "使用后的挡位",
+      "narration": "[[go]]现在把换挡和调零单独练清楚。先脱离被测物，再换倍率；短接两笔后，必须手动调到欧姆零，再测量。机械零是无输入时的基准，欧姆零是短接时的基准，两者不是一个操作。[[combine]]如果短接仍调不到零，不要把它解释成被测电阻无穷大。有关闭挡就按仪器说明关闭；没有关闭挡的仪器，也要遵照具体说明复位，交流最高挡不是通用安全保证。",
+      "visual": {
+        "type": "ch51-calibration-card",
+        "title": "独立校零与安全边界",
+        "notes": [
+          "机械零与欧姆零分开",
+          "有OFF优先OFF；否则遵循具体仪器说明"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收束这节课。[[w1]]第一，指针更靠右不等于实际电压必然更大，要同时看量程与电路。[[w2]]第二，欧姆盘不是一把均匀的直尺，固定倍率下阻值和偏转分数不是正比。[[w3]]第三，只有满足隔离、断电和校准条件，才谈有效的电阻读数。[[w4]]第四，把数据带走作图，再用两张各十分钟的纸笔任务画接法、列方程、写证据。软件记录不能代替书面论证。",
+    "points": [
+      "针位、量程、加载分开解释",
+      "欧姆盘左∞右0且非线性",
+      "有效测阻需隔离与本代校准",
+      "模型真值和手抄估读分开"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "choice",
+      "prompt": "用多用电表测电流时，表应？",
+      "options": [
+        "与被测支路串联",
+        "与被测支路并联",
+        "直接接电源两端",
+        "不接表笔"
+      ],
+      "right": 0,
+      "why": "电流挡应串联接入被测支路，使通过电表的电流就是待测电流；不能并联到电源两端。",
+      "wrong": [
+        "并联会短路。",
+        "直接接电源可能损坏电表。",
+        "必须接入电路才能测电流。"
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "欧姆挡读数为 15，倍率为 ×10，求电阻。",
+      "rows": [
+        {
+          "parts": [
+            "R = ",
+            {
+              "box": "150"
+            },
+            " Ω"
+          ],
+          "why": "R=15×10=150 Ω。",
+          "hint": "读数乘倍率。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "用欧姆挡测电阻前，最重要的操作是？",
+      "options": [
+        "保持电源接通",
+        "断开被测电路电源",
+        "把表笔短接后不断电",
+        "选择最大电流挡"
+      ],
+      "right": 1,
+      "why": "欧姆挡内部有电源，测电阻前必须断开被测电路电源，避免外加电压损坏电表。",
+      "wrong": [
+        "通电会损坏电表。",
+        "断电是必要步骤。",
+        "这不是欧姆挡操作。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "choice",
+      "prompt": "更换欧姆挡倍率后，应该？",
+      "options": [
+        "直接测量",
+        "重新欧姆调零",
+        "把表笔接电源",
+        "不需要任何调整"
+      ],
+      "right": 1,
+      "why": "换挡后欧姆表内部电路状态改变，需要重新短接表笔进行欧姆调零。",
+      "wrong": [
+        "换挡后不能直接测。",
+        "重新调零是标准步骤。",
+        "不能把表笔接电源测电阻。"
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "多用电表使用完毕后，通常应将选择开关置于？",
+      "options": [
+        "欧姆挡最小倍率",
+        "直流电流最大挡",
+        "交流电压最高挡或 OFF",
+        "任意位置"
+      ],
+      "right": 2,
+      "why": "使用后置于交流电压最高挡或 OFF，可减少下次误用造成的损坏风险；长期不用还应取出电池。",
+      "wrong": [
+        "欧姆挡会消耗内部电池。",
+        "电流挡不是默认安全位置。",
+        "应放在安全挡位。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先明确测量对象，再选择并联、串联或欧姆挡，并检查量程和读数。",
+  "finishNarration": "两段探究的过程记录可以导出了。十四项过程条件、停留时长和数值匹配，都不能证明你已经理解或完成纸笔。请把原预测、证据和修正后的解释放在一起，完成纸笔，再请教师核验。这里不自动授分、授等级或认定教学完成。",
+  "book_pages": [
+    72,
+    78
+  ],
+  "narration_all": {
+    "intro": "[[title]]同一只表的指针指在同一格，换挡以后这格代表多少伏？接入电路后，换量程还可能改变表对电路的影响。先分开思考指针位置、所用量程和电路实际的电压，再用模型核对。",
+    "voltage": "[[go]]准备第一段探究。这台直流电压表始终并联在同一只定值电阻两端，红笔接高电势端，电源和接法都固定。你只改变电压量程。[[force]]从五百伏挡换到十伏挡，表针怎样变，电阻两端的实际电压又怎样变？先保存预测和理由，再观察。模型数值与人工估读要分开记录，不要把多位数字当作实物精度。",
+    "current": "[[go]]这是独立的电流测量示意，不加入刚才的量程记录。电流表从断开的支路缺口串入，电流从红表笔流入、黑表笔流出；真实实验换接前应先断开电路。[[combine]]电流挡的低内阻若跨接有电势差的两点，可能形成低阻旁路并改变原电路。后果取决于电源、回路和保护条件，不能靠实接电源来试。",
+    "q1": "小测。用多用电表测电压时，表应怎样连接？",
+    "resistance": "[[go]]第二段只改变待测的参比电阻。主实验固定一百倍挡，采用已完成欧姆调零的教学等效模型；待测电阻已隔离，没有外部电源或残余储能。[[force]]把两千欧换成四千欧，指针会往哪边？偏转分数会减半吗？先押一个判断，再用六条记录检验。观察用时不是电阻随时间变化的过程。",
+    "q2": "小测。欧姆挡读数 12，倍率为 ×100，所测电阻多大？",
+    "safety": "[[go]]现在把换挡和调零单独练清楚。先脱离被测物，再换倍率；短接两笔后，必须手动调到欧姆零，再测量。机械零是无输入时的基准，欧姆零是短接时的基准，两者不是一个操作。[[combine]]如果短接仍调不到零，不要把它解释成被测电阻无穷大。有关闭挡就按仪器说明关闭；没有关闭挡的仪器，也要遵照具体说明复位，交流最高挡不是通用安全保证。",
+    "methodcard": "[[s1]]这是单独的刻度练习。直流电压盘从零到满偏均匀分三十格，针指到十二格，量程十五伏。先读这一挡。[[s2]]先确定满偏值。十五伏对应三十格，每一格就是零点五伏。[[s3]]从零数到第十二格，十二乘零点五，读数是六伏。[[s4]]如果只做刻度换算，三伏挡的同一针位代表一点二伏。真实接入电路换挡时，读数和针位还要重新观察。欧姆盘也不能用这套等分算法。",
+    "review": "最后检查四处。[[r1]]直流挡的针位要结合满量程解释，换量程还可能改变电表加载。[[r2]]测电压看两端节点，测电流看串入的支路，不照搬同一张示意图。[[r3]]欧姆盘从左端无穷大到右端零，刻度并不均匀，读数还要乘倍率。[[r4]]换倍率重新短接调零，开路、短接和未校准各有不同含义。用自己的记录解释，不只背结论。",
+    "wrap": "收束这节课。[[w1]]第一，指针更靠右不等于实际电压必然更大，要同时看量程与电路。[[w2]]第二，欧姆盘不是一把均匀的直尺，固定倍率下阻值和偏转分数不是正比。[[w3]]第三，只有满足隔离、断电和校准条件，才谈有效的电阻读数。[[w4]]第四，把数据带走作图，再用两张各十分钟的纸笔任务画接法、列方程、写证据。软件记录不能代替书面论证。",
+    "final1": "完成五道原创练习。先明确测量对象，再选择并联、串联或欧姆挡，并检查量程和读数。",
+    "finish": "两段探究的过程记录可以导出了。十四项过程条件、停留时长和数值匹配，都不能证明你已经理解或完成纸笔。请把原预测、证据和修正后的解释放在一起，完成纸笔，再请教师核验。这里不自动授分、授等级或认定教学完成。"
+  },
+  "classroom_minutes": 45,
+  "paper_minutes": {
+    "A": 10,
+    "B": 10
+  },
+  "source_scope_note": "教材本节主体书72—74；75—77为章复习，78为第十二章扉页。保留原book_pages历史索引，不视78为本节。",
+  "question_clarifiers": {
+    "p-1": "低内阻电流挡跨接有电势差两点才可能形成低阻旁路；禁止实接有源支路试错。",
+    "p-5": "有OFF优先OFF；无OFF依仪器说明，交流最高挡非通用安全授权。理想开路欧姆外测支路不持续放电，实际耗电取决于内部结构及闭路条件。"
+  }
+};
+const BEATS = [
+  [
+    "intro",
+    "实验：练习使用多用电表"
+  ],
+  [
+    "voltage",
+    "A · 只换电压量程"
+  ],
+  [
+    "current",
+    "独立电流测量示意"
+  ],
+  [
+    "q1",
+    "快速检查"
+  ],
+  [
+    "resistance",
+    "B · 只换参比电阻"
+  ],
+  [
+    "q2",
+    "快速检查"
+  ],
+  [
+    "safety",
+    "独立校零与安全边界"
+  ],
+  [
+    "methodcard",
+    "例题精讲"
+  ],
+  [
+    "review",
+    "本课速查"
+  ],
+  [
+    "wrap",
+    "本节小结"
+  ],
+  [
+    "final1",
+    "课后练习"
+  ],
+  [
+    "finish",
+    "过程记录与导出"
+  ]
+].map(([id,title]) => ({id,title,run:()=>{},ask:()=>{}}));
+</script><script src="../lib/ch51-lab.js"></script><script>boot();</script></body></html>

@@ -1,0 +1,287 @@
+"""Native CH56 finite workflow. Every failed run is preserved, never overwritten."""
+import argparse, asyncio, copy, csv, hashlib, io, json, re, shutil, sys, time, traceback
+from pathlib import Path
+from decimal import Decimal
+
+R=Path(__file__).resolve().parents[2]
+Q=R/'books/gaozhong-wuli/review/ch56-interaction-pilot'
+sys.path.insert(0,str(R/'tools/gaozhong-wuli'))
+from ch52_question_helpers import step, answer, wait_question, advance
+BEATS='intro field current q1 earth q2 strength methodcard review wrap final1 finish'.split()
+STAGES='prediction conditions records reconstruction_1 reconstruction_2 transfer paper_received'.split()
+SHA=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+def dump(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+def require(v,m):
+ if not v:raise AssertionError(m)
+
+def files():
+ paths=list((R/'site/gaozhong-wuli/ch56').rglob('*'))+list((R/'content/gaozhong-wuli/ch56').rglob('*'))
+ paths += [R/'site/gaozhong-wuli/lib'/s for s in ['engine.js','engine.css','wuli.js','vol23.js','ch56-lab.js','ch56-ui.js']]
+ paths += [R/'books/gaozhong-wuli/curriculum23/ch56.json',Path(__file__),R/'tools/gaozhong-wuli/ch52_question_helpers.py',Q/'browser-contract-v1.md',Q/'questions-current-001.json']
+ return sorted(set(p for p in paths if p.is_file() and p.name!='.DS_Store'))
+
+OBS=r'''() => {
+ for(const kind of ['playing','pause','ended','seeking','ratechange','error','change'])document.addEventListener(kind,e=>{
+ const t=e.target;if(!(t instanceof HTMLMediaElement)&&kind!=='change')return;
+ const item={kind,id:t.id,trusted:e.isTrusted,wall_ms:performance.now()};
+ if(t instanceof HTMLMediaElement)Object.assign(item,{src:t.currentSrc,t:t.currentTime,rate:t.playbackRate,ended:t.ended});else item.value=t.value;
+ queueMicrotask(()=>{item.beat=globalThis.Ch56UI?.snapshot().beat_id;void globalThis.__ch56Observe(item);});
+ },true);
+}'''
+
+class Flow:
+ def __init__(self,p,c,out):
+  self.p,self.c,self.out=p,c,out;self.notes=[];self.events=[];self.errors=[];self.console=[];self.num=0
+ def loc(self,x):return self.p.locator('#ch56-'+x)
+ async def snap(self):
+  v=await self.p.evaluate('''()=>{const a=Ch56UI.snapshot(),b=Ch56UI.snapshot();return {a,same:JSON.stringify(a)===JSON.stringify(b),frozen:Object.isFrozen(a)&&Object.isFrozen(a.sections.A),native:P.audio===document.querySelector('#ch56-native-audio')};}''')
+  require(v['same'] and v['frozen'],'readonly frozen snapshot')
+  s=v['a'];require(all(s[k] is False for k in ['completed','causalVerified','completionVerified']),'not understanding certificate')
+  require(not s['errors'],s['errors']);require(all(not x['paper']['completed'] for x in s['sections'].values()),'paper pending')
+  if s['media']['current']:require(v['native'],'native P.audio identity')
+  return s
+ async def wait(self,fn,label,timeout=45):
+  until=time.monotonic()+timeout
+  while True:
+   s=await self.snap()
+   if fn(s):return s
+   require(time.monotonic()<until,('timeout',label,s['beat_id'],s['suspension'],s['media']['current']))
+   await asyncio.sleep(.12)
+ async def click(self,x):await self.loc(x).click()
+ async def fill(self,x,v):await self.loc(x).fill(v)
+ async def choose(self,x,value):
+  e=self.loc(x)
+  data=await e.evaluate('(e)=>({index:e.selectedIndex,options:[...e.options].map(x=>x.value)})')
+  target=data['options'].index(str(value))
+  labels=await e.evaluate('(e)=>[...e.options].map(x=>x.textContent)')
+  await e.focus();await e.press_sequentially(labels[target].split(' · ',1)[0],delay=30);await self.loc(x).press('Tab')
+  require(await self.loc(x).input_value()==str(value),('native keyboard select',x,value))
+ async def shot(self,name,selector=None):
+  self.num+=1;path=self.out/f'{self.num:03}-{name}.png'
+  if selector:await self.p.locator(selector).screenshot(path=str(path),timeout=20000)
+  else:await self.p.screenshot(path=str(path),full_page=True,timeout=20000)
+  return path.name
+ async def save(self,name):
+  s=await self.snap();dump(self.out/(name+'.json'),s);return s
+ async def media(self,i):
+  await self.wait(lambda s:s['beat_index']==i,'enter beat '+str(i),10)
+  await self.wait(lambda s:s['media']['current'] and s['media']['current']['playing_trusted'],'playing '+str(i),12)
+  await self.shot(BEATS[i]+'-open','#stage');await asyncio.sleep(1.2);await self.shot(BEATS[i]+'-mid','#stage')
+  s=await self.wait(lambda s:s['media']['current']['proof'],'native ended '+str(i),65)
+  m=s['media']['current'];require(m['ended_trusted'] and m['from_start'] and not m['invalid'],'native proof')
+  require(all(e['rate']==1 for e in m['events']),'all observed rates 1')
+  await self.shot(BEATS[i]+'-ended','#stage')
+  self.notes.append({'kind':'native_media','i':i,'media':m})
+  return s
+ async def pause_test(self,kind):
+  if kind=='manual':await self.click('pause')
+  elif kind=='teacher':await self.click('teacher-open')
+  elif kind=='help':await self.p.locator('#bHelp').click()
+  else:
+   other=await self.c.new_page();await other.goto('about:blank');await other.bring_to_front()
+  before=await self.snap();await asyncio.sleep(1.15);after=await self.snap()
+  core=before['beat_id']=='field' and 'A' or 'B'
+  if kind=='blur' and not before['suspension']['resume_required']:
+   await other.close();await self.p.bring_to_front()
+   self.notes.append({'kind':'blur_not_observed','before':before['suspension'],'after':after['suspension'],'limit':'Opening another headless page did not cause actual blur/hidden. Not a tested pause branch.'})
+   return
+  require(before['sections'][core]['prediction']['effective_seconds']==after['sections'][core]['prediction']['effective_seconds'],('no paused time',kind))
+  if kind=='teacher':await self.click('teacher-close')
+  elif kind=='help':await self.p.keyboard.press('Escape')
+  elif kind=='blur':await other.close();await self.p.bring_to_front()
+  s=await self.snap();require(s['suspension']['resume_required'] and not s['suspension']['eligible'],('explicit resume',kind))
+  await self.click('resume');await self.wait(lambda s:s['suspension']['eligible'],'resume '+kind,5)
+  self.notes.append({'kind':'pause','reason':kind,'before':before['sections'][core]['prediction']['effective_seconds'],'after':after['sections'][core]['prediction']['effective_seconds']})
+ async def core(self,key):
+  s=await self.snap();require(not s['sections'][key]['gates']['prediction'],'initial prediction')
+  await self.choose('prediction-choice','same' if key=='A' else 'gone')
+  reason='=我先猜错,"保原稿"\n再看证据' if key=='A' else '@合场零说明两个场源消失（首猜）'
+  await self.fill('prediction-reason',reason);await self.click('prediction-save')
+  s=await self.snap();require(not s['attempts'][-1]['accepted'] and s['sections'][key]['prediction']['first_id'] is None,'early 30-second reject')
+  if key=='A':
+   for kind in ['manual','help','teacher','blur']:await self.pause_test(kind)
+  await self.wait(lambda s:s['sections'][key]['prediction']['effective_seconds']>=30,'30 actual effective seconds',42)
+  await self.click('prediction-save');s=await self.snap();p=s['sections'][key]['prediction']['first_id']
+  require(s['attempts'][-1]['accepted'] and s['attempts'][-1]['raw']['reason']==reason,'wrong prediction saved')
+  require(await self.loc('prediction-reason').is_disabled(),'first immutable field')
+  await self.click('conditions-save');s=await self.snap();require(not s['attempts'][-1]['accepted'],'independent fixed conditions')
+  await self.loc('conditions-check').check();await self.click('conditions-save')
+  # Wrong slot is an explicit saved failure, not silently replaced.
+  await self.choose('setting',2 if key=='A' else 1);await self.click('record-save')
+  s=await self.snap();require(not s['attempts'][-1]['accepted'] and len(s['sections'][key]['records'])==0,'wrong slot rejected')
+  seq=[-4,-2,0,2,4,2] if key=='A' else [0,1,2,3,4,1]
+  for i,value in enumerate(seq):
+   await self.choose('setting',value)
+   texts=['-3','','不确定','=SUM(1,2)','\tTAB,"x"\r\nnext','0']
+   await self.fill('student-reading',texts[i]);await self.fill('record-note','+原说明,"逗号"\n下一行' if i==0 else '槽'+str(i+1))
+   if key=='A' and i==0:
+    await self.click('teacher-open');await self.loc('teacher-lock').check();await self.click('teacher-close');await self.click('resume')
+    require(await self.loc('setting').is_disabled() and await self.loc('record-save').is_enabled(),'lock only parameter, recording still enabled')
+   await self.click('record-save');s=await self.snap();r=s['sections'][key]['records'];require(len(r)==i+1 and r[-1]['setting']==value,('manual record',key,i))
+   if key=='A' and i==0:
+    self.notes.append({'kind':'record_saved_under_parameter_lock','record_id':r[-1]['record_id'],'setting':r[-1]['setting']})
+    await self.click('teacher-open');await self.loc('teacher-lock').uncheck();await self.click('teacher-close');await self.click('resume')
+   geometry=await self.p.locator('#ch56-science svg').evaluate('(e)=>({view:e.viewBox.baseVal.width,height:e.viewBox.baseVal.height,text:[...e.querySelectorAll("text")].map(t=>{const b=t.getBBox();return {text:t.textContent,x:b.x,y:b.y,width:b.width,height:b.height}}),vectors:[...e.querySelectorAll("line[data-Bx-uT]")].map(t=>({name:t.getAttribute("data-component"),value:Number(t.getAttribute("data-Bx-uT")),dx:Number(t.getAttribute("x2"))-Number(t.getAttribute("x1"))})),plots:[...e.querySelectorAll("circle[data-plot]")].map(t=>({plot:t.getAttribute("data-plot"),I:Number(t.getAttribute("data-I-A")),value:Number(t.getAttribute("data-B-uT"))}))})')
+   require(all(t['x']>=0 and t['x']+t['width']<=geometry['view'] and t['y']>=0 and t['y']+t['height']<=geometry['height'] for t in geometry['text']),('finite SVG text bbox',key,value,geometry))
+   model=next(a['model'] for a in s['attempts'] if a['attempt_id']==r[-1]['latest_id'])
+   expected={'背景':model['condition']['background_uT'][0],'导线':model['wire_uT'][0],'合场':model['total_uT'][0]}
+   require({v['name']:v['value'] for v in geometry['vectors']}=={k:v for k,v in expected.items() if v!=0},'zero no fake arrow; nonzero values same saved model')
+   require(all(v['dx']==22*v['value'] for v in geometry['vectors']),'signed shared arrow length scale')
+   for point in geometry['plots']:
+    bx=-2*point['I']+(0 if key=='A' else 4)
+    require(point['value']==(abs(bx) if point['plot']=='magnitude' else bx),'condition plot calibration')
+   if model['magnitude_uT']==0:require(model['direction'] is None and model['angle_deg'] is None,'zero direction and angle null')
+   self.notes.append({'kind':'finite_svg_geometry','core':key,'setting':value,'geometry':geometry})
+   if value in [0,2,4]:await self.shot(key+'-condition-'+str(value),'#ch56-science')
+  records=(await self.snap())['sections'][key]['records'];ids=[x['record_id'] for x in records]
+  # Same ID invalid; distinct IDs at a repeated condition valid, but no contrast.
+  await self.choose('reconstruction-1-one',ids[1]);await self.choose('reconstruction-1-two',ids[1]);await self.fill('reconstruction-1-reason','暂时仍认为原猜对');await self.click('reconstruction-1-save')
+  require(not (await self.snap())['attempts'][-1]['accepted'],'same ID rejected')
+  pair=(3,5) if key=='A' else (1,5)
+  for n in [1,2]:
+   await self.choose(f'reconstruction-{n}-one',ids[pair[0]]);await self.choose(f'reconstruction-{n}-two',ids[pair[1]])
+   await self.fill(f'reconstruction-{n}-reason','不同原ID，但同一参数，不能说明参数因果')
+   await self.fill(f'reconstruction-{n}-own','不确定' if n==1 else '-88');await self.click(f'reconstruction-{n}-save')
+  s=await self.snap();require(all(s['sections'][key]['gates'][x] for x in ['reconstruction_1','reconstruction_2']),'two stored reconstructions')
+  require(await self.loc('transfer-one').count()==0,'same condition not contrast')
+  await self.choose('reconstruction-2-one',ids[0]);await self.choose('reconstruction-2-two',ids[1]);await self.fill('reconstruction-2-reason','已引用不同参数原ID；自己的解释仍可能错');await self.click('reconstruction-2-save')
+  before=await self.snap();recon=next(a for a in reversed(before['attempts']) if a['kind']=='reconstruction_2' and a['accepted'])
+  # Revision retains original IDs, raw entries and the already saved reference version.
+  old=copy.deepcopy(next(a for a in before['attempts'] if a['attempt_id']==ids[0]))
+  await self.choose('setting',seq[0]);await self.choose('revision-target',ids[0]);await self.fill('student-reading','-9');await self.fill('record-note','另存修订，不覆盖');await self.click('revision-save')
+  s=await self.snap();r=s['sections'][key]['records'][0]
+  require(r['record_id']==ids[0] and r['first_id']==ids[0] and r['latest_id']!=ids[0],'revision identity')
+  require(next(a for a in s['attempts'] if a['attempt_id']==ids[0])==old,'original not overwritten')
+  require(next(a for a in s['attempts'] if a['attempt_id']==recon['attempt_id'])==recon,'reconstruction frozen version')
+  # Blank and nonfinite predictions fail; finite wrong negative and zero still accepted.
+  await self.fill('transfer-reason','这是我的首猜，允许错');await self.click('transfer-save');require(not (await self.snap())['attempts'][-1]['accepted'],'blank transfer rejects')
+  await self.fill('transfer-one','Infinity');await self.fill('transfer-two','0')
+  await self.click('transfer-save');require(not (await self.snap())['attempts'][-1]['accepted'],'nonfinite transfer rejects')
+  await self.fill('transfer-one','-2');await self.click('transfer-save');s=await self.snap();first=copy.deepcopy(s['attempts'][-1]);require(first['accepted'],'finite wrong transfer can continue')
+  require(s['sections'][key]['transfer']['reference'] is None,'reference separate reveal')
+  await self.click('transfer-reveal');s=await self.snap();require(s['sections'][key]['transfer']['reveal_id'] and not s['sections'][key]['gates']['transfer'],'reveal separate from reflection');require(await self.loc('paper-link').count()==0,'paper after reflection')
+  await self.fill('reflection-one','0' if key=='A' else '2');await self.fill('reflection-reason','新解释，首猜不覆写');await self.click('reflection-save')
+  require(next(a for a in (await self.snap())['attempts'] if a['attempt_id']==first['attempt_id'])==first,'first transfer immutable')
+  # Real paper link handoff, read-only new page, screen and print CSS captures.
+  async with self.p.expect_popup() as new:await self.click('paper-link')
+  paper=await new.value;await paper.wait_for_load_state();await paper.screenshot(path=str(self.out/(key+'-paper-screen.png')),full_page=True)
+  await paper.emulate_media(media='print');await paper.screenshot(path=str(self.out/(key+'-paper-print-css.png')),full_page=True)
+  await paper.close();await self.p.bring_to_front();await self.click('resume');await self.click('paper-receive')
+  s=await self.save(key+'-core-ready');require(s['sections'][key]['paper']['received'] and not s['sections'][key]['paper']['completed'],'receive not completion')
+  require(all(s['sections'][key]['gates'][k] for k in STAGES),'7 process flags')
+  # Parameter lock permits recording but never changing the condition; here six records already filled.
+  await self.click('teacher-open');await self.loc('teacher-lock').check();await self.click('teacher-close')
+  require(await self.loc('setting').is_disabled(),'lock before resume');await self.click('resume');require(await self.loc('setting').is_disabled(),'lock after resume')
+  await self.click('teacher-open');await self.loc('teacher-lock').uncheck();await self.click('teacher-close');require(await self.loc('setting').is_disabled(),'close not auto resume');await self.click('resume')
+  if key=='B':await self.teacher_test()
+  await self.click('core-continue')
+ async def quiz(self,qs):
+  for q in qs:
+   await wait_question(self.p,q);await self.shot('question-'+q['id'],'.card')
+   await answer(self.p,step(q),wrong=True)
+   s=await self.snap();require(s['score'][q['id']]=={'right':0,'total':1},('wrong first score retained',q['id']))
+   if q['type']=='choice':
+    selected=(q['right']+1)%len(q['options']);index=selected if selected<q['right'] else selected-1
+    expected=q['wrong'][selected] if len(q['wrong'])==len(q['options']) else q['wrong'][index];actual=await self.p.locator('.card .fb').inner_text()
+    require(expected in actual,('distractor explanation matched clicked option',q['id'],selected,expected,actual))
+    self.notes.append({'kind':'choice_feedback','question_id':q['id'],'selected_zero_based':selected,'expected':expected,'actual':actual})
+   await self.shot('wrong-first-'+q['id'],'.card')
+   # Native correction resolves the shared quiz. Its first-score object must not change.
+   await answer(self.p,step(q),wrong=False)
+  await self.wait(lambda s:s['beat_id'] not in ['q1','q2','final1'] or bool(s['quiz_done'].get(s['beat_id'])), 'quiz continuation',10)
+ async def download(self,id,name):
+  async with self.p.expect_download() as event:await self.click(id)
+  dl=await event.value;await dl.save_as(str(self.out/name));return self.out/name
+ async def teacher_test(self):
+  before=await self.snap();await self.click('teacher-open');await self.loc('teacher-hide').check()
+  require('教师已隐藏' in await self.loc('science').inner_text(),'hide scientific view')
+  await self.fill('teacher-chain','=先看两个分场，再看合场');await self.click('teacher-chain-save');await self.loc('demo-enabled').check()
+  await self.choose('demo-core','B');await self.choose('demo-setting',4);await self.click('demo-show');await self.shot('teacher-demo','#ch56-teacher-panel')
+  after=await self.snap()
+  for field in ['attempts','sections','score','quiz_done']:require(before[field]==after[field],('demo isolation',field))
+  require(len(after['teacher']['demo']['history'])==1,'teacher separate history')
+  await self.loc('teacher-hide').uncheck();await self.click('teacher-close');await self.click('resume')
+  self.notes.append({'kind':'teacher_demo_isolation','attempts':len(before['attempts']),'score':before['score']})
+
+# CSV is decoded independently, all fields mapped explicitly to saved JSON.
+def csv_check(out,export):
+ data=json.loads(export.read_text());run=data['runs'][-1];attempts={a['attempt_id']:a for a in run['attempts']}
+ rows=list(csv.reader(io.StringIO((out/'main.csv').read_bytes().decode('utf-8'),newline='')))
+ require(len(rows)==13 and len(rows[0])==34,'main 12x34')
+ expected=[]
+ for key in ['A','B']:
+  section=run['sections'][key];prediction=attempts[section['prediction']['first_id']]
+  for record in section['records']:
+   e=attempts[record['latest_id']];m=e['model'];c=m['condition']
+   expected.append(dict(schema_version='ch56.main.v1',session_id=data['session_id'],run_id=run['run_id'],core=key,record_id=record['record_id'],slot=record['slot'],first_entry_id=record['first_id'],latest_entry_id=record['latest_id'],source_kind=m['source_kind'],model_schema=m['schema_id'],setting_name='current_A',setting_value=record['setting'],setting_unit='A',prediction_id=prediction['attempt_id'],prediction_choice=prediction['raw']['choice'],prediction_reason=prediction['raw']['reason'],record_note=e['raw']['note'],student_text=e['raw']['student_text'],student_number=e['student_number'],x_m=c['x_m'],y_m=c['y_m'],r_m=c['r_m'],background_Bx_uT=c['background_uT'][0],background_By_uT=c['background_uT'][1],wire_Bx_uT=m['wire_uT'][0],wire_By_uT=m['wire_uT'][1],total_Bx_uT=m['total_uT'][0],total_By_uT=m['total_uT'][1],magnitude_uT=m['magnitude_uT'],direction_defined=m['direction_defined'],direction=m['direction'],angle_deg=m['angle_deg'],residual_x_uT=m['composition_residual_uT'][0],residual_y_uT=m['composition_residual_uT'][1]))
+ for i,(actual,want) in enumerate(zip(rows[1:],expected)):
+  require(len(actual)==34,'RFC width')
+  for field,value in zip(rows[0],actual):
+   expected_value=want[field]
+   if expected_value is None:require(value=='',('null blank',i,field));continue
+   if isinstance(expected_value,bool):require(value==str(expected_value).lower(),('boolean',i,field));continue
+   if isinstance(expected_value,(int,float)):require(Decimal(value)==Decimal(str(expected_value)),('numeric original decimal',i,field));continue
+   if re.match(r'^[\t\r\n]|^\s*[=+\-@]',expected_value):expected_value="'"+expected_value
+   require(value==expected_value,('original shielded string',i,field,value,expected_value))
+ require(len({r['record_id'] for r in expected})==12,'unique original IDs')
+ return {'main_cells':12*34,'all_cells_compared':408,'our_score':None,'model_rows_not_measurements':True}
+
+async def run(args,out):
+ from playwright.async_api import async_playwright
+ async with async_playwright() as pw:
+  browser=await getattr(pw,args.browser).launch(headless=True)
+  context=await browser.new_context(viewport={'width':1366,'height':900},accept_downloads=True)
+  page=await context.new_page();f=Flow(page,context,out)
+  page.on('pageerror',lambda e:f.errors.append(str(e)))
+  page.on('console',lambda e:f.console.append({'type':e.type,'text':e.text}))
+  await page.expose_binding('__ch56Observe',lambda source,item:f.events.append(item));await page.add_init_script("("+OBS+")()")
+  dump(out/'browser.json',{'name':args.browser,'version':browser.version,'headless':True,'executable':getattr(pw,args.browser).executable_path})
+  try:
+   await page.goto('http://127.0.0.1:8765/gaozhong-wuli/ch56/',wait_until='networkidle');await f.save('initial')
+   await page.locator('.cover').click();await f.media(0)
+   await page.locator('#segs .seg').nth(11).click();s=await f.snap();require(s['beat_index']==0 and s['navigation']['last_blocked']['requested']==11,'future step blocked')
+   await f.click('beat-continue');await f.media(1);await f.core('A')
+   await f.media(2);await f.click('beat-continue');await f.media(3)
+   qs=json.loads((Q/'questions-current-001.json').read_text());await f.quiz(qs[:1])
+   await f.media(4);await f.core('B');await f.media(5);await f.quiz(qs[1:2])
+   for i in range(6,10):await f.media(i);await f.click('beat-continue')
+   await f.media(10);await f.quiz(qs[2:]);await f.media(11)
+   s=await f.save('finish');require(len(s['score'])==7 and all(v == {'right':0,'total':1} for v in s['score'].values()),('7 wrong first scores',s['score']))
+   await asyncio.sleep(1.0);require((await f.snap())['beat_id']=='finish','no late continuation')
+   await f.download('export-json','records.json');await f.download('export-main','main.csv')
+   dump(out/'csv-audit.json',csv_check(out,out/'records.json'))
+   # Same-run revisit is real navigation; media newly plays, first scores remain.
+   before=await f.snap();await page.locator('#segs .seg').nth(10).click();await f.media(10);require((await f.snap())['score']==before['score'],'revisit preserves first scores')
+   await f.quiz(qs[2:]);require((await f.snap())['score']==before['score'],'second try never replaces first scores')
+   await f.shot('finish-full')
+   await page.set_viewport_size({'width':390,'height':844});await f.shot('390-finish');geom=await page.evaluate('()=>({viewport:innerWidth,body:document.documentElement.scrollWidth,localScrolls:[...document.querySelectorAll(".ch56-scroll")].map(e=>({width:e.clientWidth,scroll:e.scrollWidth}))})');dump(out/'390-geometry.json',geom)
+   require(geom['body']<=geom['viewport']+1,'390 no body horizontal overflow')
+   # New run archive is not chapter completion, nor a reset of teacher preferences.
+   await f.click('new-run');s=await f.save('new-run');require(s['beat_index']==0 and len(s['history'])==1 and not s['attempts'] and not s['score'],'new run archive/clear')
+   require(all(not any(x['gates'].values()) and x['prediction']['effective_seconds']==0 for x in s['sections'].values()),'new run no inherited eligibility')
+   await f.download('export-json','new-run-records.json');require(not f.errors,('page errors',f.errors))
+   return {'our_score':None,'technical_flow_observed':True,'events':len(f.events),'notes':f.notes,'page_errors':f.errors,'limits':['Headless有限原生流程，不是自然班效果/听审/实体触控/无障碍/实体打印/最低配置/断网证据。','计时/非空/错误首猜可通的过程门不认证理解。','截图只取open/mid/ended有限帧，不称连续视觉审阅；未跑独立perf。','Headless新页未必触发真实blur/hidden；如notes明确not_observed则不得称已验证。重访只测final1；非法媒体seek/改速不作为本次授门动作，未外推全部失效与回调分支。']}
+  finally:
+   try:await f.save('last-observed')
+   except Exception as e:dump(out/'snapshot-failed.json',{'error':str(e)})
+   dump(out/'observed-native-events.json',f.events);dump(out/'console.json',f.console);dump(out/'notes.json',f.notes);dump(out/'page-errors.json',f.errors)
+   await browser.close()
+
+def main():
+ parser=argparse.ArgumentParser();parser.add_argument('--out',required=True);parser.add_argument('--browser',choices=['chromium','firefox'],required=True);args=parser.parse_args()
+ out=Path(args.out).resolve();out.mkdir(parents=True,exist_ok=False)
+ inputs=files();manifest={str(p.relative_to(R)):SHA(p) for p in inputs}
+ for p in inputs:
+  dest=out/'inputs'/p.relative_to(R);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
+ dump(out/'input-start.json',manifest)
+ protected=json.loads((Q/'before-protected-production.json').read_text());start={p:SHA(R/p) if (R/p).exists() else None for p in protected};dump(out/'protected-start.json',start)
+ require(start==protected,'protected production unchanged before runtime')
+ try:
+  report=asyncio.run(run(args,out));dump(out/'report.json',report);print(json.dumps({'browser':args.browser,'technical_flow_observed':True,'our_score':None}))
+ except Exception:
+  (out/'failure.txt').write_text(traceback.format_exc());raise
+ finally:
+  end={str(p.relative_to(R)):SHA(p) if p.exists() else None for p in inputs};dump(out/'input-end.json',end)
+  prot_end={p:SHA(R/p) if (R/p).exists() else None for p in protected};dump(out/'protected-end.json',prot_end)
+  require(end==manifest and prot_end==protected,'frozen inputs and protected production unchanged at runtime end')
+if __name__=='__main__':main()

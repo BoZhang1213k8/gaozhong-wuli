@@ -1,0 +1,310 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>向心力</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/explore.css"><link rel="stylesheet" href="../lib/inquiry.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="../lib/explore.js"></script><script src="../lib/inquiry.js"></script><script src="../lib/ch25-lab.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 25, label: '第 6.2 节', title: "向心力", minutes: 40, language: 'zh', next: '../ch26/', guardStep: C25LAB.guardStep };
+const LESSON23 = {
+  "number": 25,
+  "section": "6.2",
+  "title": "向心力",
+  "subtitle": "绳子拴着小球转，究竟是哪一个力让它转弯？",
+  "unit": "必修二 · 第六章 圆周运动",
+  "icon": "orbit",
+  "workedExample": [
+    "光滑水平面上，0.50 kg 的球以 4 m/s 绕半径 2 m 的圆匀速转。",
+    "重力和支持力在竖直方向抵消。水平方向只有绳的拉力。",
+    "径向合力由拉力提供：F = mv²/r = 0.50 × 16 ÷ 2 = 4 N。",
+    "先画真实受力，再取径向合力；向心力不要另外再画一支箭。"
+  ],
+  "methodNarration": "[[s1]]光滑水平面上，半千克的小球被水平绳拉着，以每秒四米绕半径两米的圆做匀速圆周运动。求绳的拉力。[[s2]]先画受力。重力朝下，支持力朝上，两者抵消。水平方向只剩绳子的拉力，它朝向圆心。[[s3]]向心力是所需的径向合力。这里就等于绳的拉力。半千克乘四的平方，再除以两米，得到四牛。[[s4]]这题受力图画三支箭就够了。绳的拉力已经把向心的作用算进去了。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "向心力",
+      "narration": "[[title]]小球拴在线上，在光滑水平面绕圈。放开线以后，刚才让小球不断转向的作用来自哪里？先画小球受到的真实力，再找其中指向圆心的部分。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "direction",
+      "kind": "lesson",
+      "title": "向心力指向圆心",
+      "narration": "让小球在水平面内绕定点转动。[[go]]速度沿切线，绳的拉力沿半径指向圆心。[[force]]拉力与速度垂直，所以它不改变速度大小，只不断改变速度方向。[[cut]]若绳子突然断开，拉力消失，小球会沿断开瞬间的切线方向飞出，不再自动绕圈。",
+      "visual": {
+        "type": "circular",
+        "title": "绳的拉力提供向心力",
+        "period": 4.5,
+        "showForce": true,
+        "notes": [
+          "向心力指向圆心",
+          "速度沿切线",
+          "向心力与速度垂直",
+          "向心力改变速度方向",
+          "断绳后不再有圆周运动"
+        ]
+      }
+    },
+    {
+      "id": "law",
+      "kind": "lesson",
+      "title": "向心力的大小",
+      "narration": "根据牛顿第二定律，指向圆心的合力等于质量乘向心加速度，因此 F=mv²/r，也可以写成 F=mω²r。[[go]]同一个物体，速度越大、半径越小，所需向心力越大；角速度越大，所需向心力也越大。[[force]]计算时先确定圆心的位置和半径，再找出实际提供向心力的那个合力。",
+      "visual": {
+        "type": "circular",
+        "title": "合力大小由运动需要决定",
+        "period": 3.5,
+        "showForce": true,
+        "notes": [
+          "F = mv²/r",
+          "F = mω²r",
+          "r 是到圆心的半径",
+          "向心力由实际合力提供",
+          "不能把向心力另加进受力图"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。质量 2 kg 的小球以 3 m/s 沿半径 1 m 的圆运动，所需向心力多大？",
+      "visual": {
+        "title": "先写向心力公式",
+        "notes": [
+          "质量单位 kg",
+          "速度单位 m/s",
+          "半径单位 m"
+        ],
+        "formula": "F = 2 × 3² / 1"
+      },
+      "question": {
+        "id": "c-force",
+        "type": "blanks",
+        "prompt": "质量 2 kg 的小球以 3 m/s 的速率沿半径 1 m 的圆周运动。求所需向心力大小。",
+        "rows": [
+          {
+            "parts": [
+              "F = ",
+              {
+                "box": "18"
+              },
+              " N"
+            ],
+            "why": "F=mv²/r=2×3²/1=18 N。向心力由实际合力提供。",
+            "hint": "速度先平方，再乘质量除以半径。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source",
+      "kind": "lesson",
+      "title": "找实际提供向心力的力",
+      "narration": "先问受力图上哪些箭头有施力物体。[[components]]水平转盘上的物块，重力和支持力彼此平衡。如果没有滑动，朝圆心的静摩擦力可以不断让它转向。[[combine]]再看圆锥摆。绳子斜拉，小球没有上下加速，拉力的竖直分量与重力平衡。剩下的水平分量指向圆心，提供向心力。同样的圆周运动，可以由不同的真实力提供向心作用。",
+      "visual": {
+        "type": "vectors",
+        "title": "实际合力分解为向心方向",
+        "vectors": [
+          {
+            "x": 250,
+            "y": 0,
+            "color": "#c8402f",
+            "label": "指向圆心的合力"
+          },
+          {
+            "x": 0,
+            "y": -200,
+            "color": "#2f6fd0",
+            "label": "其他方向分量"
+          }
+        ],
+        "showResult": false,
+        "notes": [
+          "先画实际受力",
+          "再找指向圆心的合力",
+          "向心力不是额外力",
+          "静摩擦可以提供向心力",
+          "拉力与重力的合力也可提供"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。分析匀速圆周运动时，能否在受力图上再额外画一个“向心力”？",
+      "visual": {
+        "title": "向心力是效果，不是新增性质",
+        "notes": [
+          "受力分析只画实际力",
+          "向心力由合力提供",
+          "合力指向圆心",
+          "方程写在径向"
+        ],
+        "formula": "F合 = mv²/r"
+      },
+      "question": {
+        "id": "c-extra",
+        "type": "choice",
+        "prompt": "关于向心力，下列说法正确的是？",
+        "options": [
+          "向心力是一种新的性质力，必须额外画在受力图上",
+          "向心力是实际合力在指向圆心方向上的效果",
+          "向心力与速度方向相同",
+          "向心力只改变速度大小"
+        ],
+        "right": 1,
+        "why": "向心力是效果力，由实际合力提供；受力图只画重力、弹力、摩擦力等实际力。向心力指向圆心，与速度垂直，只改变速度方向。",
+        "wrong": [
+          "不存在额外的“向心力性质力”。",
+          "向心力与切线方向垂直，不与速度同向。",
+          "与速度垂直的力不改变速率，只改变方向。"
+        ]
+      }
+    },
+    {
+      "id": "limit",
+      "kind": "lesson",
+      "title": "速度变化时，向心力也要变",
+      "narration": "[[go]]在半径不变时，向心力与速度的平方成正比。速度加倍，所需向心力变成四倍。[[force]]如果实际能提供的合力不足，物体就不能继续沿原来的圆周运动，会逐渐偏离轨道。反过来，如果实际合力大于所需值，轨迹也会向圆心一侧弯得更多。向心力方程描述的是“维持这条轨道需要多大的合力”。",
+      "visual": {
+        "type": "circular",
+        "title": "所需向心力随速度平方增大",
+        "period": 3,
+        "showForce": true,
+        "notes": [
+          "F ∝ v²（r 不变）",
+          "速度加倍，F 变四倍",
+          "合力不足会偏离轨道",
+          "合力过大也会改变轨迹",
+          "先求需要，再与可提供值比较"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，向心力指向圆心，效果是改变速度方向。[[w2]]第二，向心力由实际合力提供，不是额外多画的力。[[w3]]第三，F=mv²/r=mω²r。[[w4]]第四，先找实际受力，再让指向圆心的合力等于所需向心力。",
+    "points": [
+      "① 向心力指向圆心",
+      "② 它是效果，不是新性质力",
+      "③ F = mv²/r = mω²r",
+      "④ 实际合力提供向心力"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "质量 0.5 kg 的物体以 4 m/s 沿半径 2 m 的圆周运动。求向心力大小。",
+      "rows": [
+        {
+          "parts": [
+            "F = ",
+            {
+              "box": "4"
+            },
+            " N"
+          ],
+          "why": "F=mv²/r=0.5×16/2=4 N。",
+          "hint": "先平方速度，再乘质量除以半径。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "质量 2 kg 的物体在半径 0.5 m 的圆上以 6 rad/s 转动。求向心力大小。",
+      "rows": [
+        {
+          "parts": [
+            "F = ",
+            {
+              "box": "36"
+            },
+            " N"
+          ],
+          "why": "F=mω²r=2×6²×0.5=36 N。",
+          "hint": "角速度也要平方。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "汽车在水平路面上转弯，提供向心力的主要是？",
+      "options": [
+        "汽车重力",
+        "地面对轮胎的静摩擦力",
+        "汽车发动机的牵引力",
+        "空气对汽车的浮力"
+      ],
+      "right": 1,
+      "why": "水平转弯时，重力与支持力在竖直方向平衡，指向弯道内侧的合力主要由地面静摩擦力提供。",
+      "wrong": [
+        "重力竖直向下，不直接指向弯道圆心。",
+        "牵引力沿运动方向，不能直接提供指向圆心的合力。",
+        "空气浮力远不足以提供所需向心力。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "半径不变时，物体速度从 2 m/s 增大到 4 m/s。所需向心力变为原来的几倍？",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "4"
+            },
+            " 倍"
+          ],
+          "why": "F∝v²，速度变为 2 倍，向心力变为 2²=4 倍。",
+          "hint": "看速度的平方比。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "光滑水平桌面上，细绳系质点做匀速圆周运动，重力与支持力平衡。突然剪断细绳后，质点将？",
+      "options": [
+        "继续沿原圆周运动",
+        "沿剪断瞬间的切线方向做直线运动",
+        "沿半径向外运动",
+        "立即停止"
+      ],
+      "right": 1,
+      "why": "剪断后拉力消失，光滑桌面上竖直重力与支持力平衡，水平合力为零，质点沿剪断瞬间的切线方向做匀速直线运动。",
+      "wrong": [
+        "没有向心力后不能继续维持圆周运动。",
+        "速度方向是切线，不是半径向外。",
+        "小球具有惯性，不会立即停止。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先找圆心和半径，再判断哪个实际合力提供向心力。",
+  "finishNarration": "本节完成。记住：向心力是效果力，由实际合力提供，不能额外多画一个。",
+  "book_pages": [
+    28,
+    32
+  ]
+};
+const BEATS = [
+  ["intro", "向心力", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ['explore', '探究一：改变释放速率', C25LAB.speed.stage, { ask: C25LAB.speed.ask, dur: 1 }],
+  ['slacklab', '探究二：改变初始约束', C25LAB.slack.stage, { ask: C25LAB.slack.ask, dur: 1 }],
+  ["direction", "断绳前后的观察", C25LAB.demonstrate('cut', 0.3, '断绳前后：力与速度')],
+  ["law", "力与运动的定量关系", C25LAB.demonstrate('speed', 2, '完整绳约束下的径向方程')],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["source", "不同情境的受力分析", C25LAB.sources],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["limit", "速度变化时，向心力也要变", C25LAB.demonstrate('speed', 4, '所需与实际：先检验约束')],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script></body></html>

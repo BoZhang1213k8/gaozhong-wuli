@@ -1,0 +1,336 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>圆周运动</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/explore.css"><link rel="stylesheet" href="../lib/inquiry.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="../lib/explore.js"></script><script src="../lib/inquiry.js"></script><script src="../lib/ch24-lab.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 24, label: '第 6.1 节', title: "圆周运动", minutes: 40, language: 'zh', next: '../ch25/', guardStep: C24LAB.guardStep };
+const LESSON23 = {
+  "number": 24,
+  "section": "6.1",
+  "title": "圆周运动",
+  "subtitle": "同一张唱片上，靠外和靠内的点谁更快？",
+  "unit": "必修二 · 第六章 圆周运动",
+  "icon": "orbit",
+  "workedExample": [
+    "唱片每 2 s 转一圈。内点半径 0.10 m，外点半径 0.20 m。比较两点的 ω 与 v。",
+    "两点同时转过一周，故角速度相同：ω = 2π/T = π rad/s。",
+    "外点一圈走的弧长是内点两倍，所以线速度是两倍。",
+    "同轴同转先找相等的 ω；皮带不打滑先找相等的边缘速率。"
+  ],
+  "methodNarration": "[[s1]]同一张刚性唱片每两秒转一圈。内点到轴的距离是零点一米，外点是零点二米。比较这两点的角速度和线速度。[[s2]]两点用同样的时间转过同一个角，角速度相同。一圈是二派弧度，除以两秒，得到派弧度每秒。[[s3]]外点半径是两倍，周长也是两倍。同样的时间走两倍的路，线速度大小就是两倍。[[s4]]看到同轴固定在一起的点，先找相同的角速度。换成不打滑的皮带传动，则先找两个轮边缘速率相同。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "圆周运动",
+      "narration": "[[title]]唱片转一圈时，靠外和靠内的点同时回到原处。谁转过的角度大，谁走过的路长？先分清这两个问题，再用角速度和线速度描述。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "linear",
+      "kind": "lesson",
+      "title": "线速度：弧长除以时间",
+      "narration": "物体沿圆弧从一点运动到另一点，通过的弧长与所用时间的比值，就是线速度的大小。[[go]]当时间间隔取得足够短，这个比值表示某一位置的瞬时线速度。线速度的方向沿该点切线，因此圆周运动中即使速率不变，线速度方向也在不断改变。",
+      "visual": {
+        "type": "circular",
+        "title": "线速度描述沿圆弧运动的快慢",
+        "period": 5,
+        "notes": [
+          "线速度大小 v = Δs/Δt",
+          "时间间隔足够短得到瞬时值",
+          "线速度方向沿切线",
+          "方向时刻改变",
+          "圆周运动是变速运动"
+        ]
+      }
+    },
+    {
+      "id": "angular",
+      "kind": "lesson",
+      "title": "角速度：转角除以时间",
+      "narration": "只看弧长，不同半径上的点不便比较；可以改成看半径转过的角度。[[go]]角速度等于转过的角度与所用时间的比值，单位是弧度每秒。转过一周的角度是 2π 弧度。半径越大的点，在相同角速度下走过的弧长越长，所以线速度大小也越大。",
+      "visual": {
+        "type": "circular",
+        "title": "角速度描述半径转动的快慢",
+        "period": 4,
+        "notes": [
+          "角速度 ω = Δθ/Δt",
+          "单位 rad/s",
+          "一周对应 2π rad",
+          "同一刚体固连各点 ω 相同",
+          "v = ωr 联系线速度与角速度"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。半径 0.5 m 的轮子以 4 rad/s 转动，轮缘点的线速度多大？",
+      "visual": {
+        "title": "先用关系式再代数值",
+        "notes": [
+          "角速度单位是 rad/s",
+          "半径换成米",
+          "线速度 v = ωr"
+        ],
+        "formula": "v = 4 × 0.5"
+      },
+      "question": {
+        "id": "c-vwr",
+        "type": "blanks",
+        "prompt": "半径 0.5 m 的轮子以 4 rad/s 的角速度转动。求轮缘点的线速度大小。",
+        "rows": [
+          {
+            "parts": [
+              "v = ",
+              {
+                "box": "2"
+              },
+              " m/s"
+            ],
+            "why": "由 v=ωr，得到 v=4×0.5=2 m/s。",
+            "hint": "角速度乘半径，注意半径单位用米。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "period",
+      "kind": "lesson",
+      "title": "周期、频率与转速",
+      "narration": "转一周所用的时间叫周期 T，一秒钟转过的圈数叫频率 f，二者互为倒数。[[go]]角速度也可以写成 2π/T，或者 2πf。实际机器常用转速表示每分钟转多少圈，计算时必须统一成国际单位，不能把每分钟的圈数直接代进以秒为单位的公式。",
+      "visual": {
+        "type": "circular",
+        "title": "同一转动的三种记法",
+        "period": 3,
+        "notes": [
+          "T：转一周的时间",
+          "f：每秒转过的圈数",
+          "f = 1/T",
+          "ω = 2π/T = 2πf",
+          "转速要统一单位"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。同一刚性转盘上固定着内外两个点，角速度相同吗？线速度大小相同吗？",
+      "visual": {
+        "title": "同轴转动先找相同量",
+        "notes": [
+          "同轴固连各点角速度相同",
+          "半径不同线速度不同",
+          "线速度方向沿各自切线"
+        ],
+        "formula": "ω内 = ω外；v ∝ r"
+      },
+      "question": {
+        "id": "c-coaxial",
+        "type": "choice",
+        "prompt": "同一刚性转盘上与盘固连的两个点，到转轴的距离不同。关于它们的圆周运动，正确的是？",
+        "options": [
+          "角速度相同，线速度大小相同",
+          "角速度相同，线速度大小不同",
+          "角速度不同，线速度大小相同",
+          "角速度和线速度大小都不同"
+        ],
+        "right": 1,
+        "why": "同轴固连转动时各点角速度相同；由 v=ωr，半径越大线速度越大，所以线速度大小不同。",
+        "wrong": [
+          "距离不同，线速度大小不会相同。",
+          "同轴固连转动一圈的时间相同，角速度相同。",
+          "角速度相同，不是都不同。"
+        ]
+      }
+    },
+    {
+      "id": "drive",
+      "kind": "lesson",
+      "title": "皮带与齿轮传动",
+      "narration": "[[components]]皮带传动时，两轮边缘由同一条不打滑的皮带连接，所以边缘各点的线速度大小相同。[[combine]]齿轮啮合时，啮合处的线速度大小也相同。再由 v=ωr 可知，半径小的轮角速度大。比较传动问题，先判断哪一处线速度相等，再判断哪一处角速度相等。",
+      "visual": {
+        "type": "vectors",
+        "title": "传动问题先找相等量",
+        "vectors": [
+          {
+            "x": 260,
+            "y": 0,
+            "color": "#d1741a",
+            "label": "v"
+          },
+          {
+            "x": -90,
+            "y": -220,
+            "color": "#d1741a",
+            "label": "v"
+          }
+        ],
+        "showResult": false,
+        "notes": [
+          "皮带不打滑，边缘线速度大小相等",
+          "齿轮啮合处线速度大小相等",
+          "同轴转动角速度相等",
+          "v = ωr",
+          "先找相等量再列关系"
+        ]
+      }
+    },
+    {
+      "id": "direction",
+      "kind": "lesson",
+      "title": "速度方向与轨迹切线",
+      "narration": "[[secant]]曲线上两点的割线方向代表这段时间的平均速度方向。[[go]]当两点无限接近时，割线趋近切线。[[force]]因此圆周上任意一点的速度都沿该点切线，不会沿半径指向圆心。判断速度方向时，看轨迹切线；本图为匀速圆周运动，加速度和合力指向圆心。非匀速圆周运动的合力不一定指向圆心。",
+      "visual": {
+        "type": "curve",
+        "title": "线速度沿切线，不沿半径",
+        "d": "M220 560C330 260 700 260 1040 560",
+        "showSecant": true,
+        "notes": [
+          "平均速度沿割线",
+          "瞬时速度沿切线",
+          "半径与切线垂直",
+          "速度方向不断变化",
+          "向心方向不是速度方向"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，线速度描述沿圆弧运动的快慢，方向沿切线。[[w2]]第二，角速度描述半径转动的快慢，单位是弧度每秒。[[w3]]第三，v=ωr，同轴固连转动时角速度相同，皮带不打滑或理想齿轮啮合时，接触处线速度大小相同。[[w4]]第四，周期、频率、转速必须统一单位后再代入公式。",
+    "points": [
+      "① 线速度沿切线",
+      "② 角速度看转角",
+      "③ 传动先找相等量",
+      "④ 周期频率统一单位"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "半径 2 m 的圆盘以 3 rad/s 转动。求轮缘线速度大小和转动周期。",
+      "rows": [
+        {
+          "parts": [
+            "v = ",
+            {
+              "box": "6"
+            },
+            " m/s；T = ",
+            {
+              "box": "2.09"
+            },
+            " s"
+          ],
+          "why": "v=ωr=3×2=6 m/s；T=2π/ω=2π/3≈2.09 s。",
+          "hint": "先用 v=ωr，再用 T=2π/ω。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "某轮转速为 120 r/min。求转动频率和角速度。",
+      "rows": [
+        {
+          "parts": [
+            "f = ",
+            {
+              "box": "2"
+            },
+            " Hz；ω = ",
+            {
+              "box": "12.6"
+            },
+            " rad/s"
+          ],
+          "why": "120 r/min=2 r/s，所以 f=2 Hz；ω=2πf≈12.6 rad/s。",
+          "hint": "先把每分钟圈数除以 60，换成每秒圈数。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "关于圆周运动的速度，下列说法正确的是？",
+      "options": [
+        "速度方向沿半径指向圆心",
+        "速度方向沿半径背离圆心",
+        "速度方向沿轨迹切线",
+        "速率不变时速度不变"
+      ],
+      "right": 2,
+      "why": "圆周运动中速度沿轨迹切线；速率不变只表示速度大小不变，方向仍在改变，因此速度矢量仍变化。",
+      "wrong": [
+        "匀速圆周运动的加速度和合力指向圆心；速度沿切线。",
+        "速度与半径垂直，不沿半径。",
+        "方向变化意味着速度矢量变化。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "两轮由不打滑的皮带连接，大轮半径 20 cm，小轮半径 10 cm。若大轮角速度为 2 rad/s，求小轮角速度。",
+      "rows": [
+        {
+          "parts": [
+            "ω小 = ",
+            {
+              "box": "4"
+            },
+            " rad/s"
+          ],
+          "why": "皮带不打滑，两轮边缘线速度大小相等：ω大r大=ω小r小，所以 ω小=2×20/10=4 rad/s。",
+          "hint": "先写边缘线速度相等，再用 v=ωr。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "同轴固连转动的两个点半径不同，下列物理量一定相同的是？",
+      "options": [
+        "线速度大小",
+        "角速度",
+        "线速度方向",
+        "转过的弧长"
+      ],
+      "right": 1,
+      "why": "同轴固连转动时两点在相同时间内转过相同角度，角速度相同；线速度大小和弧长都与半径有关。",
+      "wrong": [
+        "半径不同，线速度大小一般不同。",
+        "不同位置切线方向不同。",
+        "相同转角下，半径不同则弧长不同。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先判断同轴还是皮带传动，再选择 v=ωr 或周期关系计算。",
+  "finishNarration": "本节完成。线速度看切线，角速度看转角，传动问题先找相等量。",
+  "book_pages": [
+    24,
+    27
+  ]
+};
+const BEATS = [
+  ["intro", "圆周运动", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ['explore', '探究一：同盘不同测点', C24LAB.disk.stage, { ask: C24LAB.disk.ask, dur: 1 }],
+  ['axlelab', '探究二：改变连接条件', C24LAB.axle.stage, { ask: C24LAB.axle.ask, dur: 1 }],
+  ['beltlab', '探究三：检验传动条件', C24LAB.belt.stage, { ask: C24LAB.belt.ask, dur: 1 }],
+  ["linear", "弧长与时间的观察", C24LAB.demonstrate('disk', 0.6, '沿圆弧的运动快慢')],
+  ["angular", "转角与时间的观察", C24LAB.demonstrate('disk', 0.6, '相同转角与不同弧长')],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["period", "周期、频率与转速", C24LAB.demonstrate('disk', 0.6, '周期、频率与转速')],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["drive", "皮带与齿轮传动", C24LAB.demonstrate('belt', 4, '有条件的速率相等')],
+  ["direction", "运动方向的判断", C24LAB.demonstrate('disk', 0.6, '速度方向与圆周切线', true)],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script></body></html>

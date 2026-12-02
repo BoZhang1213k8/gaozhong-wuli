@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>质点 参考系</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, label: '第 1.1 节', title: '质点 参考系', next: '../ch02/', minutes: 4, language: 'zh' };
+
+/* 本页元件：列车、人、对话框 */
+function train(p, w = 560, h = 120) {
+  const g = G(p);
+  mk('path', { d: `M${-w / 2 + 26} 0 Q${-w / 2} 0 ${-w / 2} ${-26} V${-h + 26} Q${-w / 2} ${-h} ${-w / 2 + 26} ${-h} H${w / 2 - 26} Q${w / 2} ${-h} ${w / 2} ${-h + 26} V${-26} Q${w / 2} 0 ${w / 2 - 26} 0 Z`,
+    fill: '#f2eee2', stroke: INK, 'stroke-width': 3.5 }, g);
+  const n = 6, pad = 24, gap = 14, ww = (w - pad * 2 - gap * (n - 1)) / n;
+  for (let i = 0; i < n; i++) mk('rect', { x: -w / 2 + pad + i * (ww + gap), y: -h + 22, width: ww, height: 52, rx: 9, fill: '#cfe0ef', stroke: INK, 'stroke-width': 2 }, g);
+  mk('rect', { x: -w / 2 + pad, y: -h + 84, width: w * .42, height: 9, rx: 4, fill: '#ded8c6' }, g);
+  return g;
+}
+function person(p, x, y, color = INK, s = 1) {
+  const g = G(p, { x, y, s });
+  mk('circle', { cx: 0, cy: -54, r: 10, fill: '#fff', stroke: color, 'stroke-width': 3 }, g);
+  line(g, 'M0 -44V-16', 3.5, color);
+  line(g, 'M-11 -34L11 -34', 3, color);
+  line(g, 'M0 -16L-12 0M0 -16L12 0', 3.5, color);
+  return g;
+}
+function bubble(p, str, x, y, color, t0, { anchor = 'start', size = 24 } = {}) {
+  const g = G(p, { o: 0 });
+  const w = str.length * size * .92 + 26;
+  const bx = anchor === 'middle' ? x - w / 2 : x;
+  mk('rect', { x: bx, y: y - 32, width: w, height: 44, rx: 12, fill: '#ffffff', stroke: color, 'stroke-width': 2.5 }, g);
+  txt(g, str, bx + 13, y - 2, undefined, { size, fill: color });
+  tw(g, { o: 1 }, t0, .5, out);
+  return g;
+}
+
+
+/* ch01 pilot: the only variable is the observer's reference frame; speed and time stay fixed. */
+let c01Frame=null;
+function c01FrameStage(){
+  const p=panel(0);
+  txt(p,'同一列车，两个参考系',140,110,undefined,{size:38,weight:650});
+  txt(p,'锁定 v = 10 m/s，观察时刻 t = 2 s；只切换观察者',150,160,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，场景与坐标读数才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  ground(stage,360,100,810);
+  const station=G(stage,{x:470});
+  mk('rect',{x:-96,y:-30,width:192,height:30,rx:6,fill:'#e8e3d3',stroke:COL.dim,'stroke-width':2},station);
+  const stationPerson=person(station,0,0,INK,.9);
+  const trainG=train(stage,300,110);
+  const passenger=person(trainG,0,0,RED,.55);put(passenger,{x:-100,y:-46});
+  const trainLabel=txt(stage,'列车',0,405,undefined,{size:24,fill:RED,anchor:'middle'});
+  const stationLabel=txt(stage,'站台',0,405,undefined,{size:24,fill:BLUE,anchor:'middle'});
+  const [groundShaft,groundHead]=[path(stage,'',{stroke:ORAN,'stroke-width':5}),path(stage,'',{fill:ORAN})];
+  const [trainShaft,trainHead]=[path(stage,'',{stroke:ORAN,'stroke-width':5}),path(stage,'',{fill:ORAN})];
+  const frameLabel=txt(stage,'地面参考系',150,510,undefined,{size:31,fill:BLUE,weight:600});
+  const state=txt(stage,'',150,565,undefined,{size:27,fill:GRN});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  // Coordinate axis: zero at x=470, 8 px per metre.
+  const zero=470,scale=8;
+  arw(stage,150,620,790,620,COL.dim,3);
+  arw(stage,zero,560,zero,700,COL.dim,3);
+  for(let m=-30;m<=30;m+=10){
+    const x=zero+m*scale;
+    line(stage,`M${x} 612V628`,2.5,COL.faint);
+    txt(stage,String(m),x,660,undefined,{size:19,fill:COL.dim,anchor:'middle',font:MATH});
+  }
+  txt(stage,'x / m',720,678,undefined,{size:20,fill:COL.dim,font:MATH});
+  const trainDot=spot(stage,zero,620,10,RED);put(trainDot,{o:1,s:1});
+  const stationDot=spot(stage,zero,620,10,BLUE);put(stationDot,{o:1,s:1});
+  const t2=txt(stage,'t = 2 s',150,710,undefined,{size:21,fill:COL.dim,font:MATH});
+  let mode='ground';
+  function update(next){
+    mode=next==='train'?'train':'ground';
+    const ground=mode==='ground';
+    const trainX=ground?zero+20*scale:zero;
+    const stationX=ground?zero:zero-20*scale;
+    put(trainG,{x:trainX,y:360});
+    put(station,{x:stationX});
+    trainLabel.setAttribute('x',trainX);stationLabel.setAttribute('x',stationX);
+    put(trainDot,{x:zero+(ground?20:0)*scale});put(stationDot,{x:zero+(ground?0:-20)*scale});
+    if(ground){
+      setArw(groundShaft,groundHead,trainX-30,250,trainX+105,250);
+      setArw(trainShaft,trainHead,0,0,0,0);
+      frameLabel.textContent='地面参考系';frameLabel.setAttribute('fill',BLUE);
+      state.textContent='列车：x = +20 m；站台：x = 0 m';
+      read.textContent='t = 2 s：列车向右运动，站台静止';
+    }else{
+      setArw(trainShaft,trainHead,stationX+50,250,stationX-90,250);
+      setArw(groundShaft,groundHead,0,0,0,0);
+      frameLabel.textContent='列车参考系';frameLabel.setAttribute('fill',ORAN);
+      state.textContent='列车：x = 0 m；站台：x = −20 m';
+      read.textContent='t = 2 s：列车静止，站台向左后退';
+    }
+    return {train:ground?20:0,station:ground?0:-20};
+  }
+  c01Frame={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hide){
+    state.style.visibility=hide?'hidden':'visible';read.style.visibility=hide?'hidden':'visible';
+  }};
+  update('ground');
+  P.cleanup.push(()=>{c01Frame=null;});
+}
+
+const BEATS = [
+  ['intro', '质点 参考系', (m, D) => {
+    const p = panel(0);
+    const gy = 620;
+    // 站台
+    mk('rect', { x: 96, y: gy, width: 1140, height: 26, fill: '#e8e3d3', stroke: COL.faint, 'stroke-width': 2 }, p);
+    ground(p, gy + 26, 96, 1236);
+    mk('rect', { x: 96, y: 424, width: 470, height: 16, rx: 4, fill: '#ded9c8', stroke: COL.dim, 'stroke-width': 2 }, p);
+    line(p, 'M150 440V620M512 440V620', 5, COL.dim);
+    txt(p, '站台', 330, 404, .4, { size: 24, fill: COL.dim, anchor: 'middle' });
+    const t = train(p, 620, 130);
+    put(t, { x: 900, y: gy });
+    show(t, .2);
+    prog(q => put(t, { x: 900 - 180 * q, y: gy }), .2, 8, io);
+    // 站台上的人
+    const a = person(p, 250, gy, INK); show(a, .5);
+    bubble(p, '车在动！', 150, 512, BLUE, 1.2);
+    // 车内的人（车窗里的一个小人）
+    const b = person(t, 0, 0, RED, .52); put(b, { x: -150, y: -46 }); show(b, .8);
+    bubble(t, '车没动', -246, -156, RED, m('title', 1.4));
+    // 标题
+    txt(p, '必修一 · 第一章 · 第 1 节', 150, 130, m('title', -.4), { size: 26, fill: COL.dim });
+    txt(p, '质点  参考系', 146, 226, m('title'), { size: 84, weight: 700 });
+    txt(p, '同一个物体，两种说法都对', 152, 280, m('title', .6), { size: 30, fill: COL.dim });
+  }],
+
+  ['particle', '物体和质点', (m, D) => {
+    const p = panel(0); rule(p);
+    // 上：北京—上海 + 列车 → 点
+    const y0 = 210;
+    const t = train(p, 560, 110); put(t, { x: 470, y: y0 + 130 }); show(t, .2, .6);
+    const dim = G(p, { o: 0 });
+    line(dim, 'M190 190H750', 2, COL.dim);
+    line(dim, 'M190 180V200M750 180V200', 2.5, COL.dim);
+    txt(dim, '列车长 400 m', 470, 172, undefined, { size: 23, fill: COL.dim, anchor: 'middle' });
+    show(dim, .8);
+    hide(dim, m('particle', -.1), .4);
+    const ghost = G(p, { o: 0 });
+    mk('rect', { x: 190, y: y0 + 75, width: 560, height: 110, rx: 26, fill: 'none', stroke: COL.faint, 'stroke-width': 2, 'stroke-dasharray': '10 9' }, ghost);
+    show(ghost, m('particle', .9), .6);
+    const pt = spot(p, 470, y0 + 130, 11, RED);
+    tw(t, { s: .12, o: 0 }, m('particle', .1), .8, io);
+    pop(pt, m('particle', .85));
+    txt(p, '质点', 500, y0 + 96, m('particle', 1.0), { size: 30, fill: RED, weight: 600 });
+    txt(p, '北京 → 上海  1300 km', 790, y0 + 60, m('particle', -.2), { size: 26, fill: COL.dim });
+    txt(p, '车长可以不管 → 看成点', 790, y0 + 108, m('particle', 1.2), { size: 25, fill: GRN });
+    // 下左：车轮转动（不能）
+    const wx = 330, wy = 470;
+    const wheel = G(p, { o: 0 });
+    mk('circle', { cx: wx, cy: wy, r: 58, fill: '#f4f1e6', stroke: INK, 'stroke-width': 3 }, wheel);
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4;
+      line(wheel, `M${wx + 12 * Math.cos(a)} ${wy + 12 * Math.sin(a)}L${wx + 54 * Math.cos(a)} ${wy + 54 * Math.sin(a)}`, 3, COL.dim);
+    }
+    tw(wheel, { o: 1 }, m('no', .1), .6);
+    txt(p, '研究车轮转动', wx, wy + 100, m('no', .5), { size: 25, fill: RED, anchor: 'middle' });
+    txt(p, '形状是关键 → 不能看成点', wx, wy + 136, m('no', .9), { size: 22, fill: COL.dim, anchor: 'middle' });
+    // 下中：过桥
+    const bx = 800;
+    mk('rect', { x: bx - 120, y: wy + 40, width: 250, height: 22, fill: '#ded9c8', stroke: INK, 'stroke-width': 2.5 }, p);
+    line(p, `M${bx - 106} ${wy + 62}l-14 30M${bx + 116} ${wy + 62}l14 30`, 3, COL.faint);
+    const tb = G(p, { o: 0 });
+    mk('rect', { x: bx - 66, y: wy + 8, width: 152, height: 34, rx: 8, fill: '#f2eee2', stroke: INK, 'stroke-width': 2.5 }, tb);
+    for (let i = 0; i < 3; i++) mk('rect', { x: bx - 54 + i * 44, y: wy + 16, width: 28, height: 16, rx: 3, fill: '#cfe0ef', stroke: INK, 'stroke-width': 1.6 }, tb);
+    tw(tb, { o: 1 }, m('no', 1.1), .5);
+    txt(p, '算过桥用时', bx + 5, wy + 130, m('no', 1.5), { size: 25, fill: RED, anchor: 'middle' });
+    txt(p, '车长必须算 → 不能看成点', bx + 5, wy + 166, m('no', 1.9), { size: 22, fill: COL.dim, anchor: 'middle' });
+    // 下右：地球
+    const ex = 1060, ey = wy + 8;
+    const earth = G(p, { o: 0 });
+    mk('circle', { cx: ex, cy: ey, r: 44, fill: '#cfe0ef', stroke: INK, 'stroke-width': 3 }, earth);
+    line(earth, `M${ex - 50} ${ey}A50 50 0 0 1 ${ex + 50} ${ey}`, 2, COL.faint, { 'stroke-dasharray': '7 8' });
+    txt(earth, '公转', ex, ey - 74, undefined, { size: 21, fill: COL.dim, anchor: 'middle' });
+    tw(earth, { o: 1 }, m('size', .2), .7);
+    txt(p, '地球直径 1.28 万 km', ex, ey + 84, m('size', .8), { size: 21, fill: COL.dim, anchor: 'middle' });
+    txt(p, '公转时仍可看作点', ex, ey + 114, m('size', 1.2), { size: 21, fill: GRN, anchor: 'middle' });
+    // 说明栏
+    txt(p, '质点', 1284, 176, .3, { size: 27, fill: RED, weight: 600 });
+    txt(p, '忽略大小和形状，', 1284, 216, m('particle', .2), { size: 24, fill: COL.dim });
+    txt(p, '只保留质量的点', 1284, 248, m('particle', .5), { size: 24, fill: COL.dim });
+    txt(p, '判断标准', 1284, 344, m('no', -.4), { size: 25, fill: BLUE, weight: 600 });
+    txt(p, '不是物体大小，', 1284, 384, m('no', .2), { size: 24, fill: COL.dim });
+    txt(p, '是所研究的问题', 1284, 416, m('no', .5), { size: 24, fill: COL.dim });
+    txt(p, '地球很大，公转看成点；', 1284, 520, m('size', 1.4), { size: 22, fill: GRN });
+    txt(p, '车轮很小，转动不能看成点。', 1284, 552, m('size', 1.8), { size: 22, fill: GRN });
+  }],
+
+  ['frame', '参考系', (m, D) => {
+    const p = panel(0); rule(p);
+    // 地面参考系
+    const y1 = 430;
+    ground(p, y1, 140, 1210);
+    tree(p, 320, y1, .78);
+    txt(p, '以地面为参考系', 150, y1 - 150, .4, { size: 25, fill: BLUE, weight: 600 });
+    txt(p, '树不动，车在动', 150, y1 - 118, .4, { size: 23, fill: COL.dim });
+    const c1 = carShape(p); put(c1, { x: 440, y: y1 - 34 }); show(c1, m('ground', -.2));
+    prog(q => put(c1, { x: 440 + 620 * q, y: y1 - 34 }), m('ground', .1), 4.4, io);
+    // 车厢参考系
+    const win = { x: 566, y: 520, w: 620, h: 168 };
+    mk('rect', { x: win.x, y: win.y, width: win.w, height: win.h, rx: 12, fill: '#ffffff', stroke: INK, 'stroke-width': 3 }, p);
+    const wg = win.y + win.h - 22;
+    line(p, `M${win.x + 18} ${wg}H${win.x + win.w - 18}`, 3, COL.faint);
+    const pad = G(p, { o: 0 });
+    txt(pad, '车窗外的景物', win.x + 22, win.y + 34, undefined, { size: 21, fill: COL.faint });
+    line(pad, `M${win.x + 18} ${wg - 126}H${win.x + win.w - 18}`, 1.5, '#e2ddcf', { 'stroke-dasharray': '6 8' });
+    show(pad, m('train', -1.0));
+    const t2 = tree(p, 1076, wg, .82); show(t2, m('train', -.6));
+    prog(q => put(t2, { x: 1076 - 300 * q, y: wg }), m('train', .1), 3.4, io);
+    const t3 = tree(p, 812, wg, .58); show(t3, m('train', -.4));
+    prog(q => put(t3, { x: 812 - 300 * q, y: wg }), m('train', .1), 3.4, io);
+    const bar = G(p, { o: 0 });
+    arw(bar, 1062, win.y + 52, 966, win.y + 52, RED, 4);
+    txt(bar, '树在后退', 1076, win.y + 60, undefined, { size: 24, fill: RED });
+    show(bar, m('train', 1.2));
+    txt(p, '以车厢为参考系', 150, win.y + 62, m('train', -.2), { size: 25, fill: ORAN, weight: 600 });
+    txt(p, '车没动，是树在后退', 150, win.y + 94, m('train', -.2), { size: 23, fill: COL.dim });
+    // 说明栏
+    txt(p, '参考系', 1284, 176, m('frame', -.2), { size: 27, fill: BLUE, weight: 600 });
+    txt(p, '描述运动时，选来', 1284, 216, m('frame', .2), { size: 24, fill: COL.dim });
+    txt(p, '作参考的物体', 1284, 248, m('frame', .45), { size: 24, fill: COL.dim });
+    txt(p, '运动是相对的', 1284, 344, m('train', 1.9), { size: 27, fill: GRN, weight: 600 });
+    txt(p, '换参考系，说法就变', 1284, 384, m('train', 2.2), { size: 24, fill: GRN });
+    txt(p, '怎么选', 1284, 470, m('choose', -.2), { size: 25, fill: RED, weight: 600 });
+    txt(p, '以算起来方便为准：', 1284, 510, m('choose', .2), { size: 23, fill: COL.dim });
+    txt(p, '通常选地面，或选', 1284, 542, m('choose', .5), { size: 23, fill: COL.dim });
+    txt(p, '那个不动的物体', 1284, 574, m('choose', .8), { size: 23, fill: COL.dim });
+  }],
+
+  ['explore', '切换参考系，看同一列车', () => { c01FrameStage(); }, { ask: done => EXPLORE.mount({
+    id: 'ch01-frame', title: '同一列车，两个参考系',
+    question: '站台的人说列车在动，车内的人说列车没动。谁的说法正确？',
+    options: ['站台的人正确', '车内的人正确', '都对，因为选择的参考系不同'],
+    right: 2,
+    correct: '对：运动是相对于参考系描述的。换参考系，同一物体的运动描述可以不同。',
+    wrong: '再想：两人描述的是同一列车，但选的参考系不同；参考系没有谁对谁错。',
+    fixed: '锁定：v = 10 m/s；观察时刻 t = 2 s；只改变观察者参考系。',
+    printFixed: '固定 v=10 m/s，观察 t=2 s，只改变参考系。',
+    control: { type: 'select', label: '观察者参考系', value: 'ground', options: [{ value: 'ground', label: '地面参考系' }, { value: 'train', label: '列车参考系' }] },
+    reveal: () => c01Frame.reveal(),
+    update: value => { const s = c01Frame.update(value); return { readout: `t=2 s：列车 x=${s.train} m，站台 x=${s.station} m`, state: value === 'ground' ? '地面参考系：列车运动，站台静止' : '列车参考系：列车静止，站台后退' }; },
+    hide: hidden => c01Frame.setTeacher(hidden),
+    data: () => {
+      const rows = [];
+      for (let t = 0; t <= 5; t++) rows.push([t.toFixed(1), (10 * t).toFixed(1), '0.0', '0.0', (-10 * t).toFixed(1)]);
+      return { filename: 'ch01-reference-frame.csv', headers: ['t_s', 'train_ground_m', 'train_train_m', 'station_ground_m', 'station_train_m'], rows };
+    },
+    paper: ['以地面为参考系，t=2 s 时列车和站台的坐标各是多少？', '以列车为参考系，t=2 s 时站台的坐标是多少？', '用一句话解释：为什么两种说法都对？'],
+    done
+  }), dur: 1 }],
+  ['wrap', '小结', (m, D) => {
+    const p = panel(0);
+    txt(p, '两把尺子', 168, 152, .15, { size: 32, fill: COL.dim, weight: 600 });
+    [['质点：忽略大小形状，只看位置', 'w1', BLUE],
+      ['判断标准是问题，不是大小', 'w2', BLUE],
+      ['参考系：先说清楚相对于谁', 'w3', ORAN],
+      ['换参考系，描述就变', 'w4', GRN]].forEach(([str, mk2, c], i) => {
+      const y = 276 + i * 122;
+      const g = G(p, { x: -18, o: 0 });
+      mk('circle', { cx: 196, cy: y - 12, r: 28, fill: c }, g);
+      T(g, String(i + 1), { x: 196, y: y, size: 30, fill: '#ffffff', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 248, y, size: 30, weight: 500 });
+      tw(g, { o: 1, x: 0 }, m(mk2), .6, out);
+    });
+    txt(p, '下一节：时刻与时间间隔，位移与路程', 168, 800, m('end'), { size: 24, fill: COL.dim });
+    const card = G(p, { o: 0, x: 24 });
+    mk('rect', { x: 884, y: 200, width: 636, height: 440, rx: 20, fill: '#f6f4ec', stroke: '#dad5c6', 'stroke-width': 2 }, card);
+    txt(card, '一句话记法', 920, 250, undefined, { size: 25, fill: COL.dim });
+    [['质点：忽略形状', RED, 316], ['参考系：先说相对谁', ORAN, 392],
+      ['运动是相对的', GRN, 468], ['大小≠能否看成点', BLUE, 544]].forEach(([s, c, y]) => {
+      txt(card, s, 920, y, undefined, { size: 28, fill: c });
+    });
+    tw(card, { o: 1, x: 0 }, .55, .7, out);
+  }],
+
+  ['q1', '快速检查', (m, D) => {
+    const p = panel(0);
+    const items = ['研究地球绕太阳公转', '研究地球自转的周期', '研究车轮的转动', '计算列车过桥的时间'];
+    items.forEach((s, i) => {
+      const y = 230 + i * 92;
+      const g = G(p, { o: 0, x: -14 });
+      mk('circle', { cx: 250, cy: y - 11, r: 26, fill: COL.faint }, g);
+      T(g, String(i + 1), { x: 250, y: y, size: 26, fill: '#ffffff', weight: 700, anchor: 'middle' });
+      T(g, s, { x: 300, y, size: 30 });
+      tw(g, { o: 1, x: 0 }, .4 + i * .45, .5, out);
+    });
+    txt(p, '哪一种情况可以把物体看作质点？', 250, 700, 2.2, { size: 26, fill: COL.dim });
+  }, { ask: done => quiz({ x: 820, y: 130, w: 720, cls: 'side' }, [{
+    id: 'c-point', prompt: ['研究下列哪种情况时，可以把物体看作质点？'],
+    build: choice([['研究地球绕太阳的公转'], ['研究地球自转的周期'], ['研究车轮的转动'], ['计算列车过桥所用的时间']], 0,
+      '地球直径约 1.28 万千米，而公转轨道半径约 1.5 亿千米，大小可以忽略，所以看成质点。其余三种情况，形状或长度正是要研究的对象。',
+      [null, '自转要看地球上各点的位置，形状不能忽略。', '车轮转动研究的正是它的形状与转动，不能看成点。', '过桥时车长必须计入位移，不能看成点。']),
+  }], done) }],
+
+  ['q2', '快速检查', (m, D) => {
+    const p = panel(0);
+    const t = train(p, 620, 130); put(t, { x: 620, y: 620 }); show(t, .2);
+    ground(p, 620, 300, 940);
+    const b = person(p, 0, 0, RED, .55); put(b, { x: 560, y: 560 }); show(b, .5);
+    bubble(p, '我是静止的', 480, 330, RED, .9, { anchor: 'middle' });
+    txt(p, '乘客说自己是静止的', 620, 260, 1.2, { size: 26, fill: COL.dim, anchor: 'middle' });
+  }, { ask: done => quiz({ x: 820, y: 120, w: 720, cls: 'side' }, [{
+    id: 'c-frame', prompt: ['坐在行驶列车里的乘客说自己是静止的，他选的参考系是什么？'],
+    build: choice([['地面'], ['路旁的树'], ['他乘坐的列车'], ['太阳']], 2,
+      '乘客相对于车厢的位置没有变化，所以以车厢（列车）为参考系，他是静止的。以地面或路旁的树为参考系，他随车一起运动。',
+      ['以地面为参考系，乘客随车前进，是运动的。', '以路旁的树为参考系，乘客同样是运动的。', null, '以太阳为参考系，乘客随地球一起运动，也不是静止的。']),
+  }], done) }],
+
+  ['final1', '课后练习', () => { panel(0); }, { ask: done => quiz(SCREEN, PRACTICE, done, '课后练习') }],
+  ['finish', '完成', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+const PRACTICE = [
+  { id: 'p-1', prompt: ['下列情况中，能把物体看作质点的是'],
+    build: choice([['研究乒乓球的旋转对球路的影响'], ['研究地球绕太阳公转的轨道'], ['研究一列火车通过某一路标所用的时间'], ['研究钟表指针的转动']], 1,
+      '公转时地球到太阳的距离远大于地球直径，大小和形状可以忽略。其余三项研究的都是物体自身的形状或长度。',
+      ['旋转正是要研究形状，不能看成点。', null, '通过路标的时间与车长直接相关，不能看成点。', '指针转动要看形状与位置，不能看成点。']) },
+  { id: 'p-2', prompt: ['"太阳从东方升起"，这句话所选的参考系是'],
+    build: choice([['太阳'], ['地球'], ['月亮'], ['银河系']], 1,
+      '太阳相对地球的位置在变，以地球（地面）为参考系，看到太阳东升西落。物理学中说"某物在动"，一定是相对某个参考系而言。',
+      ['以太阳为参考系，太阳是静止的，谈不上升起。', null, '月亮不是这句话的参考对象。', '银河系离得更远，不是日常说法的参考系。']) },
+  { id: 'p-3', prompt: ['关于质点，下列说法正确的是'],
+    build: choice([['体积很小的物体一定可以看作质点'], ['质量很小的物体一定可以看作质点'], ['只有当物体的大小和形状对所研究的问题影响可以忽略时，才可以看作质点']], 2,
+      '能否看成质点取决于研究的问题，与物体本身的大小、质量无关。',
+      ['体积小但形状正是研究对象时（如小齿轮），不能看成点。', '质量小同样不是判据：研究羽毛的下落姿态时，它也不能看成点。', null]) },
+  { id: 'p-4', prompt: ['甲、乙两辆汽车并排同向行驶，速度相同。以甲车为参考系，乙车是'],
+    build: choice([['运动的'], ['静止的'], ['无法判断']], 1,
+      '两车速度相同，相对位置不变，所以以甲为参考系，乙是静止的。这也是并排行驶时看对方"没动"的原因。',
+      ['相对位置没有变化，不能说是运动的。', null, '题目给足了条件（同向、同速），可以判断。']) },
+];
+
+boot();
+</script>
+</body>
+</html>

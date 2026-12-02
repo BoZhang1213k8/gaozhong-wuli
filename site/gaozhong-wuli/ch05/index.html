@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实验：探究小车速度随时间变化的规律</title><link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css"></head><body>
+<script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER={number:5,label:'第 2.1 节',title:'实验：探究小车速度随时间变化的规律',minutes:4,language:'zh',next:'../ch06/'};
+function c5Head(p,title){txt(p,title,140,132,.1,{size:36,weight:650});rule(p);}
+function c5Notes(p,rows,t0=.3){rows.forEach(([s,c],i)=>txt(p,s,1284,210+i*58,t0+i*.12,{size:23,fill:c||COL.dim}));}
+function c5Tape(p,t0=0,y=380){mk('rect',{x:170,y:y-35,width:980,height:70,rx:4,fill:'#f2e8cd',stroke:'#d8cba8','stroke-width':2},p);for(let i=0;i<=30;i++){const x=195+915*(i/30)**2;const e=spot(p,x,y,i%5===0?6:2.8,i%5===0?BLUE:INK);pop(e,t0+i*.035,.25);} }
+function c5Table(p,velocity=false){const rows=velocity?[['t /s','0.1','0.2','0.3','0.4','0.5'],['v /(m/s)','0.2','0.4','0.6','0.8','1.0']]:[['t /s','0','0.1','0.2','0.3','0.4','0.5','0.6'],['x /cm','0','1','4','9','16','25','36']];rows.forEach((row,j)=>row.forEach((v,i)=>{const w=velocity?153:125,x=154+i*w;mk('rect',{x,y:230+j*76,width:w,height:76,fill:i===0?'#edf2f7':'#fff',stroke:'#d8d4c8','stroke-width':1.6},p);txt(p,v,x+w/2,278+j*76,.25+j*.2,{size:23,anchor:'middle',fill:j?BLUE:INK,font:MATH});}));}
+function c5Graph(p,t0,fit=false){const px=t=>270+t*1480,py=v=>720-v*420;frame(p,{px,py,xmax:.5,ymax:1.1,xs:.5,ys:1,ylabel:'v',yunit:'(m/s)',size:22});for(let i=1;i<5;i++){line(p,`M${px(i/10)} 713V727`,2,COL.faint);txt(p,(i/10).toFixed(1),px(i/10),754,.2,{size:22,anchor:'middle',font:MATH,fill:COL.dim});line(p,`M263 ${py(i/5)}H277`,2,COL.faint);txt(p,(i/5).toFixed(1),254,py(i/5)+8,.2,{size:22,anchor:'end',font:MATH,fill:COL.dim});}[1,2,3,4,5].forEach((i)=>pop(spot(p,px(i*.1),py(i*.2),8,ORAN),t0+i*.25,.4));if(fit){draw(path(p,`M${px(0)} ${py(0)}L${px(.5)} ${py(1)}`,{stroke:RED,'stroke-width':4},{d:0}),t0+1.6,1.4);}}
+
+/* ch05 pilot: a paper tape with a fixed 0.1 s counting interval; only the cart's acceleration is varied. */
+let c05Explore=null;
+function c05Rows(a){
+  const A=Math.max(0,Math.min(3,+a||0)),T=.1,rows=[];
+  for(let i=0;i<=8;i++){const t=T*i,x=.5*A*t*t;rows.push({i,t,x,v:A*t});}
+  return rows;
+}
+function c05ExploreStage(){
+  const p=panel(0);
+  txt(p,'从纸带点到 v-t 直线',140,110,undefined,{size:38,weight:650});
+  txt(p,'固定计数周期 T = 0.1 s，取 9 个点；只改变加速度 a',150,160,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，纸带和 v-t 图才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  mk('rect',{x:140,y:325,width:620,height:80,rx:10,fill:'#f6f4ec',stroke:'#dad5c6','stroke-width':2},stage);
+  txt(stage,'教学模拟纸带',160,305,undefined,{size:23,fill:COL.dim});
+  const tapeDots=[];for(let i=0;i<=8;i++){const d=spot(stage,170,360,7,BLUE);put(d,{o:1,s:1});tapeDots.push(d);}
+  const px=t=>170+t/.8*560,py=v=>650-v/2.4*180;
+  arw(stage,145,650,750,650,COL.dim,3);arw(stage,170,670,170,450,COL.dim,3);
+  for(const t of [0,.2,.4,.6]){const q=px(t);line(stage,`M${q} 642V658`,2.5,COL.faint);txt(stage,t.toFixed(1),q,682,undefined,{size:18,fill:COL.dim,anchor:'middle',font:MATH});}
+  for(const v of [0,1,2]){line(stage,`M162 ${py(v)}H178`,2.5,COL.faint);txt(stage,String(v),154,py(v)+7,undefined,{size:18,fill:COL.dim,anchor:'end',font:MATH});}
+  txt(stage,'t / s',740,682,undefined,{size:19,fill:COL.dim,font:MATH});
+  txt(stage,'v / (m/s)',145,450,undefined,{size:19,fill:COL.dim,font:MATH});
+  const fitLine=path(stage,'',{stroke:GRN,'stroke-width':4});
+  const speedDots=[];for(let i=1;i<=7;i++){const d=spot(stage,px(i*.1),py(0),6,ORAN);put(d,{o:1,s:1});speedDots.push(d);}
+  const tim=txt(stage,'',590,420,undefined,{size:27,fill:BLUE,font:MATH,anchor:'end'});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const state=txt(stage,'',150,785,undefined,{size:23,fill:COL.dim});
+  function update(raw){
+    const A=Math.max(0,Math.min(3,+raw||0)),xs=c05Rows(A);
+    xs.forEach((s,i)=>{const x=170+s.x*570;put(tapeDots[i],{x});if(i>0&&i<8)put(speedDots[i-1],{x:px(s.t),y:py(s.v)});});
+    fitLine.setAttribute('d',`M${px(0)} ${py(0)}L${px(.8)} ${py(A*.8)}`);
+    tim.textContent=`T = 0.1 s    a = ${A.toFixed(1)} m/s²`;
+    read.textContent=`v-t 斜率 = ${A.toFixed(2)} m/s²    v(0.8 s) = ${(A*.8).toFixed(2)} m/s    纸带点数 = 9`;
+    state.textContent=A===0?'a=0：v-t 为水平线，小车匀速':'a>0：v-t 为直线，斜率等于加速度';
+    return {a:A,rows:xs};
+  }
+  c05Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};
+  update(2);P.cleanup.push(()=>{c05Explore=null;});
+}
+
+const BEATS=[
+['intro','从纸带到规律',(m,D)=>{const p=panel(0);txt(p,'必修一 · 第二章 · 第 1 节',150,150,.1,{size:25,fill:COL.dim});txt(p,'探究小车速度',150,240,m('go'),{size:60,weight:700});txt(p,'随时间变化的规律',150,316,m('go',.2),{size:54,weight:650});c5Tape(p,m('go'),490);txt(p,'点越来越疏 → 速度怎样变？',220,650,m('go',.6),{size:32,fill:ORAN});}],
+['setup','装置与顺序',(m,D)=>{const p=panel(0);c5Head(p,'先记录运动，再处理数据');ground(p,540,150,1110);const c=carShape(p);put(c,{x:530,y:503});mk('rect',{x:180,y:457,width:125,height:78,rx:8,fill:'#dce7ed',stroke:INK,'stroke-width':3},p);txt(p,'计时器',185,430,.2,{size:24});line(p,'M300 500H465',12,'#dfc996');line(p,'M594 505H1085V685',2.5,INK);mk('circle',{cx:1085,cy:515,r:16,fill:BOARD,stroke:INK,'stroke-width':3},p);mk('rect',{x:1060,y:685,width:50,height:55,fill:'#e5dfce',stroke:INK,'stroke-width':2},p);txt(p,'纸带',350,470,.2,{size:24,fill:BLUE});txt(p,'悬挂物',960,790,.2,{size:24});c5Notes(p,[['① 接通计时器',GRN],['② 释放小车',GRN],['③ 及时断电'],['换纸带，重复实验']]);txt(p,'装置静态示意',380,620,m('run'),{size:25,fill:COL.dim});}],
+['interval','数间隔，不数点',(m,D)=>{const p=panel(0);c5Head(p,'原始点 → 计数点');txt(p,'仅示意时间间隔，非空间比例',250,220,.2,{size:24,fill:COL.dim});const g=G(p);mk('rect',{x:205,y:315,width:850,height:80,fill:'#f2e8cd'},g);for(let i=0;i<6;i++){pop(spot(g,260+i*145,355,i===0||i===5?11:6,i===0||i===5?BLUE:INK),m('go')+i*.15,.3);txt(g,String(i),260+i*145,430,.2,{size:25,anchor:'middle',font:MATH});if(i<5){arw(g,276+i*145,490,388+i*145,490,ORAN,3);txt(g,'0.02 s',332+i*145,535,.3,{size:22,anchor:'middle',font:MATH});}}fml(p,'T = 5 × 0.02 s = 0.10 s',260,650,m('count'),{size:44,fill:RED});c5Notes(p,[['50 Hz → 0.02 s'],['中间有 4 个小点'],['共有 5 个间隔',GRN],['计数周期 T = 0.10 s',RED]]);}],
+['q1','小测：计数周期',()=>{const p=panel(0);txt(p,'50 Hz：相邻原始点 0.02 s',210,240,.1,{size:34});txt(p,'每 5 个原始间隔取一个计数点',210,350,.2,{size:34,fill:BLUE});}, {ask:done=>quiz(BAND,[{id:'c-period',prompt:['两个相邻计数点之间的时间 T 是多少？'],build:blanks([{parts:['T = ',{box:'0.1'},' s'],why:'5 个原始间隔，每个 0.02 s，故 T = 5 × 0.02 = 0.10 s。',hint:'数间隔：5 × 0.02。'}])}],done)}],
+['data','教学模拟数据',(m,D)=>{const p=panel(0);c5Head(p,'教学模拟数据 · 非实测');c5Table(p);c5Tape(p,m('go'),500);txt(p,'相邻区间位移 /cm',170,625,m('gap'),{size:25,fill:COL.dim});['1','3','5','7','9','11'].forEach((s,i)=>txt(p,s,410+i*120,625,m('gap',i*.1),{size:32,fill:ORAN,font:MATH}));c5Notes(p,[['计数周期不变'],['区间位移增大',ORAN],['可判断：正在加速',GRN],['不能只凭疏密定 a']]);}],
+['center','求中间时刻速度',(m,D)=>{const p=panel(0);c5Head(p,'两侧数据，估计中央速度');[[300,'0.2 s','4 cm'],[591.667,'0.3 s','9 cm'],[1000,'0.4 s','16 cm']].forEach(([x,t,v],i)=>{pop(spot(p,x,330,12,i===1?ORAN:BLUE),m('go')+.2*i,.4);txt(p,t,x,270,.2,{size:30,anchor:'middle',font:MATH});txt(p,v,x,395,.2,{size:28,anchor:'middle',font:MATH});});arw(p,300,465,1000,465,BLUE,4);txt(p,'Δx = 12 cm = 0.12 m',650,520,m('calc'),{size:32,anchor:'middle',fill:BLUE});fml(p,'v₃ ≈ (x₄ − x₂) / (2T)',250,630,m('calc'),{size:40,fill:ORAN});fml(p,'= 0.12 / 0.20 = 0.60 m/s',250,710,m('calc',.4),{size:36,fill:ORAN});c5Notes(p,[['对应中间时刻',ORAN],['不是后一端时刻'],['一般：近似估计'],['匀变速时：精确',GRN]]);}],
+['q2','小测：速度的时刻',()=>{const p=panel(0);txt(p,'用 0.2 s 至 0.4 s 的平均速度',180,245,.1,{size:34});txt(p,'估计中间时刻的瞬时速度',180,340,.2,{size:34,fill:ORAN});},{ask:done=>quiz(BAND,[{id:'c-center',prompt:['上面求出的 0.60 m/s 应对应哪个时刻？'],build:choice([['0.2 s'],['0.3 s'],['0.4 s']],1,'这段的中间时刻是 (0.2 + 0.4)/2 = 0.3 s。',['不是开始时刻，要取这小段的中间时刻。',null,'不是结束时刻，要取这小段的中间时刻。'])}],done)}],
+['plot','描出速度点',(m,D)=>{const p=panel(0);c5Head(p,'从数据表到 v-t 图');c5Graph(p,m('go'));c5Notes(p,[['t /s：0.1 至 0.5'],['v /(m/s)：',ORAN],['0.2、0.4、0.6',ORAN],['0.8、1.0',ORAN],['端点缺少两侧数据',GRN],['不可套中心算法',GRN]]);txt(p,'教学模拟数据',350,210,.2,{size:24,fill:COL.dim});txt(p,'每个点：一个时刻与一个速度',310,805,m('end'),{size:25,fill:COL.dim});}],
+['fit','拟合与斜率',(m,D)=>{const p=panel(0);c5Head(p,'让直线反映整体趋势');c5Graph(p,m('go'),true);c5Notes(p,[['模拟点恰在直线上'],['a = Δv / Δt',RED],['= 0.2 / 0.1',RED],['= 2 m/s²',RED],['实测会有误差'],['不要逐点连折线',GRN],['不强迫经过原点',GRN]]);txt(p,'斜率恒定 → 此模型为匀加速',350,220,m('calc'),{size:28,fill:RED});}],
+['explore','改变加速度，重画 v-t 直线',()=>{c05ExploreStage();},{ask:done=>EXPLORE.mount({
+ id:'ch05-accel-paper-tape',title:'从纸带点到 v-t 图',
+ question:'计数周期固定，小车从静止开始做匀加速运动。只增大加速度 a，v-t 图像的斜率会怎样变化？',
+ options:['变大','不变','变小'],right:0,
+ correct:'对：v=at，斜率就是加速度；a 增大，斜率增大。',wrong:'再想：v-t 直线的斜率表示加速度，a 变了斜率就会变。',
+ fixed:'固定计数周期 T=0.1 s、9 个纸带点；只改变加速度 a。',printFixed:'固定 T=0.1 s、9 个纸带点，只改变加速度 a。',
+ control:{type:'range',label:'加速度 a',value:2,min:0,max:3,step:0.1,unit:'m/s²'},
+ reveal:()=>c05Explore.reveal(),
+ update:value=>{const s=c05Explore.update(value);return{readout:`a=${s.a.toFixed(1)} m/s²：v-t 斜率=${s.a.toFixed(2)} m/s²，v(0.8 s)=${(s.a*.8).toFixed(2)} m/s`,state:s.a===0?'a=0：v-t 是水平线，小车匀速':'a>0：v-t 是直线，斜率等于加速度'};},
+ hide:hidden=>c05Explore.setTeacher(hidden),
+ data:()=>{const rows=c05Rows(2).map(s=>[s.t.toFixed(1),s.x.toFixed(2),s.v.toFixed(2)]);return{filename:'ch05-paper-tape.csv',headers:['t_s','x_m','v_m_s'],rows};},
+ paper:['用相邻两点求中间时刻的速度。','在 v-t 图上描出 7 个速度点并拟合直线。','说明拟合直线的斜率表示什么，以及它和加速度的关系。'],done}),dur:1}],['quality','实验质量与结论边界',(m,D)=>{const p=panel(0);c5Head(p,'数据可信，结论才有依据');[['选清晰的一段',BLUE],['编号与周期一致',ORAN],['统一米、秒单位',RED],['多次实验作比较',GRN]].forEach(([s,c],i)=>{const y=260+i*125;mk('rect',{x:180,y:y-48,width:900,height:88,rx:12,fill:'#fff',stroke:'#dfd9ca','stroke-width':2},p);txt(p,`${i+1}  ${s}`,220,y+8,m('go',i*.4),{size:34,fill:c});});c5Notes(p,[['一条纸带 ≠ 普遍规律',RED],['先观察，再检验'],['模型与误差一起看',GRN]]);}],
+['wrap','研究路径',(m,D)=>{const p=panel(0);txt(p,'从记录到规律',160,160,.1,{size:46,weight:650});[['等时点迹 → 位置',BLUE],['中心小段 → 瞬时速度',ORAN],['v-t 图 → 整体趋势',RED],['重复实验 → 检验模型',GRN]].forEach(([s,c],i)=>txt(p,`${i+1}  ${s}`,210,290+i*125,m('go',i*.45),{size:38,fill:c}));}],
+['final1','课后练习',()=>{panel(0);},{ask:done=>quiz(SCREEN,C5P,done,'课后练习')}],['finish','完成',()=>{panel(0);},{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));
+const C5P=[
+{id:'p-1',prompt:['50 Hz 计时器的相邻原始点间隔是多少？'],build:blanks([{parts:[{box:'0.02'},' s'],why:'周期等于频率的倒数：1/50 = 0.02 s。',hint:'用 1 除以 50。'}])},
+{id:'p-2',prompt:['每 5 个原始间隔为一个计数周期。相邻三个计数点 A、B、C 的位置为 1 cm、4 cm、9 cm。估计 B 点的速度。'],build:blanks([{parts:['vB ≈ ',{box:'0.4'},' m/s'],why:'AC = 8 cm = 0.08 m，时间为 2T = 0.20 s，故 vB ≈ 0.4 m/s。',hint:'用 AC 的位移除以两个计数周期。'}])},
+{id:'p-3',prompt:['作实测 v-t 图时，合理的方法是哪一种？'],build:choice([['将每个点依次用折线连接'],['画反映所有点整体趋势的拟合线'],['无论如何都强迫经过原点']],1,'实验有测量误差，拟合线应反映整体趋势。',['逐点折线会把误差当作速度的真实波动。',null,'选定的零时刻不一定速度为零。'])},
+{id:'p-4',prompt:['先接通打点计时器，再释放小车，这个顺序正确吗？'],build:choice([['正确'],['不正确，应先释放']],0,'先接通再释放，才能从运动开始记录点迹。',[null,'若先释放，开始的一段运动可能没有记录。'])},
+{id:'p-5',prompt:['某次实验在 0.2 s 和 0.6 s 得到速度 0.4 m/s 和 1.2 m/s。若拟合结果支持匀变速，求加速度。'],build:blanks([{parts:['a = ',{box:'2'},' m/s²'],why:'a = (1.2 − 0.4)/(0.6 − 0.2) = 2 m/s²。',hint:'速度变化除以对应时间变化。'}])}
+];boot();
+</script></body></html>

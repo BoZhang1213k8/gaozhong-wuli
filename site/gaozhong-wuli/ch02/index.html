@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>时间 位移</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, label: '第 1.2 节', title: '时间 位移', next: '../ch03/', minutes: 5, language: 'zh' };
+
+function person(p, x, y, color = INK, s = 1) {
+  const g = G(p, { x, y, s });
+  mk('circle', { cx: 0, cy: -54, r: 10, fill: '#fff', stroke: color, 'stroke-width': 3 }, g);
+  line(g, 'M0 -44V-16', 3.5, color);
+  line(g, 'M-11 -34L11 -34', 3, color);
+  line(g, 'M0 -16L-12 0M0 -16L12 0', 3.5, color);
+  return g;
+}
+
+
+/* ch02 pilot: fixed out-and-back route; the only control is the clock t. */
+let c02Explore=null;
+function c02State(t){
+  const T=Math.max(0,Math.min(8,+t||0));
+  const x=T<=4?5*T:20-5*(T-4);
+  const path=T<=4?5*T:20+5*(T-4);
+  return {t:T,x,dx:x,path};
+}
+function c02ExploreStage(){
+  const p=panel(0);
+  txt(p,'往返运动：位移和路程分家',140,110,undefined,{size:38,weight:650});
+  txt(p,'固定路线：0 → 20 m，再原路返回 0；只改变时刻 t',150,160,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，跑道和读数才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  line(stage,'M150 350H720',4,COL.dim);
+  line(stage,'M150 350V270',3,COL.dim);line(stage,'M720 350V270',3,COL.dim);
+  txt(stage,'起点 0 m',150,390,undefined,{size:23,fill:BLUE,anchor:'middle'});
+  txt(stage,'折返点 20 m',720,390,undefined,{size:23,fill:ORAN,anchor:'middle'});
+  const runner=person(stage,150,350,INK,1.2);
+  arw(stage,180,270,620,270,BLUE,4);
+  txt(stage,'去程',400,245,undefined,{size:21,fill:BLUE,anchor:'middle'});
+  arw(stage,620,300,180,300,ORAN,4);
+  txt(stage,'返程',400,325,undefined,{size:21,fill:ORAN,anchor:'middle'});
+  const X=x=>150+x/20*570;
+  const px=t=>150+t/8*570,py=x=>640-x/20*140;
+  frame(stage,{px,py,xmax:8,ymax:20,xs:2,ys:5,xunit:'s',yunit:'m',xlabel:'t',ylabel:'x',size:18});
+  path(stage,`M${px(0)} ${py(0)}L${px(4)} ${py(20)}L${px(8)} ${py(0)}`,{stroke:ORAN,'stroke-width':4,fill:'none'});
+  const chartDot=spot(stage,px(8),py(0),8,RED);put(chartDot,{o:1,s:1});
+  stage.querySelectorAll('text').forEach(e=>e.setAttribute('opacity','1'));
+  const tim=txt(stage,'',150,420,undefined,{size:30,fill:BLUE,font:MATH});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const state=txt(stage,'',150,785,undefined,{size:23,fill:COL.dim});
+  function update(raw){
+    const s=c02State(raw);
+    put(runner,{x:X(s.x),y:350});put(chartDot,{x:px(s.t),y:py(s.x)});
+    tim.textContent=`t = ${s.t.toFixed(1)} s`;
+    read.textContent=`x = ${s.x.toFixed(1)} m    Δx = ${s.dx.toFixed(1)} m    s = ${s.path.toFixed(1)} m`;
+    state.textContent=s.t<4?'远离起点：位移和路程一起增大':s.t===4?'到达折返点：位移 = 20 m，路程 = 20 m':s.t>=8?'回到起点：位移 = 0，路程 = 40 m':'返回途中：位移减小，路程继续增大';
+    return s;
+  }
+  c02Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};
+  update(8);
+  P.cleanup.push(()=>{c02Explore=null;});
+}
+
+const BEATS = [
+  ['intro', '时间 位移', (m, D) => {
+    const p = panel(0);
+    const gy = 620;
+    ground(p, gy, 120, 1210);
+    // 跑道两端
+    [[250, '起点'], [1130, '终点']].forEach(([x, s], i) => {
+      line(p, `M${x} ${gy}V${gy - 200}`, 4, COL.dim);
+      mk('rect', { x: x - 46, y: gy - 244, width: 92, height: 40, rx: 8, fill: '#fff', stroke: COL.dim, 'stroke-width': 2 }, p);
+      txt(p, s, x, gy - 216, .3 + i * .2, { size: 23, fill: COL.dim, anchor: 'middle' });
+    });
+    // 100 m 尺寸线
+    const dim = G(p, { o: 0 });
+    line(dim, 'M250 300H1130', 2.2, COL.dim);
+    line(dim, 'M250 290V310M1130 290V310', 2.5, COL.dim);
+    txt(dim, '100 m', 690, 284, undefined, { size: 26, fill: COL.dim, anchor: 'middle', font: MATH });
+    tw(dim, { o: 1 }, 1.2, .6);
+    // 运动员
+    const a = person(p, 250, gy, INK, 1.8); show(a, .5);
+    prog(q => put(a, { x: 250 + 880 * q, y: gy }), 2.0, 4.6, io);
+    // 秒表
+    const sw = G(p, { o: 0 });
+    mk('circle', { cx: 1290, cy: 300, r: 62, fill: '#fff', stroke: INK, 'stroke-width': 3 }, sw);
+    line(sw, 'M1290 300V252', 3.5, RED);
+    line(sw, 'M1290 300L1322 318', 3, INK);
+    mk('rect', { x: 1276, y: 226, width: 28, height: 14, rx: 4, fill: INK }, sw);
+    txt(sw, '12 s', 1290, 400, undefined, { size: 26, fill: RED, anchor: 'middle', font: MATH });
+    tw(sw, { o: 1 }, 1.6, .6);
+    // 标题
+    txt(p, '必修一 · 第一章 · 第 2 节', 150, 120, m('title', -.4), { size: 26, fill: COL.dim });
+    txt(p, '时间  位移', 146, 216, m('title'), { size: 84, weight: 700 });
+    txt(p, '枪响是一瞬间，跑完用十二秒', 152, 272, m('title', .6), { size: 30, fill: COL.dim });
+  }],
+
+  ['time', '时刻与时间间隔', (m, D) => {
+    const p = panel(0); rule(p);
+    const X = s => 220 + s * 128, ty = 440;
+    arw(p, X(0) - 40, ty, X(6) + 30, ty, COL.dim, 3);
+    for (let s = 0; s <= 6; s++) {
+      line(p, `M${X(s)} ${ty - 8}V${ty + 8}`, 2.5, COL.faint);
+      txt(p, String(s), X(s), ty + 36, .1, { size: 21, fill: COL.dim, anchor: 'middle', font: MATH });
+    }
+    txt(p, 't /s', X(6) + 40, ty + 38, .1, { size: 22, fill: COL.dim, font: MATH });
+    const tA = m('time', .2);
+    // 时刻：2 s 末
+    const k1 = G(p, { o: 0 });
+    mk('circle', { cx: X(2), cy: ty, r: 9, fill: BLUE, stroke: INK, 'stroke-width': 2 }, k1);
+    txt(k1, '2 s 末（时刻）', X(2), ty - 34, undefined, { size: 25, fill: BLUE, anchor: 'middle' });
+    tw(k1, { o: 1 }, tA, .5);
+    // 间隔：0—3 s
+    const k2 = G(p, { o: 0 });
+    line(k2, `M${X(0)} ${ty - 96}H${X(3)}`, 3, GRN);
+    line(k2, `M${X(0)} ${ty - 106}V${ty - 86}M${X(3)} ${ty - 106}V${ty - 86}`, 3, GRN);
+    txt(k2, '前 3 s 内（时间间隔）', (X(0) + X(3)) / 2, ty - 116, undefined, { size: 25, fill: GRN, anchor: 'middle' });
+    tw(k2, { o: 1 }, m('marks', .2), .6);
+    // 第 3 s 内
+    const k3 = G(p, { o: 0 });
+    line(k3, `M${X(2)} ${ty + 76}H${X(3)}`, 3, ORAN);
+    line(k3, `M${X(2)} ${ty + 66}V${ty + 86}M${X(3)} ${ty + 66}V${ty + 86}`, 3, ORAN);
+    txt(k3, '第 3 s 内', X(2) - 8, ty + 122, undefined, { size: 24, fill: ORAN });
+    tw(k3, { o: 1 }, m('marks', 1.4), .6);
+    // 事件标注：把轴上的点与段落到具体的事上
+    const ev = G(p, { o: 0 });
+    [['发令枪响', 0, -1], ['跑到 2 s 末', 2, 1], ['3 s 末', 3, -1]].forEach(([s2, t, dir], i) => {
+      const x = X(t), y = dir < 0 ? ty + 150 : ty + 90;
+      line(ev, `M${x} ${ty + (dir < 0 ? 12 : -12)}V${y - 30}`, 1.8, COL.dim, { 'stroke-dasharray': '5 6' });
+      txt(ev, s2, x, y, undefined, { size: 22, fill: COL.dim, anchor: 'middle' });
+    });
+    tw(ev, { o: 1 }, m('marks', 2.2), .7);
+    txt(p, '时间轴上一个点 → 时刻；一段 → 时间间隔', 220, 760, m('marks', 2.8), { size: 26, fill: COL.dim });
+    // 说明栏
+    txt(p, '时刻', 1284, 176, tA, { size: 27, fill: BLUE, weight: 600 });
+    txt(p, '时间轴上的一个点', 1284, 216, tA + .3, { size: 24, fill: COL.dim });
+    txt(p, '如：2 s 末、第 3 s 初', 1284, 248, tA + .5, { size: 23, fill: COL.dim });
+    txt(p, '时间间隔', 1284, 340, m('marks', -.2), { size: 27, fill: GRN, weight: 600 });
+    txt(p, '两个时刻之间的一段', 1284, 380, m('marks', .3), { size: 24, fill: COL.dim });
+    txt(p, '如：前 3 s、第 3 s 内', 1284, 412, m('marks', .6), { size: 23, fill: COL.dim });
+    txt(p, '做题先看问的是点还是段', 1284, 520, m('marks', 2.6), { size: 23, fill: GRN });
+  }],
+
+  ['disp', '位移与路程', (m, D) => {
+    const p = panel(0); rule(p);
+    const X = v => 300 + v * 78;   // 米 → 像素
+    const y = 560;
+    ground(p, y, 150, 1210);
+    const tA = m('disp', .2);
+    // A、B、C 三点
+    const marks = G(p, { o: 0 });
+    [[0, 'A'], [8, 'B'], [5, 'C']].forEach(([v, s]) => {
+      mk('circle', { cx: X(v), cy: y - 6, r: 9, fill: INK }, marks);
+      txt(marks, s, X(v), y + 46, undefined, { size: 28, fill: INK, anchor: 'middle', font: MATH });
+    });
+    tw(marks, { o: 1 }, tA, .6);
+    // A→B
+    const ab = arw(p, X(0), y - 90, X(8), y - 90, ORAN, 5, { o: 0 });
+    show(ab, tA + .6, .6);
+    txt(p, '8 m', X(4), y - 110, tA + 1.0, { size: 26, fill: ORAN, anchor: 'middle', font: MATH });
+    // B→C
+    const mB = m('path', .2);
+    const bc = arw(p, X(8), y - 170, X(5), y - 170, ORAN, 5, { o: 0 });
+    show(bc, mB + .2, .6);
+    txt(p, '3 m', X(6.5), y - 190, mB + .5, { size: 26, fill: ORAN, anchor: 'middle', font: MATH });
+    // 位移 A→C
+    const mR = m('back', .4);
+    const ac = arw(p, X(0), y - 266, X(5), y - 266, RED, 6, { o: 0 });
+    show(ac, mR, .7);
+    txt(p, '位移 = 5 m', X(2.5), y - 290, mR + .5, { size: 28, fill: RED, anchor: 'middle', font: MATH });
+    txt(p, '只看头尾', X(2.5), y - 322, mR + .8, { size: 23, fill: COL.dim, anchor: 'middle' });
+    txt(p, '路程 = 8 + 3 = 11 m', X(4), y + 110, mR + 1.2, { size: 26, fill: ORAN });
+    txt(p, '看走过的全程', X(4) + 300, y + 110, mR + 1.5, { size: 23, fill: COL.dim });
+    // 说明栏
+    txt(p, '位移', 1284, 176, tA + .2, { size: 27, fill: RED, weight: 600 });
+    txt(p, '初位置 → 末位置', 1284, 216, tA + .5, { size: 24, fill: COL.dim });
+    txt(p, '有方向，是矢量', 1284, 248, tA + .8, { size: 24, fill: COL.dim });
+    txt(p, '路程', 1284, 344, mB + .2, { size: 27, fill: ORAN, weight: 600 });
+    txt(p, '轨迹的实际长度', 1284, 384, mB + .5, { size: 24, fill: COL.dim });
+    txt(p, '只有大小，是标量', 1284, 416, mB + .8, { size: 24, fill: COL.dim });
+    txt(p, '一圈操场：路程 400 m，', 1284, 520, mR + 1.6, { size: 22, fill: GRN });
+    txt(p, '位移却是 0', 1284, 552, mR + 1.9, { size: 22, fill: GRN });
+  }],
+
+  ['coord', '一维坐标系', (m, D) => {
+    const p = panel(0); rule(p);
+    const X = v => 300 + v * 150;
+    const y = 620;
+    axis1D(p, { x0: X(0), y, xEnd: X(5), X, vmax: 5, step: 1, label: 'x', unit: 'm' });
+    const tA = m('coord', .2);
+    const ball = spot(p, X(1), y - 6, 12, BLUE);
+    pop(ball, tA);
+    txt(p, '位置 x₁ = 1 m', X(1), y - 40, tA + .3, { size: 25, fill: BLUE, anchor: 'middle', font: MATH });
+    // x=1 → x=3
+    const mA = m('calc', .2);
+    prog(q => put(ball, { x: X(1 + 2 * q), y: y - 6 }), mA, 1.6, io);
+    const shaft = path(p, '', { stroke: RED, 'stroke-width': 5 }), head = path(p, '', { fill: RED });
+    prog(q => setArw(shaft, head, X(1), y - 96, X(1 + 2 * q), y - 96, 4), mA, 1.6, io);
+    txt(p, 'Δx = 3 − 1 = +2 m', X(3.2), y - 116, mA + .9, { size: 26, fill: RED, font: MATH });
+    // x=3 → x=1
+    const mS = m('sign', .2);
+    prog(q => put(ball, { x: X(3 - 2 * q), y: y - 6 }), mS, 1.4, io);
+    const shaft2 = path(p, '', { stroke: RED, 'stroke-width': 5 }), head2 = path(p, '', { fill: RED });
+    prog(q => setArw(shaft2, head2, X(3), y - 176, X(3 - 2 * q), y - 176, 4), mS, 1.4, io);
+    txt(p, 'Δx = 1 − 3 = −2 m', X(0.4), y - 196, mS + .8, { size: 26, fill: RED, font: MATH });
+    txt(p, '负号表示方向与正方向相反', X(0.4), y - 232, mS + 1.4, { size: 23, fill: GRN });
+    // 说明栏
+    txt(p, '坐标系三要素', 1284, 176, .2, { size: 26, fill: BLUE, weight: 600 });
+    txt(p, '原点、正方向、单位', 1284, 216, tA + .3, { size: 23, fill: COL.dim });
+    txt(p, '一维：位置是一个带', 1284, 300, tA + .6, { size: 23, fill: COL.dim });
+    txt(p, '正负的数', 1284, 332, tA + .9, { size: 23, fill: COL.dim });
+    fml(p, 'Δx = x₂ − x₁', 1284, 412, mA + .2, { size: 36, fill: RED });
+    txt(p, '末位置减初位置', 1284, 456, mA + .6, { size: 23, fill: COL.dim });
+    txt(p, '正负只说方向，', 1284, 546, mS + .8, { size: 23, fill: GRN });
+    txt(p, '不表示大小', 1284, 578, mS + 1.1, { size: 23, fill: GRN });
+  }],
+
+  ['graph', '位移—时间图像', (m, D) => {
+    const p = panel(0); rule(p);
+    const px = t => 300 + t * 128, py = x => 720 - x * 88;
+    frame(p, { px, py, xmax: 6, ymax: 5, xs: 1, ys: 1, xunit: 's', yunit: 'm', xlabel: 't', ylabel: 'x' });
+    const tA = m('graph', .2);
+    // 0—2 s 匀速
+    const s1 = path(p, `M${px(0)} ${py(0)}L${px(2)} ${py(4)}`, { stroke: RED, 'stroke-width': 5 }, { d: 0 });
+    draw(s1, tA, 1.2);
+    // 2—4 s 静止
+    const mF = m('flat', .2);
+    const s2 = path(p, `M${px(2)} ${py(4)}L${px(4)} ${py(4)}`, { stroke: RED, 'stroke-width': 5 }, { d: 0 });
+    draw(s2, mF, 1.0);
+    txt(p, '水平 → 位置不变，停着', px(3), py(4) - 26, mF + .4, { size: 24, fill: GRN, anchor: 'middle' });
+    // 4—6 s 返回
+    const mS = m('slope', .2);
+    const s3 = path(p, `M${px(4)} ${py(4)}L${px(6)} ${py(2)}`, { stroke: RED, 'stroke-width': 5 }, { d: 0 });
+    draw(s3, mS, 1.2);
+    // 某一点读数
+    const mR = m('read', .2);
+    const g = G(p, { o: 0 });
+    line(g, `M${px(1)} ${py(0)}V${py(2)}`, 2.2, COL.dim, { 'stroke-dasharray': '7 7' });
+    line(g, `M${px(0)} ${py(2)}H${px(1)}`, 2.2, COL.dim, { 'stroke-dasharray': '7 7' });
+    mk('circle', { cx: px(1), cy: py(2), r: 8, fill: ORAN, stroke: INK, 'stroke-width': 2 }, g);
+    txt(g, '(1 s, 2 m)', px(1) + 16, py(2) - 14, undefined, { size: 23, fill: ORAN });
+    tw(g, { o: 1 }, mR, .6);
+    txt(p, '横坐标是时刻，纵坐标是位置', 300, 640, mR + .8, { size: 24, fill: COL.dim });
+    // 说明栏
+    txt(p, 'x-t 图像', 1284, 176, tA, { size: 26, fill: RED, weight: 600 });
+    txt(p, '点的坐标 = 该时刻的位置', 1284, 216, mR + .4, { size: 23, fill: COL.dim });
+    txt(p, '水平段 = 静止', 1284, 306, mF + .6, { size: 24, fill: GRN });
+    txt(p, '倾斜程度 = 位置变化快慢', 1284, 392, mS + .6, { size: 23, fill: COL.dim });
+    txt(p, '下降段 = 往回走', 1284, 428, mS + 1.0, { size: 23, fill: COL.dim });
+    txt(p, '注意：图线不是轨迹', 1284, 530, mS + 1.6, { size: 23, fill: GRN });
+  }],
+
+  ['explore', '拖动时刻，看位移与路程', () => { c02ExploreStage(); }, { ask: done => EXPLORE.mount({
+    id: 'ch02-distance', title: '往返运动：位移和路程',
+    question: '沿固定路线从 0 出发到 20 m，再原路返回 0。回到起点时，位移和路程分别是多少？',
+    options: ['位移 0，路程 0', '位移 0，路程 40 m', '位移 40 m，路程 0'],
+    right: 1,
+    correct: '对：回到起点，初末位置相同，位移为 0；走过的路径总长是 20 + 20 = 40 m。',
+    wrong: '再想：位移只看初位置和末位置；路程看整条路径的长度。',
+    fixed: '固定路线：0 → 20 m 再返回 0；只改变时刻 t。',
+    printFixed: '路线固定为 0→20 m→0，只改变观察时刻 t。',
+    control: { type: 'range', label: '时刻 t', value: 8, min: 0, max: 8, step: 0.1, unit: 's' },
+    reveal: () => c02Explore.reveal(),
+    update: value => { const s = c02Explore.update(value); return { readout: `t=${s.t.toFixed(1)} s：x=${s.x.toFixed(1)} m，Δx=${s.dx.toFixed(1)} m，s=${s.path.toFixed(1)} m`, state: s.t<4 ? '远离起点：位移和路程都增大' : s.t===4 ? '到达折返点：位移和路程都是 20 m' : s.t>=8 ? '回到起点：位移为 0，路程为 40 m' : '返回途中：位移减小，路程继续增大' }; },
+    hide: hidden => c02Explore.setTeacher(hidden),
+    data: () => { const rows=[]; for(let i=0;i<=16;i++){const s=c02State(i*.5);rows.push([s.t.toFixed(1),s.x.toFixed(1),s.dx.toFixed(1),s.path.toFixed(1)]);} return {filename:'ch02-distance-displacement.csv',headers:['t_s','x_m','displacement_m','path_m'],rows}; },
+    paper: ['t=4 s 时，位移和路程各是多少？', 't=8 s 时，位移为什么是 0，而路程不是 0？', '在 x-t 图中标出 t=4 s 和 t=8 s 的位置。'],
+    done
+  }), dur: 1 }],
+  ['wrap', '小结', (m, D) => {
+    const p = panel(0);
+    txt(p, '这一节的四句话', 168, 152, .15, { size: 32, fill: COL.dim, weight: 600 });
+    [['时刻是一个点，时间间隔是一段', 'w1', BLUE],
+      ['位移：初位置到末位置，矢量', 'w2', RED],
+      ['路程：轨迹长度，标量', 'w3', ORAN],
+      ['Δx = x₂ − x₁，正负表方向', 'w4', GRN]].forEach(([str, mk2, c], i) => {
+      const y = 268 + i * 124;
+      const g = G(p, { x: -18, o: 0 });
+      mk('circle', { cx: 196, cy: y - 12, r: 28, fill: c }, g);
+      T(g, String(i + 1), { x: 196, y: y, size: 30, fill: '#ffffff', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 248, y, size: 30, weight: 500 });
+      tw(g, { o: 1, x: 0 }, m(mk2), .6, out);
+    });
+    txt(p, '下一节：位置变化有多快——速度', 168, 800, m('end'), { size: 24, fill: COL.dim });
+    const card = G(p, { o: 0, x: 24 });
+    mk('rect', { x: 884, y: 200, width: 636, height: 420, rx: 20, fill: '#f6f4ec', stroke: '#dad5c6', 'stroke-width': 2 }, card);
+    txt(card, '别混的四组词', 920, 250, undefined, { size: 25, fill: COL.dim });
+    [['时刻 ↔ 时间间隔', BLUE, 316], ['位置 ↔ 位移', RED, 380],
+      ['位移 ↔ 路程', ORAN, 444], ['矢量 ↔ 标量', GRN, 508]].forEach(([s, c, y]) => {
+      txt(card, s, 920, y, undefined, { size: 28, fill: c });
+    });
+    tw(card, { o: 1, x: 0 }, .55, .7, out);
+  }],
+
+  ['q1', '快速检查', (m, D) => {
+    const p = panel(0);
+    const X = cm => 320 + cm * 92;
+    mk('rect', { x: X(0), y: 470, width: X(8) - X(0), height: 54, fill: '#f4f0e2', stroke: COL.dim, 'stroke-width': 2.5 }, p);
+    for (let cm = 0; cm <= 8; cm++) {
+      line(p, `M${X(cm)} 470V492`, 2, COL.faint);
+      txt(p, String(cm), X(cm), 546, .2, { size: 20, fill: COL.dim, anchor: 'middle', font: MATH });
+    }
+    txt(p, 'cm', X(8) + 26, 546, .2, { size: 20, fill: COL.dim, font: MATH });
+    const pa = arw(p, X(2), 410, X(5), 410, ORAN, 5, { o: 0 });
+    show(pa, .5, .6);
+    txt(p, '向右 3 cm', X(3.5), 390, 1.0, { size: 25, fill: ORAN, anchor: 'middle' });
+    const pb = arw(p, X(5), 350, X(4), 350, HELPER, 5, { o: 0 });
+    show(pb, 1.7, .6);
+    txt(p, '向左 1 cm', X(4.5), 330, 2.2, { size: 25, fill: HELPER, anchor: 'middle' });
+    const mc = arw(p, X(2), 630, X(4), 630, RED, 5, { o: 0 });
+    show(mc, 3.0, .7);
+    txt(p, '位移', (X(2) + X(4)) / 2, 672, 3.5, { size: 25, fill: RED, anchor: 'middle' });
+    const s = spot(p, X(2), 470, 8, COL.dim);
+    pop(s, .3);
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-dx', prompt: ['一只蚂蚁沿直尺先向右爬 3 cm，再向左爬 1 cm。它的位移和路程各是多少？'],
+    build: blanks([
+      { parts: ['位移 = ', { box: '2' }, ' cm'], why: '位移只看头尾：从 2 cm 处到 4 cm 处，相差 2 cm，方向向右。', hint: '位移是初位置指向末位置，中间的来回不算。' },
+      { parts: ['路程 = ', { box: '4' }, ' cm'], why: '路程看全程：3 cm 加 1 cm，共 4 cm。', hint: '把走过的每一段长度加起来。' },
+    ]),
+  }], done) }],
+
+  ['q2', '快速检查', (m, D) => {
+    const p = panel(0);
+    const X = v => 300 + v * 60, y = 560;
+    axis1D(p, { x0: X(0), y, xEnd: X(8), X, vmax: 8, step: 1, label: 'x', unit: 'm', size: 19 });
+    const g = G(p, { o: 0 });
+    arw(g, X(2), y - 110, X(7), y - 110, ORAN, 4);
+    arw(g, X(7), y - 170, X(4), y - 170, ORAN, 4);
+    mk('circle', { cx: X(2), cy: y - 6, r: 8, fill: INK }, g);
+    tw(g, { o: 1 }, .5, .7);
+  }, { ask: done => quiz({ x: 820, y: 120, w: 720, cls: 'side' }, [{
+    id: 'c-dp', prompt: ['物体沿直线从 x = 2 m 处走到 x = 7 m 处，再返回到 x = 4 m 处，则它的位移和路程分别是'],
+    build: choice([['5 m，8 m'], ['2 m，8 m'], ['2 m，3 m'], ['5 m，3 m']], 1,
+      '位移看头尾：末位置 4 m 减初位置 2 m，等于 2 m。路程看全程：先去 5 m，再回 3 m，共 8 m。',
+      ['把位移当成了第一段的路程（7 − 2 = 5）。', null, '位移 2 m 是对的；路程只算了返回的 3 m。', '位移误取为第一段的 5 m，路程又只算了返回的 3 m。']),
+  }], done) }],
+
+  ['final1', '课后练习', () => { panel(0); }, { ask: done => quiz(SCREEN, PRACTICE, done, '课后练习') }],
+  ['finish', '完成', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+const PRACTICE = [
+  { id: 'p-1', prompt: ['下列计时数据中，指时间间隔的是'],
+    build: choice([['第 3 s 末'], ['3 s 时'], ['前 3 s 内'], ['第 3 s 初']], 2,
+      '时间间隔对应时间轴上的一段，"前 3 s 内"是最初 3 s 这一段，共 3 s。其余三项都是时间轴上的一个点。',
+      ['第 3 s 末是一个时刻。', '3 s 时指第 3 s 末那一刻。', null, '第 3 s 初指 2 s 末那一刻。']) },
+  { id: 'p-2', prompt: ['一位同学沿直线从 A 走到 B，再返回 C。已知 AB = 8 m，BC = 3 m，他的位移大小和路程分别是'],
+    build: choice([['5 m，11 m'], ['11 m，5 m'], ['5 m，5 m'], ['8 m，11 m']], 0,
+      '位移只看初末位置：A 到 C 相距 8 − 3 = 5 m。路程是全程：8 + 3 = 11 m。',
+      [null, '把两个量颠倒了：位移是 5 m，路程才是 11 m。', '路程是两段之和，不止 5 m。', '位移不是 A 到 B 的 8 m，末位置在 C。']) },
+  { id: 'p-3', prompt: ['某人沿半径 R 的圆形跑道跑了一圈，他的位移大小和路程分别是'],
+    build: choice([['2R，2πR'], ['0，2πR'], ['2πR，0'], ['0，0']], 1,
+      '跑一圈又回到起点，位移是 0；路程是轨迹长度，即周长 2πR。',
+      ['2R 是直径，只有跑到对侧时位移才等于直径。', null, '恰好相反：位移为 0，路程是周长。', '路程不会为 0，他确实跑过了整个圆。']) },
+  { id: 'p-4', prompt: ['物体从 x₁ = −2 m 处运动到 x₂ = 3 m 处，它的位移是'],
+    build: blanks([{ parts: ['Δx = ', { box: '5' }, ' m'],
+      why: 'Δx = x₂ − x₁ = 3 − (−2) = 5 m，方向沿正方向。',
+      hint: '代公式：末位置减初位置，注意负号。' }]) },
+  { id: 'p-5', prompt: ['关于 x-t 图像，下列说法正确的是'],
+    build: choice([['图线就是物体运动的轨迹'], ['图线上的点表示某时刻物体所在的位置'], ['图线是曲线时，物体做曲线运动']], 1,
+      'x-t 图像描述的是位置随时间的变化，一个点对应"某时刻在某位置"。图像不是轨迹——沿直线往返运动画出来也是曲线。',
+      ['图像是把位置和时间两个量画在一起，不是空间中的路径。', null, '沿直线运动同样能画出曲线，如加速或往返。']) },
+];
+
+boot();
+</script>
+</body>
+</html>

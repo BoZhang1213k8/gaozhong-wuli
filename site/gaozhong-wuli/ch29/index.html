@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>万有引力定律</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/explore.css"><link rel="stylesheet" href="../lib/inquiry.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="../lib/explore.js"></script><script src="../lib/inquiry.js"></script><script src="../lib/ch29-lab.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 29, label: '第 7.2 节', title: "万有引力定律", minutes: 40, guardStep: C29LAB.guardStep, language: 'zh', next: '../ch30/' };
+const LESSON23 = {
+  "number": 29,
+  "section": "7.2",
+  "title": "万有引力定律",
+  "subtitle": "两颗星相隔远一点，引力会弱多少？",
+  "unit": "必修二 · 第七章 万有引力与宇宙航行",
+  "icon": "orbit",
+  "workedExample": [
+    "两物体可视为质点。两者质量不变，距离从 r 变为 3r。引力变为几分之几？",
+    "只变距离，质量乘积与 G 保持不变。",
+    "F = Gm₁m₂/r²。分母变为 9 倍，引力变为原来的 1/9。",
+    "每一对引力始终等大反向；均匀球外比较时用球心距。"
+  ],
+  "methodNarration": "[[s1]]两个物体都可以视为质点，质量保持不变，间距变为原来的三倍。比较前后引力大小。[[s2]]因为两边的质量都没变，分子的万有引力常量和质量乘积完全一样。比较时只看分母。[[s3]]距离要平方。三倍距离的平方是九倍，所以引力变为原来的九分之一。[[s4]]两个物体对对方施加的引力大小相同，分别指向对方。用球心代表球对外的引力时，要满足球对称和球外等条件。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "万有引力定律",
+      "narration": "[[title]]先固定两颗星的质量，只把它们之间的距离拉大。距离变成原来的两倍，引力会剩一半还是更少？先明确距离从哪量，再看平方反比怎样改变结果。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "law",
+      "kind": "lesson",
+      "title": "引力大小与质量和距离有关",
+      "narration": "两个质点之间的万有引力，与它们质量的乘积成正比，与它们距离的平方成反比，方向沿两质点的连线。[[go]]质量越大，引力越大；距离越远，引力迅速减小。[[combine]]写成公式就是 F=Gm₁m₂/r²，其中 G 是引力常量。两个物体受到的引力大小相等、方向相反，是一对作用力与反作用力。",
+      "visual": {
+        "type": "inverse",
+        "title": "引力与距离平方成反比",
+        "left": "m₁",
+        "right": "m₂",
+        "formula": "F = Gm₁m₂/r²",
+        "notes": [
+          "与质量乘积成正比",
+          "与距离平方成反比",
+          "方向沿两物体连线",
+          "两物体受力等大反向",
+          "G 是普适常量"
+        ]
+      }
+    },
+    {
+      "id": "square",
+      "kind": "lesson",
+      "title": "距离加倍，引力变为四分之一",
+      "narration": "[[go]]保持两个物体的质量不变，把中心距离从 r 增大到 2r。距离平方变为 4r²，所以引力变为原来的四分之一。[[combine]]若距离变为 3 倍，引力变为九分之一。平方反比关系很敏感：距离稍大，引力就会明显减小。牛顿时用月球的加速度检验了这条规律。",
+      "visual": {
+        "type": "inverse",
+        "title": "平方反比：距离加倍，力变四分之一",
+        "left": "M",
+        "right": "m",
+        "formula": "F ∝ 1/r²",
+        "notes": [
+          "距离加倍，F 变 1/4",
+          "距离三倍，F 变 1/9",
+          "质量乘积加倍，F 加倍",
+          "公式中的 r 是中心距离",
+          "月球也遵循同一规律"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。两物体质量不变，距离变为原来的 3 倍，万有引力变为原来的几分之几？",
+      "visual": {
+        "title": "先平方距离比",
+        "notes": [
+          "F 与 r² 成反比",
+          "距离比先平方",
+          "再取倒数"
+        ],
+        "formula": "F′/F = 1/3²"
+      },
+      "question": {
+        "id": "c-inverse",
+        "type": "blanks",
+        "prompt": "两质点质量不变，中心距离变为原来的 3 倍。万有引力变为原来的几分之几？",
+        "rows": [
+          {
+            "parts": [
+              "F′ = ",
+              {
+                "box": "1/9"
+              },
+              " F"
+            ],
+            "why": "F∝1/r²，距离变为 3 倍，力变为 1/3²=1/9。",
+            "hint": "距离的倍数在分母里要平方。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sphere",
+      "kind": "lesson",
+      "title": "均匀球体可以等效为质点",
+      "narration": "对于质量分布均匀的球体，外部任意一点的引力，可以等效为全部质量集中在球心处的质点所产生的引力。[[go]]因此天体之间的距离通常取两个球心的距离，而不是两个表面之间的距离。[[force]]地球对地面上物体的引力、地球对月球的引力，都可以用这个模型计算。",
+      "visual": {
+        "type": "inverse",
+        "title": "球外引力按球心距离计算",
+        "left": "地球",
+        "right": "月球",
+        "formula": "r = 球心距",
+        "notes": [
+          "均匀球体外部可等效为质点",
+          "距离取球心距",
+          "地球半径不能漏掉",
+          "近地卫星 r≈地球半径",
+          "模型适用条件是球外"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。两个物体受到的万有引力大小是否相等？方向有什么关系？",
+      "visual": {
+        "title": "作用力与反作用力",
+        "notes": [
+          "两物体相互吸引",
+          "力的大小相等",
+          "方向相反",
+          "作用在不同物体上"
+        ],
+        "formula": "F₁₂ = −F₂₁"
+      },
+      "question": {
+        "id": "c-pair",
+        "type": "choice",
+        "prompt": "关于两个物体之间的万有引力，下列判断正确的是？",
+        "options": [
+          "质量大的物体受到的引力更大",
+          "两物体受到的引力大小相等、方向相反",
+          "只有质量大的物体受到引力",
+          "距离越大，引力越大"
+        ],
+        "right": 1,
+        "why": "两物体之间的万有引力是一对作用力与反作用力，大小相等、方向相反，分别作用于两个物体。这个等大反向关系不因质量不同而改变；具体力的大小仍取决于质量乘积和距离。",
+        "wrong": [
+          "引力大小相等，质量不同只影响各自的加速度。",
+          "两个有质量的物体都受到引力。",
+          "距离越大，引力越小。"
+        ]
+      }
+    },
+    {
+      "id": "localg",
+      "kind": "lesson",
+      "title": "地表重力加速度从哪里来",
+      "narration": "[[go]]忽略地球自转时，物体受到的重力近似等于地球对它的万有引力，因此 mg=GMm/R²，得到 g=GM/R²。[[combine]]所以地表重力加速度由地球质量和地球半径决定。离地面越高，r 越大，g 越小。登上高山时 g 变化很小，但到了卫星轨道高度，就不能再把 g 当作常量。",
+      "visual": {
+        "type": "inverse",
+        "title": "g = GM/r²",
+        "left": "M",
+        "right": "m",
+        "formula": "g = GM/r²",
+        "notes": [
+          "地表 g≈GM/R²",
+          "g 由中心天体和距离决定",
+          "高度增大，g 减小",
+          "不同天体表面 g 不同",
+          "卫星轨道处 g 不能取 10"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，任何两个有质量的物体之间都有万有引力。[[w2]]第二，F=Gm₁m₂/r²，方向沿连线。[[w3]]第三，两物体之间的引力等大反向。[[w4]]第四，均匀球体外部按球心距离计算，地表 g≈GM/R²。",
+    "points": [
+      "① 有质量就有引力",
+      "② F = Gm₁m₂/r²",
+      "③ 两物体受力等大反向",
+      "④ 球外按球心距离算"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "两质点质量都不变，距离变为原来的 2 倍，万有引力变为原来的几分之几？",
+      "rows": [
+        {
+          "parts": [
+            "F′ = ",
+            {
+              "box": "1/4"
+            },
+            " F"
+          ],
+          "why": "F∝1/r²，距离变为 2 倍，引力变为 1/4。",
+          "hint": "距离倍数的平方在分母。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "两质点距离不变，其中一个质量变为原来的 3 倍，万有引力变为原来的多少倍？",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "3"
+            },
+            " 倍"
+          ],
+          "why": "F 与质量乘积成正比，一个质量变 3 倍，引力变 3 倍。",
+          "hint": "看质量乘积的变化。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "两个质量不同的物体之间的万有引力，下列判断正确的是？",
+      "options": [
+        "质量大的物体受力更大",
+        "两物体受力大小相等",
+        "距离越大受力越大",
+        "只有地球这样的天体才有引力"
+      ],
+      "right": 1,
+      "why": "万有引力是一对作用力与反作用力，两物体受力大小相等、方向相反；质量不同会影响加速度，但不影响这一对力的大小关系。",
+      "wrong": [
+        "作用力与反作用力大小相等。",
+        "距离越大，引力越小。",
+        "任何有质量的物体之间都有引力。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "两质点质量乘积变为原来的 4 倍，距离变为原来的 2 倍，引力变为原来的多少倍？",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "1"
+            },
+            " 倍"
+          ],
+          "why": "F∝m₁m₂/r²，质量乘积变 4 倍，距离平方变 4 倍，所以引力不变。",
+          "hint": "分别计算分子和分母的变化倍数。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "将地球与月球近似为不重叠的球对称天体时，计算它们的万有引力，距离 r 应取？",
+      "options": [
+        "两球表面之间的距离",
+        "两球球心之间的距离",
+        "地球半径",
+        "月球半径"
+      ],
+      "right": 1,
+      "why": "在不重叠、近似球对称的模型下，可将两天体分别等效为质量集中于球心的质点，故取两球心之间的距离。",
+      "wrong": [
+        "表面距离不是公式中的中心距离。",
+        "只取一个半径会漏掉另一个天体的位置。",
+        "月球半径本身不是两天体中心距。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先比较质量乘积和距离平方的变化，再判断引力大小或方向。",
+  "finishNarration": "本节完成。万有引力与质量乘积成正比，与中心距离平方成反比。",
+  "book_pages": [
+    50,
+    54
+  ]
+};
+const BEATS = [
+  ["intro", "万有引力定律", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ["pairlab", "探究一：距离与两球运动", () => C29LAB.pairLab.stage(), {ask:C29LAB.pairLab.ask}],
+  ["tunnellab", "探究二：球外模型的边界", () => C29LAB.tunnelLab.stage(), {ask:C29LAB.tunnelLab.ask}],
+  ["law", "引力大小与质量和距离有关", C29LAB.comparison],
+  ["square", "距离加倍，引力变为四分之一", C29LAB.comparison],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["sphere", "均匀球体可以等效为质点", C29LAB.outside],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["localg", "地表重力加速度从哪里来", C29LAB.outside],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script></body></html>

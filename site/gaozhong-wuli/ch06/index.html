@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>匀变速直线运动的速度与时间的关系</title><link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER={number:6,label:'第 2.2 节',title:'匀变速直线运动的速度与时间的关系',minutes:4,language:'zh',next:'../ch07/'};
+function c6Head(p,s){txt(p,s,140,132,.1,{size:36,weight:650});rule(p);}
+function c6Notes(p,rows,t=.3){rows.forEach(([s,c],i)=>txt(p,s,1284,205+i*58,t+i*.12,{size:23,fill:c||COL.dim}));}
+function c6Motion(p,t0,D,brake=false){const y=480,c=carShape(p);put(c,{x:240,y});ground(p,y+35,150,1150);const sh=path(p,'',{stroke:ORAN,'stroke-width':5}),hd=path(p,'',{fill:ORAN});const tim=txt(p,'',250,270,undefined,{size:32,font:MATH,fill:BLUE}),vel=txt(p,'',250,325,undefined,{size:32,font:MATH,fill:ORAN});arw(p,210,650,1100,650,BLUE,3);txt(p,'向右为正',850,770,.2,{size:25,fill:BLUE});txt(p,'x /m',1110,698,.2,{size:24,font:MATH,fill:COL.dim});[0,6,12,18,24].forEach(x=>{line(p,`M${240+34*x} 642V658`,2,COL.faint);txt(p,String(x),240+34*x,694,.2,{size:23,anchor:'middle',font:MATH});});prog(q=>{const t=(brake?6:4)*q,tc=brake?Math.min(t,4):t,v=brake?Math.max(0,12-3*t):2+2*t,x=brake?12*tc-1.5*tc*tc:2*t+t*t,xx=240+34*x;put(c,{x:xx,y});setArw(sh,hd,xx-40,y-85,xx-40+v*18,y-85);const td=Number(t.toFixed(1)),vd=brake?Math.max(0,12-3*td):2+2*td;tim.textContent=`t = ${td.toFixed(1)} s`;vel.textContent=`v = ${vd.toFixed(1)} m/s`;},t0,Math.min(brake?9:8,D-t0-.3),lin);}
+function c6VT(p,t0,brake=false){const px=t=>260+t*(brake?135:195),py=v=>720-v*40;frame(p,{px,py,xmax:brake?6:4,ymax:12,xs:1,ys:2,ylabel:'v',yunit:'(m/s)'});const d=brake?`M${px(0)} ${py(12)}L${px(4)} ${py(0)}L${px(6)} ${py(0)}`:`M${px(0)} ${py(2)}L${px(4)} ${py(10)}`;draw(path(p,d,{stroke:brake?HELPER:ORAN,'stroke-width':5},{d:0}),t0,2.4);return{px,py};}
+
+/* ch06 pilot: v=v0+at while moving; after the brake stop the physical v-t graph stays at zero. */
+let c06Explore=null;
+function c06State(t){
+  const T=Math.max(0,Math.min(6,+t||0)),v0=12,a=-3,tStop=4,vModel=v0+a*T,v=Math.max(0,vModel);
+  return {t:T,v0,a,tStop,vModel,v,stopped:T>=tStop};
+}
+function c06ExploreStage(){
+  const p=panel(0);
+  txt(p,'刹车后，公式还能继续用吗？',140,110,undefined,{size:38,weight:650});
+  txt(p,'固定 v₀ = 12 m/s，a = −3 m/s²；只改变时刻 t',150,160,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，v-t 图和车辆状态才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  const car=carShape(stage);put(car,{x:470,y:360});
+  const [vs,vh]=[path(stage,'',{stroke:BLUE,'stroke-width':5}),path(stage,'',{fill:BLUE})];
+  const px=t=>150+t/6*560,py=v=>620-v*10;
+  arw(stage,130,620,750,620,COL.dim,3);arw(stage,150,720,150,470,COL.dim,3);
+  for(let t=0;t<=6;t++){line(stage,`M${px(t)} 612V628`,2.5,COL.faint);txt(stage,String(t),px(t),656,undefined,{size:18,fill:COL.dim,anchor:'middle',font:MATH});}
+  for(const v of [-8,-4,0,4,8,12]){line(stage,`M142 ${py(v)}H158`,2.5,COL.faint);txt(stage,String(v),134,py(v)+7,undefined,{size:18,fill:COL.dim,anchor:'end',font:MATH});}
+  txt(stage,'t / s',755,690,undefined,{size:20,fill:COL.dim,font:MATH});txt(stage,'v / (m/s)',145,470,undefined,{size:20,fill:COL.dim,font:MATH});
+  txt(stage,'公式外推',px(5)+8,py(-3)-8,undefined,{size:19,fill:RED,font:MATH});
+  const valid=path(stage,`M${px(0)} ${py(12)}L${px(4)} ${py(0)}L${px(6)} ${py(0)}`,{stroke:GRN,'stroke-width':4,fill:'none'});
+  const invalid=path(stage,`M${px(4)} ${py(0)}L${px(6)} ${py(-6)}`,{stroke:RED,'stroke-width':3,'stroke-dasharray':'8 7'});
+  const dot=spot(stage,px(6),py(0),8,RED);put(dot,{o:1,s:1});
+  const tim=txt(stage,'',600,440,undefined,{size:27,fill:BLUE,font:MATH,anchor:'end'});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const state=txt(stage,'',150,785,undefined,{size:23,fill:COL.dim});
+  function update(raw){
+    const s=c06State(raw);
+    put(dot,{x:px(s.t),y:py(s.v)});setArw(vs,vh,470,315,470+s.v*12,315);
+    tim.textContent=`t = ${s.t.toFixed(1)} s`;read.textContent=`v = ${s.v.toFixed(1)} m/s    停车时刻 = ${s.tStop.toFixed(1)} s    公式值 = ${s.vModel.toFixed(1)} m/s`;
+    state.textContent=s.stopped?'车已停止：速度保持 0，不能再把刹车公式外推':'刹车中：速度沿正方向，加速度沿负方向';
+    return s;
+  }
+  c06Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};
+  update(6);P.cleanup.push(()=>{c06Explore=null;});
+}
+
+const BEATS=[
+['intro','每秒的变化相同',(m,D)=>{const p=panel(0);txt(p,'必修一 · 第二章 · 第 2 节',150,150,.1,{size:25,fill:COL.dim});txt(p,'速度与时间的关系',150,245,m('go'),{size:62,weight:700});[2,4,6,8,10].forEach((v,i)=>{const c=carShape(p);put(c,{x:240+i*210,y:470,s:.65});arw(p,210+i*210,370,210+i*210+v*12,370,ORAN,4);txt(p,`${v} m/s`,240+i*210,585,.2+i*.2,{size:30,anchor:'middle',font:MATH,fill:ORAN});txt(p,`${i} s`,240+i*210,650,.2+i*.2,{size:26,anchor:'middle',font:MATH});});txt(p,'每秒增加 2 m/s',200,755,m('go',.5),{size:36,fill:RED});txt(p,'各时刻速度示意，位置不代表位移',200,820,.3,{size:25,fill:COL.dim});}],
+['model','同一个物理时钟',(m,D)=>{const p=panel(0);c6Head(p,'直线运动 · 加速度恒定');c6Motion(p,m('run'),D);c6Notes(p,[['v₀ = 2 m/s',ORAN],['a = 2 m/s²',RED],['物理时间：0 → 4 s'],['位移与速度同步',GRN],['画面慢放展示']]);}],
+['equal','相等时间，相等变化',(m,D)=>{const p=panel(0);c6Head(p,'相同的是变化量');[['t /s','0','1','2','3','4'],['v /(m/s)','2','4','6','8','10']].forEach((row,j)=>row.forEach((s,i)=>{mk('rect',{x:160+i*168,y:245+j*100,width:168,height:100,fill:i?'#fff':'#f0eee5',stroke:'#dcd6c8','stroke-width':2},p);txt(p,s,244+i*168,307+j*100,.2+j*.3,{size:28,anchor:'middle',font:MATH,fill:j?ORAN:INK});}));[0,1,2,3].forEach(i=>txt(p,'+2',480+i*168,540,m('go',i*.25),{size:30,fill:RED,font:MATH}));fml(p,'Δv = 2 m/s，Δt = 1 s',240,670,m('end'),{size:40,fill:RED});c6Notes(p,[['速度不相等',ORAN],['速度变化量相等',RED],['初速度可以非零'],['加速度可以为负']]);}],
+['derive','从定义到公式',(m,D)=>{const p=panel(0);c6Head(p,'先写变化，再加初值');fml(p,'Δv = v − v₀',240,280,m('go'),{size:48,fill:ORAN});fml(p,'a = (v − v₀) / t',240,405,m('calc'),{size:48,fill:RED});fml(p,'at = v − v₀',240,530,m('calc',.5),{size:48,fill:RED});mk('rect',{x:210,y:600,width:830,height:120,rx:16,fill:'#fdf1e7',stroke:ORAN,'stroke-width':2},p);fml(p,'v = v₀ + at',270,679,m('result'),{size:62,fill:ORAN});c6Notes(p,[['t：从零时刻起'],['v₀：初速度',ORAN],['at：速度变化量',RED],['条件：a 恒定',GRN],['各量带正负号',GRN]]);}],
+['q1','小测：三秒末速度',()=>{const p=panel(0);txt(p,'向右为正 · 匀加速直线运动',180,220,.1,{size:34,fill:BLUE});fml(p,'v₀ = 2 m/s，a = 2 m/s²',180,330,.2,{size:44});fml(p,'t = 3 s',180,430,.3,{size:44,fill:ORAN});},{ask:done=>quiz(BAND,[{id:'c-v',prompt:['三秒末的速度是多少？'],build:blanks([{parts:['v = ',{box:'8'},' m/s'],why:'v = v₀ + at = 2 + 2 × 3 = 8 m/s。',hint:'先算增加的速度，再加初速度。'}])}],done)}],
+['graph','截距与斜率',(m,D)=>{const p=panel(0);c6Head(p,'直线图像里藏着两个量');const{px,py}=c6VT(p,m('go'));pop(spot(p,px(0),py(2),9,ORAN),m('go'),.4);txt(p,'v₀ = 2 m/s',360,py(2)-30,m('go',.2),{size:30,fill:ORAN});line(p,`M${px(1)} ${py(4)}H${px(3)}V${py(8)}`,2.5,RED,{'stroke-dasharray':'7 7'});txt(p,'Δt = 2 s',650,610,m('slope'),{size:26,fill:RED});txt(p,'Δv = 4 m/s',720,335,m('slope',.3),{size:26,fill:RED});c6Notes(p,[['纵截距 → v₀',ORAN],['斜率 → a',RED],['4 / 2 = 2 m/s²',RED],['图像不是运动轨迹',GRN]]);}],
+['brake','先求停车时刻',(m,D)=>{const p=panel(0);c6Head(p,'刹车阶段：速度减小');c6Motion(p,m('calc'),D,true);c6Notes(p,[['原行驶方向为正',BLUE],['v₀ = 12 m/s',ORAN],['0 ≤ t < 4 s：'],['a = −3 m/s²',RED],['v = 12 − 3t'],['t ≥ 4 s：a = 0',GRN],['v = 0，保持静止',GRN]]);}],
+['q2','小测：停止之后',()=>{const p=panel(0);txt(p,'12 m/s 开始刹车，a = −3 m/s²',170,240,.1,{size:34});txt(p,'4 s 停下，之后保持静止',170,355,.2,{size:34,fill:GRN});},{ask:done=>quiz(BAND,[{id:'c-stop',prompt:['从开始刹车计时，6 s 末的速度是多少？'],build:choice([['−6 m/s'],['0 m/s'],['6 m/s']],1,'4 s 后已经停下并保持静止，6 s 末速度为零。原刹车加速度不能延用到停车以后。',['这是越过适用阶段机械代公式的结果。',null,'不要对机械算出的负值直接取绝对值，应先分段。'])}],done)}],
+['boundary','公式有适用阶段',(m,D)=>{const p=panel(0);c6Head(p,'刹车到停下，就换模型');const{px,py}=c6VT(p,m('go'),true);txt(p,'刹车阶段',350,365,.3,{size:30,fill:HELPER});txt(p,'保持静止',865,640,m('end'),{size:30,fill:GRN});line(p,`M${px(4)} 720V210`,2,COL.faint,{'stroke-dasharray':'6 7'});c6Notes(p,[['0 ≤ t ≤ 4 s'],['v = 12 − 3t',HELPER],['t > 4 s'],['v = 0，a = 0',GRN],['不延长原来公式',RED],['不会因此自动倒车',RED]]);}],
+['explore','拖动时刻，看停车后速度',()=>{c06ExploreStage();},{ask:done=>EXPLORE.mount({
+ id:'ch06-stop-boundary',title:'刹车后公式还能继续用吗？',question:'汽车以 v₀=12 m/s 开始刹车，a=−3 m/s²，停下后保持静止。从开始刹车计时，t=6 s 时速度是多少？',
+ options:['v=−6 m/s','v=0 m/s','v=6 m/s'],right:1,
+ correct:'对：停车时刻 12/3=4 s，之后保持静止，所以 t=6 s 时 v=0。',wrong:'再想：先求停车时刻；停车后不能继续把刹车加速度外推到静止以后。',
+ fixed:'固定 v₀=12 m/s、a=−3 m/s²；只改变时刻 t。',printFixed:'固定 v₀=12 m/s、a=−3 m/s²，只改变时刻 t。',
+ control:{type:'range',label:'时刻 t',value:6,min:0,max:6,step:0.1,unit:'s'},
+ reveal:()=>c06Explore.reveal(),update:value=>{const s=c06Explore.update(value);return{readout:`t=${s.t.toFixed(1)} s：v=${s.v.toFixed(1)} m/s，公式值=${s.vModel.toFixed(1)} m/s`,state:s.stopped?'已停车：速度保持 0，公式不能继续外推':'刹车中：速度仍向右'};},
+ hide:hidden=>c06Explore.setTeacher(hidden),
+ data:()=>{const rows=[];for(let i=0;i<=12;i++){const s=c06State(i*.5);rows.push([s.t.toFixed(1),s.vModel.toFixed(1),s.v.toFixed(1),s.stopped?'停止':'刹车']);}return{filename:'ch06-brake-stop.csv',headers:['t_s','v_formula_m_s','v_actual_m_s','state'],rows};},
+ paper:['求停车时刻，并写出 t=4 s 前后的速度表达式。','在 v-t 图上画出实际速度图线。','解释为什么 t=6 s 不能直接代入 v=v₀+at。'],done}),dur:1}],['compare','别把正负当加减',(m,D)=>{const p=panel(0);c6Head(p,'方向与模型，两道关');[['v > 0，a > 0','同向：速率增大',ORAN],['v > 0，a < 0','反向：速率减小',HELPER],['v-t 图为曲线','a 不恒定，分段分析',RED]].forEach(([a,b,c],i)=>{const y=280+i*180;fml(p,a,220,y,m('go',i*.3),{size:40,fill:c});txt(p,b,220,y+65,m('end',i*.2),{size:30,fill:c});});c6Notes(p,[['先确定正方向',BLUE],['加减看 v 与 a',GRN],['整段公式需 a 恒定',RED]]);}],
+['wrap','三步使用速度公式',(m,D)=>{const p=panel(0);txt(p,'v = v₀ + at',170,200,.1,{size:68,font:MATH,fill:ORAN});['选正方向与零时刻','确认本阶段 a 恒定','带符号代入，检查阶段'].forEach((s,i)=>txt(p,`${i+1}  ${s}`,210,345+i*140,m('go',i*.35),{size:40,fill:[BLUE,RED,GRN][i]}));txt(p,'截距看 v₀ · 斜率看 a',210,795,m('go',1.2),{size:32,fill:COL.dim});}],
+['final1','课后练习',()=>{panel(0);},{ask:done=>quiz(SCREEN,C6P,done,'课后练习')}],['finish','完成',()=>{panel(0);},{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));
+const C6P=[
+{id:'p-1',prompt:['物体从静止做匀加速直线运动，沿正方向 a = 3 m/s²，2 s 末速度是多少？'],build:blanks([{parts:[{box:'6'},' m/s'],why:'v = 0 + 3 × 2 = 6 m/s。',hint:'初速度为零。'}])},
+{id:'p-2',prompt:['取初速度方向为正，v₀ = 15 m/s，a = −2 m/s²，匀减速运动 3 s 后的速度是多少？'],build:blanks([{parts:[{box:'9'},' m/s'],why:'v = 15 − 2 × 3 = 9 m/s，还未停下。',hint:'加速度带负号。'}])},
+{id:'p-3',prompt:['匀变速直线运动的 v-t 直线在纵轴的截距表示什么？'],build:choice([['初速度'],['加速度'],['位移']],0,'t = 0 时纵坐标就是初速度。',[null,'加速度由斜率表示。','位移不是纵截距。'])},
+{id:'p-4',prompt:['取原行驶方向为正，汽车以 18 m/s 开始刹车，刹车加速度 −3 m/s²，停下后保持静止。从开始刹车计，8 s 末速度是多少？'],build:blanks([{parts:[{box:'0'},' m/s'],why:'停车时间 18/3 = 6 s，8 s 已处于静止阶段，速度为零。',hint:'先求停车时间，不要直接延长刹车公式。'}])},
+{id:'p-5',prompt:['物体沿正方向做匀变速直线运动，速度由 4 m/s 在 5 s 内增至 14 m/s，求加速度。'],build:blanks([{parts:[{box:'2'},' m/s²'],why:'a = (14 − 4)/5 = 2 m/s²。',hint:'末速度减初速度，再除以时间。'}])}
+];boot();</script></body></html>

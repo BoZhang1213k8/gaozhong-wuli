@@ -1,0 +1,54 @@
+/* Local ch52 only: keep the engine, native media and bar; no shared library edits. */
+html,body{height:auto!important;min-height:100%;overflow:auto!important;background:#e9e6dd;color:#1f2427}
+body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:16px 14px 112px}
+#frame{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:min(1100px,100%)!important;height:auto!important;margin:0 auto 18px;overflow:visible;border-radius:12px;background:#fbfaf5;box-shadow:0 0 0 1px #c5c6bc}
+#stage{position:relative;width:100%;height:auto;aspect-ratio:1600/900;background:#fbfaf5;border-radius:12px}
+#ui{position:relative;width:100%;height:auto;pointer-events:auto}
+#ui:empty{display:none}
+#ui>.card{position:relative!important;left:auto!important;top:auto!important;width:auto!important;margin:12px;padding:18px!important;font-size:18px;max-height:none!important;border-radius:12px}
+#ui .prompt,#ui .side .prompt{font-size:20px}#ui .body{font-size:18px}#ui .opts{gap:8px}#ui .opt{font-size:18px;padding:8px 12px;min-height:44px}#ui .fb,#ui .side .fb{font-size:17px;max-height:none}#ui .btn{font-size:17px;padding:10px 16px}#ui .box{font-size:20px;max-width:120px}#ui .kicker{font-size:16px}
+#frame .cover{width:100%;height:100%;min-height:220px;border-radius:12px;z-index:10;background:#fbfaf5ee}
+#frame .cover-t{font-size:clamp(24px,4.5vw,55px);margin-bottom:24px;max-width:90%}#frame .cover-k,#frame .cover small{font-size:16px}#frame .cover .go{font-size:22px;padding:12px 24px}#frame .cover small{max-width:95%}
+#frame .paused-mark{display:none!important}
+#frame #bar{position:fixed!important;left:0!important;top:auto!important;bottom:0!important;width:100vw!important;height:auto!important;min-height:66px;transform:none!important;flex-wrap:wrap;z-index:200;opacity:1!important;pointer-events:auto!important;background:#f3f1e9;border-top:1px solid #aaa;padding:8px 14px;color:#1f2427;border-radius:0}
+#bar .icon{width:38px;height:40px;font-size:15px}#bar .step{font-size:14px;width:180px}#bar .segs{min-width:160px}#bar .seg{height:12px}#bar .seg:hover{height:18px}#bar #bHelp{display:grid}
+#caption{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;font-size:17px;margin:10px;padding:10px;background:#eeeee5;color:#25332e}
+#help{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:300;overflow:auto;background:#f5f4ecf5;color:#1f2427;font-size:18px}#help .help-box{max-width:900px;width:95%;margin:auto}#help h2{font-size:26px}#help h3{font-size:20px}#help dt,#help dd{font-size:16px}
+#ch52-lab{max-width:1100px;margin:auto;padding:20px;background:#fbfaf5;border:1px solid #c5c6bc;border-radius:12px;color:#1f2427}
+#ch52-lab h1{font-size:25px;margin:0 0 10px}#ch52-lab h2{font-size:22px;margin:20px 0 12px}#ch52-lab h3{font-size:19px}#ch52-lab p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#ch52-lab button,#ch52-lab input,#ch52-lab textarea,#ch52-lab select{font:inherit;color:#1f2427;max-width:100%}
+#ch52-lab button{padding:9px 14px;border:1px solid #87958a;border-radius:8px;background:#edf3e9;margin:6px 8px 6px 0;min-height:44px}
+#ch52-lab button:disabled{opacity:.5;cursor:not-allowed;background:#e1e2dc}#ch52-lab label{display:flex;align-items:flex-start;gap:12px;flex-direction:column;margin:14px 0}#ch52-lab label:has(input[type=checkbox]){flex-direction:row}
+#ch52-lab input,#ch52-lab select,#ch52-lab textarea{padding:9px;border:1px solid #919b91;border-radius:5px;background:white;min-height:44px}#ch52-lab textarea{width:100%;min-height:95px;white-space:pre-wrap}#ch52-lab input[type=checkbox]{width:22px;min-height:22px;margin-top:3px}
+#ch52-lab :focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}#ch52-lab output{display:block;font-variant-numeric:tabular-nums;padding:8px 0}#ch52-lab a{color:#245a91;display:inline-block;margin:8px 18px 8px 0}
+#ch52-status{border-left:4px solid #1f8a5f;background:#edf3e9;padding:10px 12px}#ch52-media-host audio{display:block;width:100%;height:50px;margin:12px 0}
+#ch52-teacher-panel{border:2px solid #557b63;border-radius:10px;padding:18px;background:#f0f3ec}#ch52-teacher-panel pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.ch52-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:16px 0}.ch52-scroll table{border-collapse:collapse;min-width:970px;width:100%;font-size:14px}.ch52-scroll th,.ch52-scroll td{border:1px solid #b6bfb2;padding:8px;text-align:left}.ch52-scroll td:first-child{max-width:210px;overflow-wrap:anywhere}.ch52-scroll svg{display:block;width:100%;min-width:700px;background:#fbfaf5}
+#ch52-p4-clarifier{padding:12px;font-size:16px;border-left:4px solid #1f8a5f}
+@media(max-width:700px){body{padding:8px 7px 142px}#ch52-lab{padding:14px 12px}#ch52-lab h1{font-size:23px}#frame #bar{gap:5px;padding:7px}#bar .step{display:none}#bar .segs{order:1;flex-basis:100%;margin:2px 0}#stage{min-height:180px}#help .help-cols{display:block}#ui>.card{margin:6px!important;padding:12px!important}#ui .mascot{display:none}#ch52-lab select{width:100%}}
+
+.ch52-core-ready #stage{display:none}
+
+/* 首屏与 ch01-51 一致：封面未关（未开始上课）时不显示证据课面板，点开始后再展开 */
+body:has(#cover:not([hidden])) #ch52-lab{display:none}
+
+/* 统一系列风格 2026-11-16：面板沿用 ch22-51 舞台内控制面板 token；
+   舞台可见时页头降为 kicker 式节标签，标题卡与面板不再构成两个封面 */
+#ch52-lab{background:#f6f4eb;border:1px solid #d8d4c7;border-radius:16px;box-shadow:0 4px 18px #2020200a;color:#1f2427;font:19px/1.45 "PingFang SC",sans-serif}
+#ch52-lab h1{margin:0 0 6px;font-size:20px;font-weight:600;color:var(--quiz)}
+#ch52-heading p{margin:0 0 6px;font-size:16px;line-height:1.45;color:#59615d}
+#ch52-lab h2{font-size:25px;line-height:1.25;margin:20px 0 14px}
+#ch52-lab button{padding:10px 12px;border:1px solid #9ba59f;border-radius:8px;background:#fffef9;font-size:18px}
+#ch52-lab button:hover:not(:disabled){background:#e6eee7}
+#ch52-lab button:disabled,#ch52-lab select:disabled{opacity:.45}
+#ch52-lab input,#ch52-lab select,#ch52-lab textarea{border:1px solid #b9b6aa;border-radius:7px;background:#fffef9}
+#ch52-lab input[type=checkbox]{border:0;background:none}
+#ch52-status{border-left:4px solid #1f8a5f;background:#f0f3e9}
+#ch52-lab section{border-color:#d8d4c7}
+#ch52-lab details{background:#f0f3e9}
+#ch52-lab th{background:#f0f3e9}
+#ch52-lab th,#ch52-lab td{border-color:#d8d4c7}
+#ch52-lab pre{font-size:14px}
+#ch52-lab output{color:#1f8a5f}
+/* 舞台隐藏（核心探究）时面板为唯一画面，恢复主标题 */
+body.ch52-core-ready #ch52-lab h1{margin:0 0 10px;font-size:25px;color:#1f2427}

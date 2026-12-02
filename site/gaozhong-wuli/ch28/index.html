@@ -1,0 +1,295 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>行星的运动</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/explore.css"><link rel="stylesheet" href="../lib/inquiry.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="../lib/explore.js"></script><script src="../lib/inquiry.js"></script><script src="../lib/ch28-lab.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 28, label: '第 7.1 节', title: "行星的运动", minutes: 40, guardStep: C28LAB.guardStep, language: 'zh', next: '../ch29/' };
+const LESSON23 = {
+  "number": 28,
+  "section": "7.1",
+  "title": "行星的运动",
+  "subtitle": "行星靠近太阳时，会在同样时间里走得一样远吗？",
+  "unit": "必修二 · 第七章 万有引力与宇宙航行",
+  "icon": "orbit",
+  "workedExample": [
+    "在同一椭圆轨道上，分别取近日点和远日点附近的短时间。比较两段的扫过面积和路程。",
+    "从太阳所在的焦点连到行星。两段时间相同，扫过面积相同。",
+    "近处连线短。要扫出同样面积，近日点附近走过的弧更长。",
+    "因此近日点附近更快。等时间意味着等面积，路程可不同。"
+  ],
+  "methodNarration": "[[s1]]同一颗行星绕太阳运动。在近日点附近和远日点附近，各取同样短的一段时间，比较扫过的面积和行过的弧长。[[s2]]连线的起点是太阳所在的焦点。按开普勒第二定律，取一样长的时间，就扫过一样大的面积。[[s3]]近日点附近，连线较短。把短时间扫过的区域近似看成窄三角形，为了有同样大的面积，近处要走过更长的路。[[s4]]于是近日点附近的速率更大。遇到这种图，先找太阳的焦点，再比较等时间的扇形面积。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "行星的运动",
+      "narration": "[[title]]把行星与太阳连线。隔同样长的时间打两次点，看这条连线扫过了多少面积。用这个观察区分等时间、等面积和等路程，再看周期怎样随轨道尺度改变。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "ellipse",
+      "kind": "lesson",
+      "title": "第一定律：轨道是椭圆",
+      "narration": "[[go]]行星绕太阳运动的轨道是椭圆，太阳位于椭圆的一个焦点上，而不是几何中心。因此行星到太阳的距离会周期性地变化：近日点距离小，远日点距离大。轨道形状和焦点位置来自观测，不能只凭“圆最美”来想象。",
+      "visual": {
+        "type": "orbit",
+        "title": "太阳位于椭圆的一个焦点",
+        "a": 300,
+        "b": 170,
+        "notes": [
+          "轨道是椭圆",
+          "太阳位于一个焦点",
+          "近日点距离最小",
+          "远日点距离最大",
+          "轨道形状由观测确定"
+        ]
+      }
+    },
+    {
+      "id": "area",
+      "kind": "lesson",
+      "title": "第二定律：面积速度不变",
+      "narration": "连接太阳和行星的线段在相等时间内扫过相等面积。[[go]]靠近太阳时，行星走过的弧长更长、速度更大；远离太阳时，速度更小。第二定律说明行星速度不是恒定的，而是近日点快、远日点慢。面积速度不变，不等于等时间走过等弧长或转过等角度。本节从轨道数据认识规律，不要求推导面积速度。",
+      "visual": {
+        "type": "orbit",
+        "title": "相等时间扫过相等面积",
+        "a": 300,
+        "b": 170,
+        "notes": [
+          "相等时间扫过相等面积",
+          "近日点速度快",
+          "远日点速度慢",
+          "面积速度是常量",
+          "轨道速度不是恒定值"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。行星从近日点向远日点运动时，速度怎样变化？",
+      "visual": {
+        "title": "先判断距离和速度",
+        "notes": [
+          "近日点距离小",
+          "远日点距离大",
+          "面积速度不变"
+        ],
+        "formula": "面积速度 = 常量"
+      },
+      "question": {
+        "id": "c-area",
+        "type": "choice",
+        "prompt": "行星从近日点向远日点运动的过程中，速度大小怎样变化？",
+        "options": [
+          "一直增大",
+          "一直减小",
+          "先增大后减小",
+          "保持不变"
+        ],
+        "right": 1,
+        "why": "对本题的理想椭圆轨道，从近日点向远日点运动时速率逐渐减小。面积速度不变不等于线速度不变，也不能在一般位置直接把rv当成常量。",
+        "wrong": [
+          "近日点速度较大，向远日点运动时减小。",
+          "中间没有先增大的过程。",
+          "面积速度不变不等于线速度不变。"
+        ]
+      }
+    },
+    {
+      "id": "third",
+      "kind": "lesson",
+      "title": "第三定律：周期与半长轴",
+      "narration": "[[go]]行星公转周期的平方，与轨道半长轴的立方成正比，即 T²/a³ 对绕同一中心天体的行星相同。[[combine]]比较两颗行星时，可以写成 T₁²/T₂²=a₁³/a₂³。半长轴变为 2 倍，周期变为 2√2 倍，约 2.83 倍。第三定律把不同行星的轨道大小和公转快慢联系起来。",
+      "visual": {
+        "type": "orbit",
+        "title": "周期平方与半长轴立方成正比",
+        "a": 320,
+        "b": 220,
+        "notes": [
+          "T²/a³ 对同一中心天体相同",
+          "比较两行星用比值式",
+          "半长轴越大周期越长",
+          "a 变为 2 倍，T 变为 2√2 倍",
+          "中心天体不同则常量不同"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。两颗行星绕同一恒星运动，轨道半长轴之比为 1 比 4，周期之比是多少？",
+      "visual": {
+        "title": "用第三定律比较",
+        "notes": [
+          "T² ∝ a³",
+          "先求立方比",
+          "再开平方"
+        ],
+        "formula": "T₁/T₂ = √(1³/4³)"
+      },
+      "question": {
+        "id": "c-third",
+        "type": "blanks",
+        "prompt": "两颗行星绕同一恒星运动，轨道半长轴之比 a₁:a₂=1:4。求它们的公转周期之比 T₁:T₂。",
+        "rows": [
+          {
+            "parts": [
+              "T₁:T₂ = 1:",
+              {
+                "box": "8"
+              }
+            ],
+            "why": "T²∝a³，所以 T₁/T₂=√(1³/4³)=1/8。",
+            "hint": "先把半长轴比立方，再开平方。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "method",
+      "kind": "lesson",
+      "title": "从现象到规律的方法",
+      "narration": "[[go]]开普勒定律不是凭空猜出的，而是从大量位置数据中归纳出来的。[[force]]规律能描述行星怎样运动，但还没有回答“为什么这样运动”。后来牛顿用万有引力解释这些规律。学习物理时，要区分“运动学描述”和“动力学原因”：先看清运动，再追问是什么力造成这种运动。",
+      "visual": {
+        "type": "curve",
+        "title": "先描述，再解释",
+        "d": "M190 620C380 300 700 250 1050 570",
+        "showForce": true,
+        "forceAngle": 90,
+        "notes": [
+          "第谷提供观测数据",
+          "开普勒归纳运动规律",
+          "牛顿解释动力学原因",
+          "先描述再解释",
+          "模型要与数据相符"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，行星轨道是椭圆，太阳位于一个焦点。[[w2]]第二，相等时间扫过相等面积，近日点快、远日点慢。[[w3]]第三，T²/a³ 对同一中心天体相同。[[w4]]第四，开普勒定律描述运动，牛顿万有引力解释原因。",
+    "points": [
+      "① 椭圆轨道，太阳在焦点",
+      "② 面积速度不变",
+      "③ T²/a³ = 常量",
+      "④ 描述之后还要解释原因"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "两颗行星绕同一恒星运动，半长轴之比为 1:4，求周期之比。",
+      "rows": [
+        {
+          "parts": [
+            "T₁:T₂ = 1:",
+            {
+              "box": "8"
+            }
+          ],
+          "why": "T²∝a³，周期比等于半长轴比的 3/2 次方，即 1:8。",
+          "hint": "先把 4 立方，再开平方。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "绕同一中心天体、忽略相互扰动时，轨道半长轴变为原来的2倍，公转周期变为原来的多少倍？",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "2.83"
+            },
+            " 倍"
+          ],
+          "why": "T∝a^(3/2)，2^(3/2)=2√2≈2.83。",
+          "hint": "半长轴先立方，再开平方。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "关于开普勒第二定律，正确的是？",
+      "options": [
+        "行星速度始终不变",
+        "行星与太阳连线在相等时间内扫过相等面积",
+        "所有行星轨道都是正圆",
+        "太阳位于椭圆中心"
+      ],
+      "right": 1,
+      "why": "第二定律是面积速度不变：行星与太阳连线在相等时间内扫过相等面积，因此近日点速度大、远日点速度小。",
+      "wrong": [
+        "行星速度随位置变化，不是常量。",
+        "圆是椭圆的特例，但不能说所有行星轨道都是正圆。",
+        "太阳位于一个焦点，不是几何中心。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "某行星近日点到太阳距离为 r，远日点到太阳距离为 3r；近日点速度为 6 m/s。求远日点速度。",
+      "rows": [
+        {
+          "parts": [
+            "v远 = ",
+            {
+              "box": "2"
+            },
+            " m/s"
+          ],
+          "why": "在近日点和远日点，速度与半径垂直，面积速度可写成 ½rv。面积速度不变，rv=3r·v远，所以 v远=6/3=2 m/s。",
+          "hint": "利用面积速度 ½rv 在两处相等。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "开普勒定律主要回答了哪类问题？",
+      "options": [
+        "行星为什么受到引力",
+        "行星怎样运动",
+        "太阳的质量是多少",
+        "如何制造航天器"
+      ],
+      "right": 1,
+      "why": "开普勒定律描述行星运动的几何规律；万有引力定律进一步解释其动力学原因。",
+      "wrong": [
+        "牛顿万有引力定律给出引力作用的规律，可解释行星的这种运动；它并非解释引力的最终起源。",
+        "太阳质量可由其他观测和引力规律估算，不是开普勒三定律的直接内容。",
+        "航天器设计需要更多工程与动力学知识。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。涉及轨道比较时先写开普勒第三定律，涉及快慢时用面积速度不变。",
+  "finishNarration": "本节完成。先记住三条轨道规律，下一节再用万有引力解释它们。",
+  "book_pages": [
+    45,
+    49
+  ]
+};
+const BEATS = [
+  ["intro", "行星的运动", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ["launchlab", "探究一：初速与轨道", () => C28LAB.launch.stage(), {ask: C28LAB.launch.ask}],
+  ["scalelab", "探究二：大小与周期", () => C28LAB.scaleLab.stage(), {ask: C28LAB.scaleLab.ask}],
+  ["ellipse", "第一定律：轨道是椭圆", C28LAB.demonstrate('launch', .8)],
+  ["area", "第二定律：面积速度不变", C28LAB.demonstrate('launch', .8)],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["third", "第三定律：周期与半长轴", C28LAB.demonstrate('scale', 1)],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["method", "从现象到规律的方法", C28LAB.method],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script></body></html>

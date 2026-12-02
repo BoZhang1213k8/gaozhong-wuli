@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加速度</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 4, label: '第 1.4 节', title: '速度变化快慢的描述——加速度', minutes: 5, language: 'zh', next: '../ch05/' };
+
+/* 小 v-t 图：给定 v(t)，画在图框内；W/H 由调用者给 */
+function miniVT(p, box, f, tmax, vmax, color, t0) {
+  const { x, y, w, h } = box;
+  const px = t => x + t / tmax * w, py = v => y + h - v / vmax * h;
+  const g = G(p, { o: 0 });
+  arw(g, x - 26, y + h, x + w + 16, y + h, COL.dim, 2.5);
+  arw(g, x, y + h + 14, x, y - 16, COL.dim, 2.5);
+  txt(g, 't', x + w + 8, y + h + 30, undefined, { size: 20, fill: COL.dim, font: MATH });
+  txt(g, 'v', x - 18, y - 22, undefined, { size: 20, fill: COL.dim, font: MATH });
+  const d = curvePath(px, py, f, 0, tmax);
+  const c = path(g, d, { stroke: color, 'stroke-width': 4.5 });
+  tw(g, { o: 1 }, t0, .6, out);
+  return { g, px, py, curve: c };
+}
+
+
+/* ch04 pilot: fixed v0=6 m/s and observation time t=2 s; only acceleration is varied. */
+let c04Explore=null;
+function c04State(a){
+  const A=Math.max(-8,Math.min(4,+a||0)),v0=6,t=2;
+  const x=v0*t+.5*A*t*t,v=v0+A*t;
+  return {a:A,t,x,v,speed:Math.abs(v)};
+}
+function c04ExploreStage(){
+  const p=panel(0);
+  txt(p,'加速度为负，物体一定减速吗？',140,110,undefined,{size:38,weight:650});
+  txt(p,'固定 v₀ = 6 m/s，观察 t = 2 s；只改变加速度 a',150,160,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，小车和 v-t 图才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  const trackX=x=>460+x*8;
+  line(stage,'M200 360H720',4,COL.dim);
+  for(let x=-20;x<=20;x+=10){const q=trackX(x);line(stage,`M${q} 352V368`,2.5,COL.faint);txt(stage,String(x),q,390,undefined,{size:18,fill:COL.dim,anchor:'middle',font:MATH});}
+  txt(stage,'x / m',740,390,undefined,{size:20,fill:COL.dim,font:MATH});
+  const car=carShape(stage);put(car,{x:trackX(0),y:360});
+  const [vs,vh]=[path(stage,'',{stroke:BLUE,'stroke-width':5}),path(stage,'',{fill:BLUE})];
+  const [as,ah]=[path(stage,'',{stroke:ORAN,'stroke-width':5}),path(stage,'',{fill:ORAN})];
+  const vLabel=txt(stage,'速度 v',150,305,undefined,{size:23,fill:BLUE});
+  const aLabel=txt(stage,'加速度 a',150,240,undefined,{size:23,fill:ORAN});
+  const tim=txt(stage,'t = 2 s',170,470,undefined,{size:27,fill:BLUE,font:MATH});
+  // A compact v-t graph with a signed vertical axis.
+  const px=t=>170+t/2*560,py=v=>600-v*6;
+  arw(stage,130,640,770,640,COL.dim,3);arw(stage,px(0),760,px(0),500,COL.dim,3);
+  for(let t=0;t<2;t+=.5){line(stage,`M${px(t)} 592V608`,2.5,COL.faint);txt(stage,t.toFixed(1),px(t),636,undefined,{size:18,fill:COL.dim,anchor:'middle',font:MATH});}
+  for(const v of [-10,0,10]){line(stage,`M${px(0)-7} ${py(v)}H${px(0)+7}`,2.5,COL.faint);txt(stage,String(v),140,py(v)+7,undefined,{size:18,fill:COL.dim,anchor:'end',font:MATH});}
+  txt(stage,'t / s',740,636,undefined,{size:20,fill:COL.dim,font:MATH});txt(stage,'v',145,500,undefined,{size:20,fill:COL.dim,font:MATH});
+  const vt=path(stage,'',{stroke:GRN,'stroke-width':4});
+  const dot=spot(stage,px(2),py(0),8,RED);put(dot,{o:1,s:1});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const state=txt(stage,'',150,785,undefined,{size:23,fill:COL.dim});
+  function update(raw){
+    const s=c04State(raw),cx=trackX(s.x);
+    put(car,{x:cx,y:360});put(dot,{x:px(2),y:py(s.v)});
+    setArw(vs,vh,cx,315,cx+s.v*10,315);setArw(as,ah,cx,250,cx+s.a*18,250);
+    vt.setAttribute('d',`M${px(0)} ${py(6)}L${px(2)} ${py(s.v)}`);
+    read.textContent=`a = ${s.a.toFixed(1)} m/s²    v = ${s.v.toFixed(1)} m/s    x = ${s.x.toFixed(1)} m    速率 = ${s.speed.toFixed(1)} m/s`;
+    state.textContent=s.v===0?'v = 0：物体在这一瞬间静止':s.v>0&&s.a<0?'速度向右，加速度向左：先减速':s.v<0&&s.a<0?'速度向左，加速度也向左：反向加速':s.v>0&&s.a>0?'速度向右，加速度向右：加速':'速度向左，加速度向右：先减速';
+    return s;
+  }
+  c04Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};
+  update(-8);P.cleanup.push(()=>{c04Explore=null;});
+}
+
+const BEATS = [
+  ['intro', '加速度', (m, D) => {
+    const p = panel(0);
+    const tA = .6;
+    // 汽车
+    const c1 = carShape(p); put(c1, { x: 300, y: 470 }); show(c1, tA);
+    prog(q => put(c1, { x: 300 + 720 * q * q, y: 470 }), tA + .4, 3.2, lin);
+    txt(p, '小汽车：0 → 30 m/s 用 10 s', 300, 380, tA + .8, { size: 26, fill: RED });
+    // 飞机
+    const g2 = G(p, { o: 0 });
+    mk('path', { d: 'M700 662 H1020 Q1052 662 1066 676 H700 Z', fill: '#e8eef4', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }, g2);
+    mk('path', { d: 'M840 662 L864 616 L906 616 L890 662 Z', fill: '#dfe8f1', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }, g2);
+    mk('path', { d: 'M712 662 L700 616 L736 616 L748 662 Z', fill: '#dfe8f1', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }, g2);
+    mk('circle', { cx: 762, cy: 676, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2.5 }, g2);
+    mk('circle', { cx: 1010, cy: 676, r: 9, fill: '#fff', stroke: INK, 'stroke-width': 2.5 }, g2);
+    tw(g2, { o: 1 }, tA + 1.0, .7);
+    prog(q => { g2.setAttribute('transform', ''); put(g2, { x: 240 * q * q, y: 0 }); }, tA + 1.4, 4.6, lin);
+    txt(p, '飞机：0 → 80 m/s 用 40 s', 300, 760, tA + 1.6, { size: 26, fill: BLUE });
+    txt(p, '匀加速示意 · 两镜头各自压缩时间、不同比例', 300, 830, m('title', 2.4), { size: 24, fill: COL.dim });
+    txt(p, '必修一 · 第一章 · 第 4 节', 150, 150, m('title', -.4), { size: 26, fill: COL.dim });
+    txt(p, '加速度', 146, 250, m('title'), { size: 92, weight: 700 });
+    txt(p, '速度变化的快慢，也要一把尺子', 152, 306, m('title', .6), { size: 30, fill: COL.dim });
+  }],
+
+  ['def', '定义', (m, D) => {
+    const p = panel(0); rule(p);
+    const px = t => 300 + t * 68, py = v => 700 - v * 16;
+    frame(p, { px, py, xmax: 10, ymax: 35, xs: 2, ys: 10, xunit: 's', yunit: '(m/s)', xlabel: 't', ylabel: 'v' });
+    const tA = m('def', .2);
+    const line1 = path(p, `M${px(0)} ${py(0)}L${px(10)} ${py(30)}`, { stroke: RED, 'stroke-width': 5 }, { d: 0 });
+    draw(line1, tA, 1.8);
+    // Δv / Δt 三角形
+    const tri = G(p, { o: 0 });
+    line(tri, `M${px(0)} ${py(0)}H${px(10)}`, 2.4, COL.dim, { 'stroke-dasharray': '8 7' });
+    line(tri, `M${px(10)} ${py(0)}V${py(30)}`, 2.4, COL.dim, { 'stroke-dasharray': '8 7' });
+    txt(tri, 'Δt = 10 s', (px(0) + px(10)) / 2, py(0) + 74, undefined, { size: 24, fill: GRN, anchor: 'middle', font: MATH });
+    txt(tri, 'Δv = 30 m/s', px(10) - 10, py(30) - 24, undefined, { size: 24, fill: RED, anchor: 'end', font: MATH });
+    tw(tri, { o: 1 }, tA + 1.1, .6);
+    mk('circle', { cx: px(0), cy: py(0), r: 7, fill: RED }, p);
+    mk('circle', { cx: px(10), cy: py(30), r: 7, fill: RED }, p);
+    // 结论
+    const mF = m('formula', .2);
+    const box = G(p, { o: 0, x: 16 });
+    mk('rect', { x: 556, y: 566, width: 452, height: 92, rx: 14, fill: '#fdf3ea', stroke: RED, 'stroke-width': 2.5 }, box);
+    fml(box, 'a = 30 m/s ÷ 10 s = 3 m/s²', 578, 624, undefined, { size: 30, fill: RED });
+    tw(box, { o: 1, x: 0 }, mF, .8, out);
+    // 说明栏
+    fml(p, 'a = Δv / Δt', 1284, 210, mF + .3, { size: 40, fill: RED });
+    txt(p, '单位：m/s²', 1284, 268, m('unit', .2), { size: 24, fill: COL.dim });
+    txt(p, '读作 米每二次方秒', 1284, 300, m('unit', .5), { size: 22, fill: COL.dim });
+    txt(p, '物理意义', 1284, 390, mF + .6, { size: 25, fill: GRN, weight: 600 });
+    txt(p, '每秒速度变化多少', 1284, 428, mF + .9, { size: 23, fill: COL.dim });
+    txt(p, '这里：每秒增加 3 m/s', 1284, 460, mF + 1.2, { size: 23, fill: COL.dim });
+    txt(p, '它不描述快慢，', 1284, 556, m('mean', .2), { size: 23, fill: GRN });
+    txt(p, '只描述变化的快慢', 1284, 588, m('mean', .5), { size: 23, fill: GRN });
+    txt(p, '变加速时：Δv / Δt', 1284, 664, m('formula', .5), { size: 22, fill: COL.dim });
+    txt(p, '表示该段平均加速度', 1284, 696, m('formula', .8), { size: 22, fill: COL.dim });
+  }],
+
+  ['dir', '方向：与 Δv 同向', (m, D) => {
+    const p = panel(0); rule(p);
+    const tA = m('dir', .2);
+    // 加速
+    const mkCar = y => { const c = carShape(p); put(c, { x: 480, y }); show(c, tA); return c; };
+    mkCar(286);
+    arw(p, 566, 262, 704, 262, ORAN, 5);
+    txt(p, 'v', 718, 272, tA + .3, { size: 26, fill: ORAN, font: MATH });
+    const aArr = arw(p, 566, 348, 704, 348, RED, 5, { o: 0 });
+    show(aArr, m('same', .1), .5);
+    txt(p, 'a', 718, 358, m('same', .4), { size: 26, fill: RED, font: MATH });
+    txt(p, '加速：a 与 v 同向', 480, 406, m('same', .6), { size: 26, fill: GRN, anchor: 'middle' });
+    // 刹车
+    const c2 = carShape(p); put(c2, { x: 480, y: 570 }); show(c2, tA + .2);
+    arw(p, 566, 546, 704, 546, ORAN, 5);
+    txt(p, 'v', 718, 556, tA + .5, { size: 26, fill: ORAN, font: MATH });
+    const aArr2 = arw(p, 394, 632, 254, 632, RED, 5, { o: 0 });
+    show(aArr2, m('opp', .1), .5);
+    txt(p, 'a', 226, 642, m('opp', .4), { size: 26, fill: RED, font: MATH });
+    txt(p, '刹车：a 与 v 反向', 480, 690, m('opp', .6), { size: 26, fill: GRN, anchor: 'middle' });
+    txt(p, '速度还向前，速度却在变小', 760, 640, m('opp', 1.0), { size: 23, fill: COL.dim });
+    // 说明栏
+    txt(p, '方向', 1284, 176, tA, { size: 26, fill: RED, weight: 600 });
+    txt(p, 'a 的方向 = Δv 的方向', 1284, 216, m('same', .2), { size: 23, fill: COL.dim });
+    txt(p, '不是 v 的方向', 1284, 248, m('same', .5), { size: 23, fill: GRN });
+    txt(p, 'a 与 v 同向 → 加速', 1284, 340, m('same', 1.0), { size: 23, fill: COL.dim });
+    txt(p, 'a 与 v 反向 → 减速', 1284, 376, m('opp', .8), { size: 23, fill: COL.dim });
+    txt(p, '正负号只说方向，', 1284, 480, m('sign', .2), { size: 24, fill: GRN, weight: 600 });
+    txt(p, '不代表加和减', 1284, 514, m('sign', .6), { size: 24, fill: GRN, weight: 600 });
+  }],
+
+  ['graph', 'v-t 图的斜率', (m, D) => {
+    const p = panel(0); rule(p);
+    const px = t => 280 + t * 34, py = v => 720 - v * 16;
+    frame(p, { px, py, xmax: 25, ymax: 35, xs: 5, ys: 10, xunit: 's', yunit: '(m/s)', xlabel: 't', ylabel: 'v' });
+    const tA = m('graph', .2);
+    const s1 = path(p, `M${px(0)} ${py(0)}L${px(10)} ${py(30)}`, { stroke: RED, 'stroke-width': 5 }, { d: 0 });
+    draw(s1, tA, 1.4);
+    const mS = m('slope', .2);
+    txt(p, '斜率 = 3 m/s²', px(3.2), py(24), mS, { size: 26, fill: RED });
+    const s2 = path(p, `M${px(10)} ${py(30)}L${px(20)} ${py(30)}`, { stroke: GRN, 'stroke-width': 5 }, { d: 0 });
+    draw(s2, mS + .8, 1.2);
+    const mZ = m('tozero', .2);
+    txt(p, '水平：v 不变，a = 0', px(10.6), py(34), mZ, { size: 24, fill: GRN });
+    const s3 = path(p, `M${px(20)} ${py(30)}L${px(25)} ${py(0)}`, { stroke: HELPER, 'stroke-width': 5 }, { d: 0 });
+    draw(s3, mZ + 1.0, 1.2);
+    txt(p, '下降：a 为负，减速', px(20.4), py(12), mZ + 1.6, { size: 23, fill: HELPER });
+    // 说明栏
+    txt(p, 'v-t 图像', 1284, 176, tA, { size: 26, fill: RED, weight: 600 });
+    txt(p, '直线段斜率 = 加速度', 1284, 224, mS, { size: 22, fill: GRN, weight: 600 });
+    txt(p, '曲线取该点的切线斜率', 1284, 302, mS + .6, { size: 21, fill: COL.dim });
+    txt(p, '越陡，速度变得越快', 1284, 262, mS + .4, { size: 23, fill: COL.dim });
+    txt(p, '水平：a = 0', 1284, 340, mZ, { size: 23, fill: COL.dim });
+    txt(p, '本图 v ≥ 0：', 1284, 390, mZ + .6, { size: 23, fill: GRN });
+    txt(p, '斜率正：加速', 1284, 426, mZ + .8, { size: 23, fill: COL.dim });
+    txt(p, '斜率负：减速至停下', 1284, 462, mZ + 1.2, { size: 23, fill: COL.dim });
+    txt(p, '图线下方面积 = 位移', 1284, 520, mZ + 1.8, { size: 22, fill: GRN });
+    txt(p, '（第二章细讲）', 1284, 552, mZ + 2.0, { size: 22, fill: COL.dim });
+  }],
+
+  ['pit', '两个易错判断', (m, D) => {
+    const p = panel(0); rule(p);
+    const tA = m('pit', .2);
+    // 左：a 大 v 小
+    const g1 = G(p, { o: 0 });
+    mk('rect', { x: 160, y: 300, width: 480, height: 420, rx: 16, fill: '#ffffff', stroke: '#e2ddcf', 'stroke-width': 2 }, g1);
+    const m1 = miniVT(g1, { x: 230, y: 380, w: 340, h: 240 }, t => t * 3, 10, 34, RED, .2);
+    txt(g1, 'a 很大，v 却很小', 400, 350, undefined, { size: 25, fill: RED, anchor: 'middle' });
+    txt(g1, '刚起步的车：a = 3 m/s²，', 190, 664, undefined, { size: 22, fill: COL.dim });
+    txt(g1, 't = 0 时 v 只有 0', 190, 696, undefined, { size: 22, fill: COL.dim });
+    tw(g1, { o: 1 }, tA, .7, out);
+    // 右：a 减小仍加速
+    const g2 = G(p, { o: 0 });
+    mk('rect', { x: 680, y: 300, width: 480, height: 420, rx: 16, fill: '#ffffff', stroke: '#e2ddcf', 'stroke-width': 2 }, g2);
+    const m2 = miniVT(g2, { x: 750, y: 380, w: 340, h: 240 }, t => 34 * (1 - Math.exp(-t / 4)) / (1 - Math.exp(-2.5)), 10, 34, BLUE, .2);
+    txt(g2, 'a 在减小，v 仍在增大', 920, 350, undefined, { size: 25, fill: BLUE, anchor: 'middle' });
+    txt(g2, '只要 a 与 v 同向，', 710, 664, undefined, { size: 22, fill: COL.dim });
+    txt(g2, 'v 就一直变大，只是变慢', 710, 696, undefined, { size: 22, fill: COL.dim });
+    tw(g2, { o: 1 }, tA + .9, .7, out);
+    txt(p, '判断加速还是减速：只看 a 与 v 是否同向', 200, 800, m('check', .2), { size: 27, fill: GRN, weight: 600 });
+    // 说明栏
+    txt(p, '两个常见错误', 1284, 176, tA, { size: 25, fill: COL.dim });
+    txt(p, '① a 大 → v 大？', 1284, 226, m('p1', .2), { size: 23, fill: RED });
+    txt(p, '不对：a 说变化快慢', 1284, 262, m('p1', .6), { size: 22, fill: COL.dim });
+    txt(p, '② a 减小 → 减速？', 1284, 330, m('p2', .2), { size: 23, fill: BLUE });
+    txt(p, '不对：只要 a 与 v 同向', 1284, 366, m('p2', .6), { size: 22, fill: COL.dim });
+    txt(p, '仍在加速', 1284, 396, m('p2', .9), { size: 22, fill: COL.dim });
+  }],
+
+  ['explore', '改变加速度，看是否一定减速', () => { c04ExploreStage(); }, { ask: done => EXPLORE.mount({
+    id: 'ch04-acceleration', title: '加速度为负，物体一定减速吗？',
+    question: '取向右为正，物体初速度 v₀=+6 m/s。把加速度调到 a=−8 m/s²，2 s 后速度变为多少？',
+    options: ['v=+10 m/s，继续向右加速', 'v=−10 m/s，反向运动', 'v=−22 m/s，先减后反向'],
+    right: 1, correct: '对：v=v₀+at=6−8×2=−10 m/s。负速度表示物体已经反向运动。',
+    wrong: '再想：负加速度不一定等于减速；若加速度大到使速度越过零，物体就会反向。',
+    fixed: '固定 v₀=+6 m/s、观察时刻 t=2 s；只改变加速度 a。',
+    printFixed: '固定 v₀=+6 m/s、t=2 s，只改变加速度 a。',
+    control: { type: 'range', label: '加速度 a', value: -8, min: -8, max: 4, step: 0.1, unit: 'm/s²' },
+    reveal: () => c04Explore.reveal(),
+    update: value => { const s=c04Explore.update(value); return {readout:`a=${s.a.toFixed(1)} m/s²：v=${s.v.toFixed(1)} m/s，x=${s.x.toFixed(1)} m，速率=${s.speed.toFixed(1)} m/s`,state:s.v===0?'v=0：此刻静止':s.v>0&&s.a<0?'速度向右，加速度向左：先减速':s.v<0&&s.a<0?'速度向左，加速度向左：反向加速':s.v>0&&s.a>0?'速度与加速度同向：加速':'速度向左，加速度向右：先减速'}; },
+    hide: hidden => c04Explore.setTeacher(hidden),
+    data: () => {const rows=[];for(let i=0;i<=12;i++){const s=c04State(-8+i);rows.push([s.a.toFixed(1),s.v.toFixed(1),s.x.toFixed(1),s.speed.toFixed(1)]);}return{filename:'ch04-acceleration-vx.csv',headers:['a_m_s2','v_m_s','x_m','speed_m_s'],rows};},
+    paper: ['a=−3 m/s² 时，2 s 后速度是多少？物体停在哪里？','a=−8 m/s² 时，2 s 后速度是多少？为什么速度方向改变了？','在同一张 v-t 图上画出 a=−3、0、4 m/s² 的三条线。'],
+    done
+  }), dur: 1 }],
+  ['wrap', '小结', (m, D) => {
+    const p = panel(0);
+    txt(p, '这一节的四句话', 168, 152, .15, { size: 32, fill: COL.dim, weight: 600 });
+    [['a = Δv / Δt，单位 m/s²', 'w1', RED],
+      ['方向与 Δv 同向，不是与 v 同向', 'w2', ORAN],
+      ['v-t 图的斜率就是 a', 'w3', BLUE],
+      ['a 与 v 同向加速，反向减速', 'w4', GRN]].forEach(([str, mk2, c], i) => {
+      const y = 268 + i * 124;
+      const g = G(p, { x: -18, o: 0 });
+      mk('circle', { cx: 196, cy: y - 12, r: 28, fill: c }, g);
+      T(g, String(i + 1), { x: 196, y: y, size: 30, fill: '#ffffff', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 248, y, size: 29, weight: 500 });
+      tw(g, { o: 1, x: 0 }, m(mk2), .6, out);
+    });
+    txt(p, '下一章：匀变速直线运动的研究', 168, 800, m('end'), { size: 24, fill: COL.dim });
+    const card = G(p, { o: 0, x: 24 });
+    mk('rect', { x: 884, y: 200, width: 636, height: 420, rx: 20, fill: '#f6f4ec', stroke: '#dad5c6', 'stroke-width': 2 }, card);
+    txt(card, '符号约定', 920, 250, undefined, { size: 25, fill: COL.dim });
+    [['a > 0：与正方向同向', RED, 316], ['a < 0：与正方向反向', HELPER, 380],
+      ['加减看 a 与 v 是否同向', GRN, 460], ['不看 a 的正负本身', GRN, 524]].forEach(([s, c, y]) => {
+      txt(card, s, 920, y, undefined, { size: 26, fill: c });
+    });
+    tw(card, { o: 1, x: 0 }, .55, .7, out);
+  }],
+
+  ['q1', '快速检查', (m, D) => {
+    const p = panel(0);
+    const c = carShape(p); put(c, { x: 420, y: 400 }); show(c, .3);
+    arw(p, 502, 376, 622, 376, ORAN, 5);
+    txt(p, 'v₀ = 10 m/s', 502, 320, .6, { size: 26, fill: ORAN, font: MATH });
+    const g2 = G(p, { o: 0 });
+    arw(g2, 340, 470, 220, 470, RED, 5);
+    txt(g2, 'a', 190, 480, undefined, { size: 28, fill: RED, font: MATH });
+    tw(g2, { o: 1 }, 1.2, .6, out);
+    txt(p, '刹车 2 s 后停下', 420, 540, 1.6, { size: 26, fill: COL.dim, anchor: 'middle' });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-a', prompt: ['取汽车行驶方向为正。汽车以 10 m/s 行驶，刹车后做匀减速直线运动，2 s 后停下。加速度的大小是多少？'],
+    build: blanks([{ parts: ['|a| = ', { box: '5' }, ' m/s²'],
+      why: 'a = Δv/Δt = (0 − 10)/2 = −5 m/s²。大小是 5 m/s²，负号说明方向与速度相反。',
+      hint: '先算 Δv = 末速度 − 初速度，再除以 Δt。' }]),
+  }], done) }],
+
+  ['q2', '快速检查', (m, D) => {
+    const p = panel(0);
+    txt(p, '两条图线都向下倾斜：a < 0', 460, 170, .4, { size: 25, fill: COL.dim, anchor: 'middle' });
+    // 两个小 v-t 图：左 v>0 减速，右 v<0 加速（同为 a<0）
+    [[180, 'v > 0', 300, 460, '减速', RED], [510, 'v < 0', 540, 700, '加速', GRN]].forEach(([x0, vlab, y1, y2, res, c], i) => {
+      const g = G(p, { o: 0 });
+      arw(g, x0 - 24, 480, x0 + 220, 480, COL.dim, 2.5);
+      arw(g, x0, 730, x0, 250, COL.dim, 2.5);
+      txt(g, 't', x0 + 232, 486, undefined, { size: 20, fill: COL.dim, font: MATH });
+      txt(g, 'v', x0 - 16, 244, undefined, { size: 20, fill: COL.dim, font: MATH });
+      txt(g, 'O', x0 - 20, 506, undefined, { size: 20, fill: COL.dim, anchor: 'middle', font: MATH });
+      const ln = path(g, `M${x0 + 24} ${y1}L${x0 + 196} ${y2}`, { stroke: c, 'stroke-width': 4.5 }, { d: 0 });
+      draw(ln, .6 + i * .5, 1.1);
+      txt(g, vlab, x0 + 30, y1 - 18, undefined, { size: 24, fill: c, font: MATH });
+      txt(g, `a < 0，${res}`, x0 + 100, 780, undefined, { size: 24, fill: c, weight: 600, anchor: 'middle' });
+      tw(g, { o: 1 }, .3 + i * .2, .5, out);
+    });
+  }, { ask: done => quiz({ x: 820, y: 120, w: 720, cls: 'side' }, [{
+    id: 'c-sign', prompt: ['加速度为负值时，物体一定在做减速运动吗？'],
+    build: choice([['一定减速'], ['不一定，要看速度的方向'], ['一定加速']], 1,
+      'a 的正负只表示方向。若速度也为负，a 与 v 同向，物体在加速；只有 a 与 v 反向时才是减速。',
+      ['只有当速度为正时，负加速度才意味着减速。', null, '若速度为正而 a 为负，两者反向，那是减速。']),
+  }], done) }],
+
+  ['final1', '课后练习', () => { panel(0); }, { ask: done => quiz(SCREEN, PRACTICE, done, '课后练习') }],
+  ['finish', '完成', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+const PRACTICE = [
+  { id: 'p-1', prompt: ['汽车从静止开始做匀加速直线运动，10 s 末速度达到 20 m/s，它的加速度是'],
+    build: blanks([{ parts: ['a = ', { box: '2' }, ' m/s²'],
+      why: 'a = Δv/Δt = (20 − 0) ÷ 10 = 2 m/s²。',
+      hint: 'Δv 除以 Δt，注意初速度是 0。' }]) },
+  { id: 'p-2', prompt: ['关于加速度，下列说法正确的是'],
+    build: choice([['加速度越大，速度一定越大'], ['加速度为零，速度一定为零'], ['加速度是描述速度变化快慢的物理量'], ['速度变化量越大，加速度一定越大']], 2,
+      '加速度只描述速度变化的快慢，与速度大小、速度变化量大小都没有必然联系：Δv 大而 Δt 更长时，a 反而可能小。',
+      ['刚起步时加速度可以很大而速度很小。', '匀速直线运动速度很大，加速度却为零。', null, '还要看用了多长时间，Δv 大不一定 a 大。']) },
+  { id: 'p-3', prompt: ['物体做直线运动，取向右为正。v = 5 m/s，a = −2 m/s²，则物体'],
+    build: choice([['向右做加速运动'], ['向右做减速运动'], ['向左做加速运动'], ['向左做减速运动']], 1,
+      '速度为正值说明向右运动；a 与 v 反向，所以速度在减小，是向右的减速运动。',
+      ['a 与 v 反向，不是加速。', null, '速度为正值，物体还在向右运动。', '速度向右，只是越来越小。']) },
+  { id: 'p-4', prompt: ['某物体沿正方向做直线运动，v 始终大于 0。其 v-t 图线逐渐变平，斜率逐渐减小但始终为正，则该物体'],
+    build: choice([['做减速运动'], ['做加速运动，但加速度越来越小'], ['做匀速运动']], 1,
+      'v-t 图线的斜率表示加速度。v > 0 且 a > 0，两者同向，所以速率增大；斜率逐渐减小，说明加速度逐渐减小，速率增加得越来越慢。',
+      ['题设 v > 0、a > 0，两者同向，物体在加速。', null, '斜率始终为正，加速度不为零，不是匀速运动。']) },
+  { id: 'p-5', prompt: ['一物体速度在 4 s 内由 2 m/s 均匀增大到 10 m/s，加速度是多少？'],
+    build: blanks([{ parts: ['a = ', { box: '2' }, ' m/s²'],
+      why: 'a = Δv/Δt = (10 − 2) ÷ 4 = 2 m/s²。',
+      hint: 'Δv = 末速度 − 初速度 = 8 m/s。' }]) },
+];
+
+boot();
+</script>
+</body>
+</html>

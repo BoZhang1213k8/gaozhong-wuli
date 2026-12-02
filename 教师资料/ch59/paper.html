@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第59课 · 电磁波 · A/B离屏纸笔</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e9e6dd; color: #1f2427; font: 9.5pt/1.3 "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .screen-note { max-width: 186mm; margin: 16px auto; font-size: 12pt; }
+    .sheet { width: 186mm; height: 270mm; margin: 16px auto; background: #fbfaf5; display: grid; grid-template-rows: 14mm 32mm 49mm 92mm 60mm 8mm; gap: 3mm; }
+    header { border-bottom: 1.5px solid #1f2427; }
+    h1 { margin: 0 0 1mm; font-size: 15pt; line-height: 1.2; }
+    h2 { margin: 0 0 1mm; font-size: 11pt; line-height: 1.25; }
+    p { margin: 0 0 1mm; }
+    .identity, .small { font-size: 9pt; }
+    .model { padding: 2mm; border: 1px solid #59645f; font-size: 9pt; line-height: 1.25; }
+    .task { border-top: 1px solid #67746d; padding-top: 1.5mm; break-inside: avoid; }
+    table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: 9pt; }
+    th, td { border: 1px solid #777; padding: 0.8mm; text-align: left; font-weight: normal; overflow-wrap: anywhere; }
+    th { font-size: 8.5pt; }
+    tbody tr { height: 6mm; }
+    .basic-work { display: grid; grid-template-columns: 90mm 1fr; gap: 3mm; margin-top: 1mm; }
+    .working { min-height: 23mm; padding: 1mm; border: 1px solid #8a8a8a; font-size: 9pt; }
+    .line { height: 6mm; border-bottom: 1px solid #969696; font-size: 9pt; }
+    .evidence { margin-top: 1.2mm; }
+    .id-label { font-size: 8.5pt; line-height: 1.2; }
+    .id-space { width: 100%; min-height: 10mm; white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
+    .id-space div { height: 5mm; border-bottom: 1px solid #969696; }
+    .values { min-height: 6mm; padding-top: 0.8mm; font-size: 9pt; }
+    .reasoning { display: grid; grid-template-columns: 118mm 1fr; gap: 3mm; margin-top: 1mm; }
+    .graph { display: block; width: 100%; height: 26mm; }
+    .transfer-table tbody tr { height: 9mm; }
+    .extension { margin-top: 1mm; font-size: 9pt; }
+    footer { border-top: 1px solid #777; padding-top: 1mm; display: flex; justify-content: space-between; gap: 3mm; font-size: 8pt; }
+    @media print {
+      html, body { margin: 0; padding: 0; background: white; }
+      .screen-note { display: none; }
+      .sheet { margin: 0; background: white; break-after: page; page-break-after: always; }
+      .sheet:last-of-type { break-after: auto; page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <p class="screen-note">A/B各10分钟，共20分钟。打印建议：A4、100%比例、关闭浏览器页眉页脚。原ID可写满两行后换行续写，首稿不擦；领取与填满均不认证理解。实际书写空间、用时与打印尚未验证。</p>
+  <section class="sheet" id="A" aria-labelledby="a-title">
+    <header>
+      <h1 id="a-title">第59课 A · 频率更高，就传得更快？</h1>
+      <p class="identity">10分钟：基础3 / 标准4 / 解释拓展3　姓名________ 班级________ 日期________</p>
+    </header>
+    <aside class="model" aria-label="A给定模型与基础工具">
+      <p>给定理想真空平面行波，沿 +x；c = 3.0 × 10⁸ m/s = 0.30 m/ns。固定幅值 E₀ = 1 V/m、接收位置 L = 6 m；A只改 f ∈ {50, 100, 150, 200, 400} MHz，各配置独立。</p>
+      <p>跟踪既存波列中 t = 0、x = 0 的同一正波峰标记，x<sub>mark</sub> = ct；不是粒子或突然开机的第一前沿。波形纵坐标是场值，不是粒子位移。</p>
+      <p>基础工具：λ = c/f；1 MHz = 10⁶ Hz，1 ns = 10⁻⁹ s。主记录 t = 10 ns。不要求三角函数、E²、麦克斯韦或光子公式先修。</p>
+    </aside>
+    <section class="task" aria-labelledby="a-basic">
+      <h2 id="a-basic">1 · 基础 / 3分钟：换算单位，再求波长</h2>
+      <p>把频率换成 Hz，用 λ = c/f 求波长。在右框至少写一条带单位代入式；比较不同频率时的波长与标记速度。</p>
+      <div class="basic-work">
+        <table aria-label="A频率波长留空"><thead><tr><th>f / MHz</th><th>f / Hz</th><th>λ / m</th></tr></thead><tbody><tr><td>50</td><td></td><td></td></tr><tr><td>100</td><td></td><td></td></tr><tr><td>200</td><td></td><td></td></tr></tbody></table>
+        <div class="working">带单位方程 / 比较理由：</div>
+      </div>
+      <div class="line">f 改变时：λ________；同一波峰标记速度________；适用条件________________</div>
+    </section>
+    <section class="task" aria-labelledby="a-standard">
+      <h2 id="a-standard">2 · 标准 / 4分钟：用两个不同条件原ID重构</h2>
+      <p>选自己的两条不同 f 原记录，完整原ID允许分两行写，勿用槽号替代。照抄首稿和程序值，再写重构方程。相同条件的重复记录能否单独构成“改变 f”的因果证据？</p>
+      <div class="evidence">
+        <div class="id-label">原ID①（完整，多行可换行；首稿版本如有也保留）</div>
+        <div class="id-space" aria-label="A第一条原ID两行空间"><div></div><div></div></div>
+        <div class="values">f = ______ MHz；首稿 λ/速度（原文）________________；程序 λ/速度________________</div>
+      </div>
+      <div class="evidence">
+        <div class="id-label">原ID②（须为不同 f；完整，多行可换行）</div>
+        <div class="id-space" aria-label="A第二条原ID两行空间"><div></div><div></div></div>
+        <div class="values">f = ______ MHz；首稿 λ/速度（原文）________________；程序 λ/速度________________</div>
+      </div>
+      <div class="reasoning">
+        <div>
+          <div class="line">固定量 / 唯一变量：________________________________</div>
+          <div class="line">重构方程与单位：__________________________________</div>
+          <div class="line">首稿 → 修订 / 两条证据如何支持：____________________</div>
+          <div class="line">重复条件的证据限度 / 适用条件：______________________</div>
+        </div>
+        <svg class="graph" viewBox="0 0 210 104" role="img" aria-label="同一波峰标记位置对时间的空白坐标轴，学生标分度并画图">
+          <path d="M25 8V84H199M195 81L199 84L195 87M22 12L25 8L28 12M60 81V87M95 81V87M130 81V87M165 81V87M22 60H28M22 36H28" fill="none" stroke="#555"/>
+          <text x="30" y="13" font-size="10">x_mark / m</text><text x="154" y="100" font-size="10">t / ns</text><text x="12" y="96" font-size="10">0</text>
+          <text x="38" y="53" font-size="10">等距分度 / 同一标记</text>
+        </svg>
+      </div>
+    </section>
+    <section class="task" aria-labelledby="a-transfer">
+      <h2 id="a-transfer">3 · 共同迁移与解释拓展 / 3分钟：先猜，再核对，另写反思</h2>
+      <p>仅把幅值 E₀ 从 1 改为 2 V/m，保持 f = 100 MHz、L = 6 m、真空不变。人人尝试 λ 与标记速度的数值首猜，可错；教师确认已写后再核算，反思另写。</p>
+      <table class="transfer-table" aria-label="A迁移首猜核算留空"><thead><tr><th>首猜 λ / m、速度 / (m/s)；理由</th><th>另写核算式与结果</th></tr></thead><tbody><tr><td></td><td></td></tr></tbody></table>
+      <div class="line">我的修订 / 什么改变、什么不变：________________________________________</div>
+      <p class="extension">解释拓展（给定工具，不作基础门槛）：峰值相对场能密度 = [E₀/(1 V/m)]²。幅值加倍时条长如何变？它能否作为绝对能量、剂量或安全阈值？</p>
+      <div class="line">依据 / 仍疑惑：______________________________________________________</div>
+    </section>
+    <footer><span>给定模型，非独立实测。原ID、错误首稿和修订都保留；图式、条件与理由待教师批阅。</span><span>第 1 / 2 页 · A</span></footer>
+  </section>
+  <section class="sheet" id="B" aria-labelledby="b-title">
+    <header>
+      <h1 id="b-title">第59课 B · 距离更近，传播速度更小？</h1>
+      <p class="identity">10分钟：基础3 / 标准4 / 解释拓展3　姓名________ 班级________ 日期________</p>
+    </header>
+    <aside class="model" aria-label="B给定模型与基础工具">
+      <p>同一给定真空行波，c = 3.0 × 10⁸ m/s = 0.30 m/ns；固定 f = 100 MHz、E₀ = 1 V/m。B只改接收位置 L ∈ {0, 3, 6, 9, 12} m，各配置独立，不串成接收器运动。</p>
+      <p>Δt = L/c 是所标同一波峰走过这段真空路径的单程时间，不是突然开机第一前沿、粒子飞行或真实通信总延迟。探针固定 x = 1.5 m，不随接收器移动。</p>
+      <p>基础工具：Δt = L/c，λ = c/f；1 ns = 10⁻⁹ s，1 MHz = 10⁶ Hz。五个几何采样时点为0、10、20、30、40 ns；波形纵坐标仍为场值。</p>
+    </aside>
+    <section class="task" aria-labelledby="b-basic">
+      <h2 id="b-basic">1 · 基础 / 3分钟：路径与时间，写清单位</h2>
+      <p>用 Δt = L/c 求时间并换算 s 与 ns，至少写一条带单位方程。L = 0 时，时间是否是合法数值？普通商 L/Δt 能否用来求速度？</p>
+      <div class="basic-work">
+        <table aria-label="B路径时间留空"><thead><tr><th>L / m</th><th>Δt / s</th><th>Δt / ns</th></tr></thead><tbody><tr><td>0</td><td></td><td></td></tr><tr><td>6</td><td></td><td></td></tr><tr><td>12</td><td></td><td></td></tr></tbody></table>
+        <div class="working">带单位方程 / L = 0 的普通商与给定 c：</div>
+      </div>
+      <div class="line">“时间为零”能否推出“c 为零”？依据 / 适用条件：__________________________</div>
+    </section>
+    <section class="task" aria-labelledby="b-standard">
+      <h2 id="b-standard">2 · 标准 / 4分钟：不同距离原ID，保留首稿再重构</h2>
+      <p>选自己的两条不同 L 原记录（尽量含 L = 0 与一个正距离），原ID完整分行写。比对首稿、程序值与 Δt = L/c；重复 L = 6 的记录不能代替不同条件对照。</p>
+      <div class="evidence">
+        <div class="id-label">原ID①（完整，多行可换行；首稿版本如有也保留）</div>
+        <div class="id-space" aria-label="B第一条原ID两行空间"><div></div><div></div></div>
+        <div class="values">L = ______ m；首稿 Δt（原文/单位）________________；程序 Δt = ______ ns</div>
+      </div>
+      <div class="evidence">
+        <div class="id-label">原ID②（须为不同 L；完整，多行可换行）</div>
+        <div class="id-space" aria-label="B第二条原ID两行空间"><div></div><div></div></div>
+        <div class="values">L = ______ m；首稿 Δt（原文/单位）________________；程序 Δt = ______ ns</div>
+      </div>
+      <div class="reasoning">
+        <div>
+          <div class="line">固定量 / 唯一变量：________________________________</div>
+          <div class="line">重构方程 / 正距离速度商与单位：______________________</div>
+          <div class="line">L = 0 的商 / 与给定 c 的区别：________________________</div>
+          <div class="line">首稿 → 修订 / 引用证据与适用条件：__________________</div>
+        </div>
+        <svg class="graph" viewBox="0 0 210 104" role="img" aria-label="独立配置的传播时间对距离空白坐标轴，学生标分度并描点">
+          <path d="M25 8V84H199M195 81L199 84L195 87M22 12L25 8L28 12M60 81V87M95 81V87M130 81V87M165 81V87M22 60H28M22 36H28" fill="none" stroke="#555"/>
+          <text x="30" y="13" font-size="10">Δt / ns</text><text x="163" y="100" font-size="10">L / m</text><text x="12" y="96" font-size="10">0</text>
+          <text x="38" y="53" font-size="10">等距分度 / 条件点</text>
+        </svg>
+      </div>
+    </section>
+    <section class="task" aria-labelledby="b-transfer">
+      <h2 id="b-transfer">3 · 共同迁移与解释拓展 / 3分钟：先猜，再核对，另写反思</h2>
+      <p>仅把 f 从 100 改为 200 MHz，保持 L = 6 m、E₀ = 1 V/m、真空不变。人人尝试 Δt 与 λ 的数值首猜，可错；确认已写后再核算，反思另写。</p>
+      <table class="transfer-table" aria-label="B迁移首猜核算留空"><thead><tr><th>首猜 Δt / ns、λ / m；理由</th><th>另写核算式与结果</th></tr></thead><tbody><tr><td></td><td></td></tr></tbody></table>
+      <div class="line">我的修订 / 什么改变、什么不变：________________________________________</div>
+      <p class="extension">解释拓展：固定探针 x = 1.5 m，给定 f = 50 或150 MHz 时，五时点场值恰全零。能否据此说整波无能量、频率为0？为什么不能仅用这些稀疏点估频率或平均能量？</p>
+      <div class="line">采样证据的限度 / 仍疑惑：____________________________________________</div>
+    </section>
+    <footer><span>计秒、首分、提交与领取不认证理解。实际手写空间、20分钟用时、批阅和实体打印未验证。</span><span>第 2 / 2 页 · B</span></footer>
+  </section>
+</body>
+</html>

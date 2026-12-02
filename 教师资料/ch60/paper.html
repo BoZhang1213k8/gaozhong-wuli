@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第60课 能量量子化｜A/B双页纸笔</title>
+<style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1f2427; background: #e9e6dd; font: 10pt/1.38 "PingFang SC","Microsoft YaHei",sans-serif; }
+.sheet { width: 186mm; min-height: 270mm; margin: 8mm auto; padding: 0; background: #fbfaf5; display: flex; flex-direction: column; box-shadow: 0 1mm 4mm #7774; }
+header { border-bottom: .5mm solid #1f2427; padding: 2mm 0; }
+.eyebrow { font-size: 8.5pt; letter-spacing: .1em; }
+h1 { font-size: 16pt; line-height: 1.25; margin: 1mm 0; }
+.meta { display: flex; justify-content: space-between; font-size: 9pt; }
+.tools { padding: 2mm; margin-top: 2mm; border: .25mm solid #7d858a; font-size: 9pt; }
+.math { font-family: "STIX Two Text","Times New Roman","PingFang SC",serif; }
+h2 { font-size: 10.5pt; margin: 2.5mm 0 1mm; padding-left: 2mm; border-left: 1mm solid #2f6fd0; }
+p { margin: 1mm 0; }
+.small { font-size: 8.5pt; }
+.line { min-height: 5.5mm; border-bottom: .2mm solid #9ba0a3; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.record { padding: 2mm; border: .25mm solid #7d858a; break-inside: avoid; }
+.record h3 { margin: 0 0 1mm; font-size: 10pt; }
+.id-space { overflow-wrap: anywhere; word-break: break-all; white-space: normal; }
+.id-space .line { min-height: 5mm; }
+.equations .line { min-height: 6mm; }
+.plot-row { margin-top: 2mm; }
+.plot-box, .reason-box { border: .25mm solid #7d858a; padding: 1.5mm; min-height: 37mm; }
+.plot-box svg { display: block; width: 100%; height: 26mm; }
+.migration { border: .3mm solid #1f2427; padding: 2mm; margin-top: 2mm; break-inside: avoid; }
+.migration h2 { margin-top: 0; border-left-color: #c8402f; }
+footer { display: flex; justify-content: space-between; gap: 3mm; margin-top: auto; padding-top: 2mm; border-top: .25mm solid #7d858a; font-size: 8pt; }
+@media print {
+  body { background: #fff; color: #000; }
+  .sheet { width: 186mm; min-height: 270mm; margin: 0; background: #fff; box-shadow: none; break-after: page; page-break-after: always; }
+  .sheet:last-of-type { break-after: auto; page-break-after: auto; }
+  header, .tools, .record, .plot-box, .reason-box, .migration, footer { break-inside: avoid; }
+  h2 { border-left-color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="sheet" id="paper-a" aria-labelledby="title-a">
+  <header>
+    <div class="eyebrow">看见物理 · 必修第三册 · 13.5 · 第60课</div>
+    <h1 id="title-a">A｜改频率：一份与一窗</h1>
+    <div class="meta"><span>姓名／自用代号：____________　日期：________</span><span>建议10分钟 · 3 / 4 / 3</span></div>
+  </header>
+  <div class="tools">
+    <strong>给定模型／工具</strong>：同频单色光、同一计数截面；主核只改频率ν，固定N=4、Δt=1 s。频率六槽：200 / 300 / 400 / 500 / 600 / 500 THz。每槽是独立配置，不是先后运动。
+    <div class="math">h≈6.63×10<sup>−34</sup> J·s（课程近似）；1 THz=10<sup>12</sup> Hz；ε=hν，E=Nε，P=E/Δt。</div>
+    <div>ε：单个条件光子能量；E：本窗总能量；P：本窗平均功率。可用分数或科学计数法；保留代入与单位。</div>
+  </div>
+  <section data-level="basic" data-minutes="3">
+    <h2>A1 基础｜3分钟</h2>
+    <p>① 回抄操作前首猜，不擦去：ν增大时，ε____，总E____，平均P____；我固定了什么？</p>
+    <div class="line"></div>
+    <p>② 500 THz=____________ Hz；由h=ε/ν，h单位为____________；P的单位为____________。</p>
+    <p>③ 用给定工具写一行500 THz时的ε代入式（不只抄屏幕读数）：</p>
+    <div class="line"></div>
+  </section>
+  <section data-level="standard" data-minutes="4">
+    <h2>A2 标准｜4分钟 · 必须用两条不同条件</h2>
+    <p class="small">取200与500 THz两条记录；完整原ID各分三行抄，不用省略号，不拿参考编号冒现场ID。每条重构ε、E、P。</p>
+    <div class="two">
+      <article class="record" data-condition="A-200">
+        <h3>条件① ν=200 THz</h3><div class="small">完整原ID／版本（允许换行）：</div>
+        <div class="id-space"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+        <p class="small">ν=________ Hz；N=____；Δt=____ s</p>
+        <div class="small">方程→代入→ε / E（J）、P（W）：</div>
+        <div class="equations"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      </article>
+      <article class="record" data-condition="A-500">
+        <h3>条件② ν=500 THz</h3><div class="small">完整原ID／版本（允许换行）：</div>
+        <div class="id-space"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+        <p class="small">ν=________ Hz；N=____；Δt=____ s</p>
+        <div class="small">方程→代入→ε / E（J）、P（W）：</div>
+        <div class="equations"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      </article>
+    </div>
+    <div class="two plot-row">
+      <div class="plot-box">
+        <div class="small">规范作图：自定均匀分度，标两条件点。</div>
+        <svg viewBox="0 0 300 100" role="img" aria-label="留空的频率与单光子能量坐标轴，无数据点">
+          <path d="M30 7V80H275 M26 14L30 7L34 14 M268 76L275 80L268 84" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="2" y="12" font-size="11">ε / J</text><text x="247" y="97" font-size="11">ν / Hz</text>
+        </svg>
+      </div>
+      <div class="reason-box">
+        <div class="small">首稿→修订：据两条异条件记录修正哪一句？保留原错，不擦首猜。重复的零基3/5槽能证明什么，不能证明什么？</div>
+        <div class="line"></div><div class="line"></div><div class="line"></div>
+      </div>
+    </div>
+  </section>
+  <section class="migration" data-level="extension" data-minutes="3" id="migration-a">
+    <h2>A3 解释拓展｜3分钟 · 人人必做双数值迁移</h2>
+    <p>另题只改N：以ν=500 THz、N=4、Δt=1 s为锚，改为N=8；ν与Δt不变。先猜ε′____、总E′____，再独立计算：</p>
+    <div class="line math">ε′=</div><div class="line math">E′=</div>
+    <p class="small">给定光子计数的“整数份”能否代表任意物体的等距能级？写一个必须保留的适用条件或不能外推的结论。</p>
+    <div class="line"></div>
+    <div class="small">迁移原ID／首稿→修订来源（没有现场记录就注明，不编造）：</div>
+    <div class="id-space"><div class="line"></div><div class="line"></div></div>
+  </section>
+  <footer><span>模型给定，非实测；无时间回放。完成／领取不认证理解；本纸不评分。</span><span>第1页 / 共2页 · A</span></footer>
+</section>
+<section class="sheet" id="paper-b" aria-labelledby="title-b">
+  <header>
+    <div class="eyebrow">看见物理 · 必修第三册 · 13.5 · 第60课</div>
+    <h1 id="title-b">B｜改计数：空窗意味着什么</h1>
+    <div class="meta"><span>姓名／自用代号：____________　日期：________</span><span>建议10分钟 · 3 / 4 / 3</span></div>
+  </header>
+  <div class="tools">
+    <strong>给定模型／工具</strong>：同频单色光、同一计数截面；主核只改整数N，固定ν=500 THz、Δt=1 s。计数六槽：0 / 1 / 2 / 4 / 8 / 4。计数图不表示光子轨迹或到达时刻。
+    <div class="math">h≈6.63×10<sup>−34</sup> J·s（课程近似）；1 THz=10<sup>12</sup> Hz；ε=hν，E=Nε，P=E/Δt。</div>
+    <div>区分条件单光子ε、本窗总E与实际本窗商E/N；商未定义时用文字说明，不能强填一个数。</div>
+  </div>
+  <section data-level="basic" data-minutes="3">
+    <h2>B1 基础｜3分钟</h2>
+    <p>① 回抄首猜：N增大、频率固定时，ε____，总E____；500 THz=____________ Hz。</p>
+    <p>② N=0时：本窗E=________ J、平均P=________ W；若有一个同频光子，它的条件ε________。</p>
+    <p>③ 空窗实际E/N怎样记？为什么不能用它判断hν为零？（写定义域／原因）</p>
+    <div class="line"></div><div class="line"></div>
+  </section>
+  <section data-level="standard" data-minutes="4">
+    <h2>B2 标准｜4分钟 · 必须用两条不同条件</h2>
+    <p class="small">取N=2与N=4两条记录；完整原ID各分三行抄，不省略；写齐固定量，重构ε、E、P。不要用同条件重复代替比较。</p>
+    <div class="two">
+      <article class="record" data-condition="B-2">
+        <h3>条件① N=2</h3><div class="small">完整原ID／版本（允许换行）：</div>
+        <div class="id-space"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+        <p class="small">ν=________ Hz；N=____；Δt=____ s</p>
+        <div class="small">方程→代入→ε / E（J）、P（W）：</div>
+        <div class="equations"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      </article>
+      <article class="record" data-condition="B-4">
+        <h3>条件② N=4</h3><div class="small">完整原ID／版本（允许换行）：</div>
+        <div class="id-space"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+        <p class="small">ν=________ Hz；N=____；Δt=____ s</p>
+        <div class="small">方程→代入→ε / E（J）、P（W）：</div>
+        <div class="equations"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+      </article>
+    </div>
+    <div class="two plot-row">
+      <div class="plot-box">
+        <div class="small">规范作图：均匀分度，只标给定计数条件点。</div>
+        <svg viewBox="0 0 300 100" role="img" aria-label="留空的光子计数与窗口总能量坐标轴，无数据点">
+          <path d="M30 7V80H275 M26 14L30 7L34 14 M268 76L275 80L268 84" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <text x="2" y="12" font-size="11">E / J</text><text x="247" y="97" font-size="11">N / 个</text>
+        </svg>
+      </div>
+      <div class="reason-box">
+        <div class="small">首稿→修订：对“光更多，每个就更有能量”作有条件的判断并引两条记录；零基3/5重复槽是否增加一个新条件？</div>
+        <div class="line"></div><div class="line"></div><div class="line"></div>
+      </div>
+    </div>
+  </section>
+  <section class="migration" data-level="extension" data-minutes="3" id="migration-b">
+    <h2>B3 解释拓展｜3分钟 · 人人必做双数值迁移</h2>
+    <p>另题只改ν：以ν=500 THz、N=4、Δt=1 s为锚，改为1000 THz；N与Δt不变。先猜ε′____、总E′____，再独立计算：</p>
+    <div class="line math">ε′=</div><div class="line math">E′=</div>
+    <p class="small">“相同N必有相同总能”是否成立？写清条件；本计数模型能否据此给出光电流或真实黑体分布？</p>
+    <div class="line"></div>
+    <div class="small">迁移原ID／首稿→修订来源（没有现场记录就注明，不编造）：</div>
+    <div class="id-space"><div class="line"></div><div class="line"></div></div>
+  </section>
+  <footer><span>每窗1 s不是时间采样；图是条件比较，不是运动图。首稿与修订均保留。</span><span>第2页 / 共2页 · B</span></footer>
+</section>
+</main>
+</body>
+</html>

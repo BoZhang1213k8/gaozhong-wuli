@@ -1,0 +1,330 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>实验：验证机械能守恒定律</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css"><link rel="stylesheet" href="../lib/explore.css"><link rel="stylesheet" href="../lib/inquiry.css"><style>.inquiry-card .ex-readout{font-size:17px}.inquiry-card [data-role="event-buttons"] button{font-size:15px}.inquiry-card .iq-table{font-size:14px}.inquiry-card .iq-options{font-size:18px}</style></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script><script src="../lib/explore.js"></script><script src="../lib/ch37-lab.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER={number:37,label:'第 8.5 节',title:'实验：验证机械能守恒定律',minutes:20,language:'zh',next:'../ch38/',guardStep:i=>C37LAB.guardStep(i)};
+const LESSON23 = {
+  "number": 37,
+  "section": "8.5",
+  "title": "实验：验证机械能守恒定律",
+  "subtitle": "纸带只记录位置，怎样算出某一点的速度再核对机械能？",
+  "unit": "必修二 · 第八章 机械能守恒定律",
+  "icon": "curve",
+  "workedExample": [
+    "纸带相邻间隔 0.02 s；B 前后两点的位置是 7.6 cm、12.4 cm。估计 B 点速率。",
+    "跨两格：Δs = 4.8 cm = 0.048 m，Δt = 0.040 s。",
+    "v_B ≈ 0.048 ÷ 0.040 = 1.2 m/s；对匀加速的对称取点，这个关系成立。",
+    "再求另一点的 v。比较 ½m(v_B² − v_A²) 与 mg(h_A − h_B)。"
+  ],
+  "methodNarration": "[[s1]]相邻点的时间间隔为零点零二秒。中间点叫 B，前一点位置七点六厘米，后一点是十二点四厘米。先估计 B 点的速率。[[s2]]从 B 的前一个点量到后一个点，跨了两格。距离四点八厘米，换成零点零四八米。所用时间是零点零四秒。[[s3]]用这段的平均速度估计 B 点瞬时速度，得到每秒一点二米。匀加速时，前后时间相等，这个平均值等于中间时刻的瞬时值。[[s4]]再用同样方法得到 A 点的速度。用末动能减初动能，与重力势能的减少量比较，记录差值。除非另有释放证据，别把 A 点速度直接写成零。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "实验：验证机械能守恒定律",
+      "narration": "[[title]]纸带上的墨点是位置记录。想知道中间某一点有多快，能不能拿从释放到这一点的平均速度来代替？先从这个点的左右各取一个相邻点，再比较两个选定位置的动能差和势能差。",
+      "visual": {
+        "type": "ch37-custom",
+        "scene": "intro",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      }
+    },
+    {
+      "id": "principle",
+      "kind": "lesson",
+      "title": "任意两点：比较初末动能差",
+      "narration": "[[go]]研究重物加地球系统的机械能，在地面惯性系中选定同一个高度零面。任取纸带上两个合适点，要比较重力势能的减少和初末动能的差。[[combine]]只有参考点确实静止，才能省去初动能。质量可以约去，但不能因为释放时静止，就把后来的参考点也当成静止。",
+      "visual": {
+        "type": "ch37-custom",
+        "scene": "principle",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      }
+    },
+    {
+      "id": "speed",
+      "kind": "lesson",
+      "title": "由纸带求瞬时速度",
+      "narration": "[[go]]先保留二十一个原始位置，再用目标点前后相邻两点的位置差，除以两个分析周期，求中间点的速度估计。后一个点采集完成，才有这个估计。[[force]]首末点缺少对称邻点，速度估计留空。理想匀加速记录的对称差分恰好等于瞬时速度；真实长度误差会被过短的时间间隔放大，不能笼统说越短越准。",
+      "visual": {
+        "type": "ch37-custom",
+        "scene": "speed",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。纸带相邻计数点时间间隔 0.02 s，目标点前后两点间距离 0.08 m，目标点速度约多少？",
+      "visual": {
+        "type": "ch37-neutral-question",
+        "scene": "q1",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      },
+      "question": {
+        "id": "c-speed",
+        "type": "blanks",
+        "prompt": "相邻计数点时间间隔 T=0.02 s，目标点前后相邻两点间距为 0.08 m。求目标点瞬时速度的近似值。",
+        "rows": [
+          {
+            "parts": [
+              "v ≈ ",
+              {
+                "box": "2"
+              },
+              " m/s"
+            ],
+            "why": "前后两点的总时间为 2T=0.04 s，v≈0.08/0.04=2 m/s。",
+            "hint": "总时间不是 T，而是 2T。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare",
+      "kind": "lesson",
+      "title": "原始记录、估计与残差",
+      "narration": "[[go]]对参考点和目标点都从原始位置求速度。比较每千克的重力势能减少和动能变化，单位都是焦耳每千克。[[combine]]漏掉初动能会留下截距；用错分析周期会改变速度估计，并以平方关系放大能量估计。拟合不能强制斜率等于一，也不能根据守恒反改原始位置或计时周期。",
+      "visual": {
+        "type": "ch37-custom",
+        "scene": "compare",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。验证机械能守恒时，为什么可以不测量重物质量？",
+      "visual": {
+        "type": "ch37-neutral-question",
+        "scene": "q2",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      },
+      "question": {
+        "id": "c-mass",
+        "type": "choice",
+        "prompt": "验证机械能守恒实验中，可以不测重物质量，主要原因是？",
+        "options": [
+          "质量太小测不到",
+          "mgh=½mv² 中质量可以约去",
+          "重力加速度与质量无关",
+          "纸带不能反映质量"
+        ],
+        "right": 1,
+        "why": "若只有重力做功，mgh=½mv²，等式两边都有质量 m，可以约去，所以只需比较 gh 与 v²/2。",
+        "wrong": [
+          "实验并不要求质量小。",
+          "质量约去是直接原因。",
+          "g 与质量无关不是本题的直接理由。"
+        ]
+      }
+    },
+    {
+      "id": "error",
+      "kind": "lesson",
+      "title": "误差来源",
+      "narration": "[[go]]本模拟只改变起始记录延迟和分析周期，位置记录确定且理想，没有模拟阻力或随机读数噪声。真实纸带可能受摩擦、计时器阻力和长度读数误差影响。[[force]]这只是边界说明，气垫和光电门也是拓展，不是本课已模拟装置。周期要由独立仪器设定核查。异常残差不自动等于阻力，更不自动说明守恒失效。",
+      "visual": {
+        "type": "ch37-custom",
+        "scene": "error",
+        "model": "ideal-free-fall-raw-tape",
+        "note": "本课舞台；估计来自21原始位置；不使用通用energy动画"
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，参考点不等于释放点，要保留初动能。[[w2]]第二，速度估计来自前后原始位置，端点缺邻点就留空。[[w3]]第三，分析周期用错会使能量估计按平方改变，原始纸带不变。[[w4]]第四，记录确定性仿真与真实测量有别，用证据修正解释，不能用结论凑数据。",
+    "points": [
+      "① 参考点不等于释放点，保留初动能",
+      "② 由原始位置差分求速度，端点留空",
+      "③ 分析周期影响估计，不改真实纸带",
+      "④ 保留残差与原判断，独立核查计时"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "重物自由下落 0.5 m，g 取 10 m/s²。若初速度为零且忽略阻力，求速度平方 v²。",
+      "rows": [
+        {
+          "parts": [
+            "v² = ",
+            {
+              "box": "10"
+            },
+            " m²/s²"
+          ],
+          "why": "由 gh=v²/2，v²=2gh=2×10×0.5=10 m²/s²。",
+          "hint": "从 gh=v²/2 变形。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "纸带相邻计数点间隔 T=0.02 s，目标点前后两点间距 0.12 m。求目标点速度。",
+      "rows": [
+        {
+          "parts": [
+            "v = ",
+            {
+              "box": "3"
+            },
+            " m/s"
+          ],
+          "why": "v≈0.12/(2×0.02)=0.12/0.04=3 m/s。",
+          "hint": "前后两点总时间是 2T。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "验证机械能守恒时，为什么通常不测重物质量？",
+      "options": [
+        "质量在方程两边约去",
+        "质量对下落没有影响",
+        "实验只研究速度",
+        "重力加速度会随质量变化"
+      ],
+      "right": 0,
+      "why": "mgh=½mv² 两边都有质量 m，可约去，实验只需比较 gh 与 v²/2。",
+      "wrong": [
+        "质量影响势能和动能，但在守恒式中约去。",
+        "实验还研究高度和速度。",
+        "g 与物体质量无关。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "某点下落高度 0.4 m，测得速度平方为 7.6 m²/s²，g 取 10 m/s²。求 gh 与 v²/2 的差值。",
+      "rows": [
+        {
+          "parts": [
+            {
+              "box": "0.2"
+            },
+            " m²/s²"
+          ],
+          "why": "gh=10×0.4=4 m²/s²，v²/2=3.8 m²/s²，差值约 0.2 m²/s²。",
+          "hint": "分别求 gh 和 v²/2 后作差。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "若实验中阻力不可忽略，通常会出现什么结果？",
+      "options": [
+        "重力势能减少量明显小于动能增加量",
+        "重力势能减少量略大于动能增加量",
+        "两者完全相等且没有误差",
+        "动能增加量大于重力势能减少量很多"
+      ],
+      "right": 1,
+      "why": "阻力消耗一部分机械能，所以重力势能的减少量通常略大于动能的增加量。",
+      "wrong": [
+        "阻力不会凭空增加机械能。",
+        "实际总有测量和阻力误差。",
+        "能量不能凭空增加。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原有练习。先辨认从静止开始的条件，再由纸带原始位置求速度。任意两点的探究要比较初末动能差，注意题目给出的条件和单位。",
+  "finishNarration": "本节完成。保留最初判断和原始二十一个位置，用初末动能差、残差和独立计时依据重构解释。离屏用下载的纸带完成计算、作图和订正，两段各十分钟。仿真通过和迁移数值通过，都不能代替纸笔推理或真实课堂检验。",
+  "book_pages": [
+    95,
+    98
+  ],
+  "interaction_contract": {
+    "modes": {
+      "origin": {
+        "control": "release-to-first-record delay / ms",
+        "range": [
+          0,
+          200,
+          25
+        ],
+        "required": [
+          0,
+          50,
+          100,
+          150,
+          200
+        ]
+      },
+      "clock": {
+        "control": "assumed analysis period / ms",
+        "range": [
+          10,
+          40,
+          2.5
+        ],
+        "required": [
+          10,
+          15,
+          20,
+          25,
+          40
+        ]
+      }
+    },
+    "physical_window_s": 0.4,
+    "true_period_s": 0.02,
+    "raw_points": 21,
+    "continuous_states": 81,
+    "speed_estimation": "symmetric raw-position difference; endpoints null; available at next point",
+    "screen_minutes": [
+      15,
+      20
+    ],
+    "paper_minutes": [
+      10,
+      10
+    ],
+    "teacher_prediction_seconds_min": 30,
+    "transfer_answers": {
+      "A": [
+        0.7,
+        0.108
+      ],
+      "B": [
+        4,
+        1.04
+      ]
+    },
+    "static_only": [
+      "resistance",
+      "length noise",
+      "air track",
+      "photogate"
+    ],
+    "D1": "端点估计不可用、初速误设、分析周期误设为实验失效候选；两独立临界判分由验收组决定，可能扣分。"
+  }
+};
+const BEATS=[
+ ['intro','先保留原始位置',C37LAB.intro],
+ ['originlab','探究A：只改记录延迟',()=>C37LAB.originLab.stage(),{dur:1,ask:done=>C37LAB.originLab.ask(done)}],
+ ['clocklab','探究B：只改分析周期',()=>C37LAB.clockLab.stage(),{dur:1,ask:done=>C37LAB.clockLab.ask(done)}],
+ ['principle','任意两点的初末动能差',C37LAB.principle],
+ ['speed','原始位置差分与可得性',C37LAB.speed],
+ ['q1','快速检查',()=>C37LAB.questionStage('q1'),{ask:done=>V23.askBeat(LESSON23,3,done)}],
+ ['compare','原始记录、估计与残差',C37LAB.compare],
+ ['q2','快速检查',()=>C37LAB.questionStage('q2'),{ask:done=>V23.askBeat(LESSON23,5,done)}],
+ ['error','模型边界与独立核查',C37LAB.error],
+ ['methodcard','例题精讲',C37LAB.method],
+ ['review','本课速查',(m,D)=>C37LAB.staticRows('本课速查',LESSON23.wrap.points,m,['r1','r2','r3','r4'])],
+ ['wrap','四点带走',(m,D)=>C37LAB.staticRows('四点带走',LESSON23.wrap.points,m,['w1','w2','w3','w4'])],
+ ['final1','原有五道练习',()=>panel(0),{ask:done=>V23.askPractice(LESSON23,done)}],
+ ['finish','离屏纸笔与学习记录',()=>panel(0),{ask:finishCard}]
+].map(([id,title,run,extra])=>({id,title,run,...extra}));
+boot();
+</script></body></html>

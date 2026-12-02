@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>速度</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="../lib/wuli.js"></script>
+<script src="../lib/explore.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 3, label: '第 1.3 节', title: '位置变化快慢的描述——速度', next: '../ch04/', minutes: 5, language: 'zh' };
+
+function person(p, x, y, color = INK, s = 1) {
+  const g = G(p, { x, y, s });
+  mk('circle', { cx: 0, cy: -54, r: 10, fill: '#fff', stroke: color, 'stroke-width': 3 }, g);
+  line(g, 'M0 -44V-16', 3.5, color);
+  line(g, 'M-11 -34L11 -34', 3, color);
+  line(g, 'M0 -16L-12 0M0 -16L12 0', 3.5, color);
+  return g;
+}
+/* 一条 100 m 跑道（横向），带起终点与标注 */
+function lane(p, y, x1, x2, name, time, t0, color = INK) {
+  const g = G(p, { o: 0 });
+  line(g, `M${x1} ${y}H${x2}`, 3, COL.dim);
+  line(g, `M${x1} ${y - 40}V${y + 12}`, 3.5, COL.faint);
+  line(g, `M${x2} ${y - 40}V${y + 12}`, 3.5, INK);
+  txt(g, name, x1 + 6, y - 56, undefined, { size: 24, fill: color });
+  txt(g, time, x2 + 16, y - 6, undefined, { size: 26, fill: color, font: MATH });
+  tw(g, { o: 1 }, t0, .6, out);
+  return g;
+}
+
+
+/* ch03 pilot: a fixed accelerating motion; the clock selects the point where average and instantaneous speed are read. */
+let c03Explore=null;
+function c03State(t){
+  const T=Math.max(.5,Math.min(6,+t||.5)),a=2,x=.5*a*T*T;
+  return {t:T,x,avg:x/T,inst:a*T};
+}
+function c03ExploreStage(){
+  const p=panel(0);
+  txt(p,'平均速度与瞬时速度：同一条曲线上看',140,110,undefined,{size:37,weight:650});
+  txt(p,'固定 a = 2 m/s²，从静止出发；只改变观察时刻 t',150,158,undefined,{size:25,fill:COL.dim});
+  const placeholder=txt(p,'先回答右侧预测，x-t 图和切线才会解锁',150,245,undefined,{size:31,fill:COL.dim});
+  const stage=G(p,{o:0});stage.style.visibility='hidden';
+  const X=x=>150+x/36*570;
+  line(stage,'M150 350H720',4,COL.dim);
+  line(stage,'M150 350V275',3,COL.dim);line(stage,'M720 350V275',3,COL.dim);
+  txt(stage,'运动方向 →',610,390,undefined,{size:22,fill:COL.dim});
+  const runner=person(stage,150,350,INK,1.15);
+  const px=t=>150+t/6*570,py=x=>700-x/40*280;
+  frame(stage,{px,py,xmax:6,ymax:40,xs:1,ys:10,xunit:'s',yunit:'m',xlabel:'t',ylabel:'x',size:18});
+  const curve=path(stage,'',{stroke:ORAN,'stroke-width':4,fill:'none'});
+  const chord=path(stage,'',{stroke:RED,'stroke-width':2.5,'stroke-dasharray':'8 7'});
+  const tangent=path(stage,'',{stroke:GRN,'stroke-width':3});
+  const dot=spot(stage,px(4),py(16),8,RED);put(dot,{o:1,s:1});
+  function curveD(){let d='';for(let i=0;i<=60;i++){const t=i/60*6;d+=(i?'L':'M')+px(t).toFixed(1)+' '+py(t*t).toFixed(1);}curve.setAttribute('d',d);}curveD();
+  stage.querySelectorAll('text').forEach(e=>e.setAttribute('opacity','1'));
+  const tim=txt(stage,'',560,410,undefined,{size:29,fill:BLUE,font:MATH,anchor:'end'});
+  const read=txt(stage,'',150,735,undefined,{size:27,fill:COL.chalk,font:MATH});
+  const state=txt(stage,'',150,785,undefined,{size:23,fill:COL.dim});
+  function update(raw){
+    const s=c03State(raw);
+    put(runner,{x:X(s.x),y:350});put(dot,{x:px(s.t),y:py(s.x)});
+    chord.setAttribute('d',`M${px(0)} ${py(0)}L${px(s.t)} ${py(s.x)}`);
+    const p1=Math.max(0,s.t-.8),p2=Math.min(6,s.t+.8),x1=.5*2*p1*p1,x2=.5*2*p2*p2;
+    tangent.setAttribute('d',`M${px(p1)} ${py(x1)}L${px(p2)} ${py(x2)}`);
+    tim.textContent=`t = ${s.t.toFixed(1)} s`;
+    read.textContent=`x = ${s.x.toFixed(1)} m    v平均 = ${s.avg.toFixed(2)} m/s    v瞬时 = ${s.inst.toFixed(2)} m/s`;
+    state.textContent=s.t<2?'靠近起点：平均速度明显小于瞬时速度':'时刻越靠后：平均速度仍追不上瞬时速度';
+    return s;
+  }
+  c03Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};
+  update(4);P.cleanup.push(()=>{c03Explore=null;});
+}
+
+const BEATS = [
+  ['intro', '速度', (m, D) => {
+    const p = panel(0);
+    const X1 = 300, X2 = 1080;
+    lane(p, 470, X1, X2, '甲', '12 s', .6, RED);
+    lane(p, 700, X1, X2, '乙', '16 s', 1.0, BLUE);
+    const a = person(p, X1, 470, RED, 1.05); show(a, .7);
+    prog(q => put(a, { x: X1 + (X2 - X1) * q, y: 470 }), .7, 2.4, io);
+    const b = person(p, X1, 700, BLUE, 1.05); show(b, 1.1);
+    prog(q => put(b, { x: X1 + (X2 - X1) * .72 * q, y: 700 }), 1.1, 3.4, lin);
+    txt(p, '同样 100 m，谁快？', 300, 890, m('title', 2.2), { size: 26, fill: COL.dim });
+    txt(p, '必修一 · 第一章 · 第 3 节', 150, 150, m('title', -.4), { size: 26, fill: COL.dim });
+    txt(p, '速度', 146, 250, m('title'), { size: 92, weight: 700 });
+    txt(p, '把位置变化的快慢，变成一个可以算的数', 152, 306, m('title', .6), { size: 30, fill: COL.dim });
+  }],
+
+  ['compare', '先比较，再定义', (m, D) => {
+    const p = panel(0); rule(p);
+    const tA = m('compare', .2);
+    // 左：相同时间比位移
+    const g1 = G(p, { o: 0 });
+    txt(g1, '时间相同，比位移', 200, 210, undefined, { size: 26, fill: BLUE, weight: 600 });
+    [[240, '甲', 300, RED], [300, '乙', 180, BLUE]].forEach(([y, s, w, c]) => {
+      line(g1, `M220 ${y + 40}H${220 + 420}`, 2, COL.faint);
+      mk('rect', { x: 220, y: y + 14, width: w, height: 26, rx: 6, fill: c, opacity: .28 }, g1);
+      line(g1, `M220 ${y + 40}H${220 + w}`, 4, c);
+      txt(g1, s, 190, y + 38, undefined, { size: 24, fill: c });
+      txt(g1, `${w / 60} m`, 220 + w + 14, y + 38, undefined, { size: 23, fill: c, font: MATH });
+    });
+    txt(g1, '都跑 3 s：走得远的快', 220, 380, undefined, { size: 23, fill: COL.dim });
+    tw(g1, { o: 1 }, m('sameT', 0), .7, out);
+    // 右：相同位移比时间
+    const g2 = G(p, { o: 0 });
+    txt(g2, '位移相同，比时间', 760, 210, undefined, { size: 26, fill: ORAN, weight: 600 });
+    [[240, '甲', 90, RED], [300, '乙', 150, BLUE]].forEach(([y, s, w, c]) => {
+      mk('rect', { x: 760, y: y + 14, width: w, height: 26, rx: 6, fill: c, opacity: .28 }, g2);
+      line(g2, `M760 ${y + 40}H${760 + w}`, 4, c);
+      txt(g2, s, 730, y + 38, undefined, { size: 24, fill: c });
+      txt(g2, `${w / 30} s`, 760 + w + 14, y + 38, undefined, { size: 23, fill: c, font: MATH });
+    });
+    txt(g2, '都跑 100 m：用时少的快', 760, 380, undefined, { size: 23, fill: COL.dim });
+    tw(g2, { o: 1 }, m('sameX', 0), .7, out);
+    // 下：两者都不同 → 比值
+    const mR = m('ratio', .2);
+    const g3 = G(p, { o: 0 });
+    mk('rect', { x: 200, y: 452, width: 960, height: 224, rx: 18, fill: '#f6f4ec', stroke: '#dad5c6', 'stroke-width': 2 }, g3);
+    txt(g3, '时间和位移都不相同时：用位移除以时间，看单位时间内走了多远', 236, 508, undefined, { size: 24, fill: COL.dim });
+    fml(g3, 'v = Δx / Δt', 236, 596, undefined, { size: 52, fill: RED });
+    txt(g3, '这个比值，就是速度', 780, 592, undefined, { size: 28, fill: GRN, weight: 600 });
+    tw(g3, { o: 1 }, mR, .8, out);
+    // 说明栏
+    txt(p, '两种比较方法', 1284, 176, tA, { size: 25, fill: COL.dim });
+    txt(p, '① 同时间比位移', 1284, 220, tA + .4, { size: 23, fill: BLUE });
+    txt(p, '② 同位移比时间', 1284, 254, tA + 1.2, { size: 23, fill: ORAN });
+    txt(p, '③ 都不相同：求比值', 1284, 320, mR, { size: 23, fill: RED });
+    txt(p, '比值定义法', 1284, 420, mR + .8, { size: 24, fill: GRN, weight: 600 });
+    txt(p, '用两个量的比值定义', 1284, 460, mR + 1.2, { size: 22, fill: COL.dim });
+    txt(p, '一个新量；这里用位移', 1284, 492, mR + 1.5, { size: 22, fill: COL.dim });
+    txt(p, '与时间之比描述运动', 1284, 524, mR + 1.8, { size: 22, fill: COL.dim });
+  }],
+
+  ['def', '速度的定义', (m, D) => {
+    const p = panel(0); rule(p);
+    const X = v => 280 + v * 28;   // 0…30 m
+    const y = 560;
+    axis1D(p, { x0: X(0), y, xEnd: X(30), X, vmax: 30, step: 5, label: 'x', unit: 'm' });
+    const mD = m('def', .2);
+    const c = carShape(p); put(c, { x: X(0), y: y - 34 }); show(c, mD - .3);
+    prog(q => put(c, { x: X(30 * q), y: y - 34 }), mD, 2.4, io);
+    const shaft = path(p, '', { stroke: RED, 'stroke-width': 5 }), head = path(p, '', { fill: RED });
+    prog(q => setArw(shaft, head, X(0), y - 100, X(Math.max(30 * q, .02)), y - 100, 4), mD, 2.4, io);
+    txt(p, 'Δx = 30 m', X(15), y - 124, mD + 1.4, { size: 27, fill: RED, anchor: 'middle', font: MATH });
+    txt(p, 'Δt = 2 s', X(15), y - 160, mD + 1.7, { size: 26, fill: GRN, anchor: 'middle', font: MATH });
+    txt(p, 'v = 30 m ÷ 2 s = 15 m/s', 280, 250, mD + 2.2, { size: 36, fill: RED, font: MATH });
+    txt(p, '这 2 s 内平均每秒前进 15 m', 280, 306, mD + 2.6, { size: 25, fill: COL.dim });
+    // 说明栏
+    fml(p, 'v = Δx / Δt', 1284, 210, mD + .2, { size: 40, fill: RED });
+    txt(p, '单位：m/s', 1284, 268, m('unit', .2), { size: 24, fill: COL.dim });
+    txt(p, '常用：km/h', 1284, 302, m('unit', .5), { size: 23, fill: COL.dim });
+    txt(p, '1 m/s = 3.6 km/h', 1284, 336, m('unit', .8), { size: 23, fill: HELPER, font: MATH });
+    txt(p, '速度是矢量', 1284, 420, m('vec', .2), { size: 26, fill: GRN, weight: 600 });
+    txt(p, '大小：运动的快慢', 1284, 460, m('vec', .5), { size: 23, fill: COL.dim });
+    txt(p, '方向：运动的方向', 1284, 492, m('vec', .8), { size: 23, fill: COL.dim });
+  }],
+
+  ['avg', '平均速度', (m, D) => {
+    const p = panel(0); rule(p);
+    const px = t => 290 + t * 68, py = x => 730 - x * 5.4;
+    frame(p, { px, py, xmax: 12, ymax: 100, xs: 2, ys: 20, xunit: 's', yunit: 'm', xlabel: 't', ylabel: 'x' });
+    const f = t => 100 / 144 * t * t;
+    const tA = m('avg', .2);
+    const cur = path(p, curvePath(px, py, f, 0, 12), { stroke: INK, 'stroke-width': 4.5 }, { d: 0 });
+    draw(cur, tA, 1.8);
+    // 割线
+    const sec = path(p, `M${px(0)} ${py(0)}L${px(12)} ${py(100)}`, { stroke: ORAN, 'stroke-width': 4, 'stroke-dasharray': '10 8' }, { o: 0 });
+    show(sec, tA + 1.2, .5);
+    const A = spot(p, px(12), py(100), 9, ORAN);
+    pop(A, tA + 1.0);
+    txt(p, '平均速度 = 100 m ÷ 12 s ≈ 8.3 m/s', 300, 300, tA + 1.8, { size: 27, fill: ORAN });
+    txt(p, '割线的斜率', 300, 338, tA + 2.2, { size: 23, fill: COL.dim });
+    const mH = m('hide', .2);
+    // 说明栏
+    txt(p, '平均速度', 1284, 176, tA + .4, { size: 26, fill: ORAN, weight: 600 });
+    fml(p, 'v̄ = Δx / Δt', 1284, 228, tA + .8, { size: 38, fill: ORAN });
+    txt(p, '对应一段时间（或一段位移）', 1284, 288, tA + 1.2, { size: 21, fill: COL.dim });
+    txt(p, '方向与位移方向相同', 1284, 330, tA + 1.5, { size: 22, fill: COL.dim });
+    txt(p, '只说一段的整体情况', 1284, 400, mH, { size: 23, fill: GRN });
+    txt(p, '不能说明中途怎么动', 1284, 434, mH + .4, { size: 23, fill: GRN });
+  }],
+
+  ['inst', '瞬时速度', (m, D) => {
+    const p = panel(0); rule(p);
+    const px = t => 290 + t * 68, py = x => 730 - x * 5.4;
+    frame(p, { px, py, xmax: 12, ymax: 100, xs: 2, ys: 20, xunit: 's', yunit: 'm', xlabel: 't', ylabel: 'x' });
+    const f = t => 100 / 144 * t * t;
+    const cur = path(p, curvePath(px, py, f, 0, 12), { stroke: INK, 'stroke-width': 4.5 }, { d: 0 });
+    draw(cur, .15, 1.4);
+    const tA = m('inst', .2);
+    // 一串越来越短的割线，都从 P 出发
+    const P = { t: 6, x: f(6) };
+    const mN = m('now', .1);
+    [[0, '0 s'], [2, '2 s'], [4, '4 s']].forEach(([t0, s], i) => {
+      const g = path(p, '', { stroke: '#c9a06a', 'stroke-width': 3, 'stroke-dasharray': '7 7' }, { o: 0 });
+      g.setAttribute('d', `M${px(t0)} ${py(f(t0))}L${px(P.t)} ${py(P.x)}`);
+      show(g, tA + .3 + i * 1.7, .5);
+      hide(g, mN - .5, .5);
+      txt(p, s, px(t0) + (t0 === 0 ? 34 : -6), py(f(t0)) + (t0 === 0 ? 62 : 30), tA + .3 + i * 1.7, { size: 21, fill: '#a08252', anchor: 'end' });
+    });
+    const mT = m('tan', .2);
+    const k = 2 * 100 / 144 * P.t;
+    const Pd = spot(p, px(P.t), py(P.x), 10, RED);
+    pop(Pd, mT + .5);
+    txt(p, 'P', px(P.t) + 18, py(P.x) - 14, mT + .6, { size: 26, fill: RED, font: MATH });
+    const tan = path(p, '', { stroke: RED, 'stroke-width': 5 }, { d: 0 });
+    tan.setAttribute('d', `M${px(3.2)} ${py(P.x - k * 2.8)}L${px(9.8)} ${py(P.x + k * 3.8)}`);
+    draw(tan, mN, 1.2);
+    txt(p, 't = 6 s 时：v = 8.3 m/s', 720, 320, mN + .8, { size: 27, fill: RED, font: MATH });
+    txt(p, '切线斜率', 720, 358, mN + 1.2, { size: 23, fill: COL.dim });
+    // 说明栏
+    txt(p, '瞬时速度', 1284, 176, tA, { size: 26, fill: RED, weight: 600 });
+    txt(p, 'Δt 趋于零时，', 1284, 216, tA + .4, { size: 23, fill: COL.dim });
+    txt(p, '割线趋于切线', 1284, 248, tA + .7, { size: 23, fill: COL.dim });
+    txt(p, '切线斜率 = 瞬时速度', 1284, 320, mN, { size: 23, fill: GRN });
+    txt(p, '某时刻、某位置的速度', 1284, 400, mN + .6, { size: 23, fill: COL.dim });
+    txt(p, '汽车速度表读出的是', 1284, 434, mN + .9, { size: 23, fill: COL.dim });
+    txt(p, '瞬时速率（速度大小）', 1284, 466, mN + 1.2, { size: 23, fill: COL.dim });
+  }],
+
+  ['explore', '拖动时刻，分清平均与瞬时', () => { c03ExploreStage(); }, { ask: done => EXPLORE.mount({
+    id: 'ch03-speed', title: '平均速度与瞬时速度',
+    question: '物体从静止开始以 a=2 m/s² 加速。t=4 s 时，0→4 s 的平均速度和 4 s 末的瞬时速度哪个大？',
+    options: ['两者相等', '平均速度大', '瞬时速度大'],
+    right: 2, correct: '对：0→4 s 的平均速度 = 16/4 = 4 m/s；4 s 末瞬时速度 = 8 m/s。',
+    wrong: '再想：平均速度用的是整段位移，瞬时速度看的是某一时刻的切线斜率。',
+    fixed: '固定 a = 2 m/s²，初速度为零；只改变观察时刻 t。',
+    printFixed: '固定加速度 a=2 m/s²、初速度 0，只改变时刻 t。',
+    control: { type: 'range', label: '观察时刻 t', value: 4, min: 0.5, max: 6, step: 0.1, unit: 's' },
+    reveal: () => c03Explore.reveal(),
+    update: value => { const s=c03Explore.update(value); return {readout:`t=${s.t.toFixed(1)} s：x=${s.x.toFixed(1)} m，v平均=${s.avg.toFixed(2)} m/s，v瞬时=${s.inst.toFixed(2)} m/s`,state:s.t<2?'平均速度明显小于瞬时速度':'平均速度仍小于瞬时速度'}; },
+    hide: hidden => c03Explore.setTeacher(hidden),
+    data: () => {const rows=[];for(let i=1;i<=12;i++){const s=c03State(i*.5);rows.push([s.t.toFixed(1),s.x.toFixed(1),s.avg.toFixed(2),s.inst.toFixed(2)]);}return{filename:'ch03-average-instant.csv',headers:['t_s','x_m','v_avg_m_s','v_inst_m_s'],rows};},
+    paper: ['在 x-t 图上标出 t=4 s 对应的点。','分别计算 0→4 s 的平均速度和 4 s 末的瞬时速度。','解释割线斜率与切线斜率分别表示什么。'],
+    done
+  }), dur: 1 }],
+  ['rate', '平均速率', (m, D) => {
+    const p = panel(0); rule(p);
+    const cx = 480, cy = 480, R = 150;
+    const tA = .3;
+    const track = G(p, { o: 0 });
+    mk('circle', { cx, cy, r: R, fill: '#f4f1e6', stroke: COL.faint, 'stroke-width': 3 }, track);
+    mk('circle', { cx, cy, r: R - 26, fill: BOARD, stroke: COL.faint, 'stroke-width': 2 }, track);
+    txt(track, '400 m', cx, cy + 10, undefined, { size: 30, fill: COL.dim, anchor: 'middle' });
+    tw(track, { o: 1 }, tA, .6);
+    const mR = m('rate', .2);
+    const run = spot(p, cx, cy - R + 13, 11, RED);
+    pop(run, tA + .4);
+    prog(q => {
+      const a = -Math.PI / 2 + Math.PI * 2 * q;
+      put(run, { x: cx + (R - 13) * Math.cos(a), y: cy + (R - 13) * Math.sin(a) });
+    }, mR, 4.2, lin);
+    burst(p, cx, cy - R + 13, RED, mR + 4.2);
+    txt(p, '跑一圈：80 s', cx, cy - R - 40, mR + .2, { size: 26, fill: COL.dim, anchor: 'middle' });
+    const mD = m('diff', .2);
+    const g = G(p, { o: 0 });
+    mk('rect', { x: 680, y: 330, width: 500, height: 300, rx: 18, fill: '#f6f4ec', stroke: '#dad5c6', 'stroke-width': 2 }, g);
+    txt(g, '位移 = 0  →  平均速度 = 0', 712, 396, undefined, { size: 26, fill: RED });
+    txt(g, '路程 = 400 m', 712, 458, undefined, { size: 23, fill: ORAN });
+    txt(g, '平均速率 = 400 ÷ 80 = 5 m/s', 712, 496, undefined, { size: 23, fill: ORAN });
+    txt(g, '速度看位移，速率看路程', 712, 560, undefined, { size: 25, fill: GRN, weight: 600 });
+    tw(g, { o: 1 }, mD, .8, out);
+    // 说明栏
+    txt(p, '平均速率', 1284, 176, mR, { size: 26, fill: ORAN, weight: 600 });
+    fml(p, '= 路程 / 时间', 1284, 226, mR + .4, { size: 30, fill: ORAN });
+    txt(p, '标量，没有方向', 1284, 280, mR + .8, { size: 23, fill: COL.dim });
+    txt(p, '平均速度', 1284, 372, mD, { size: 26, fill: RED, weight: 600 });
+    fml(p, '= 位移 / 时间', 1284, 422, mD + .4, { size: 30, fill: RED });
+    txt(p, '矢量，方向同位移', 1284, 476, mD + .8, { size: 23, fill: COL.dim });
+    txt(p, '只有单向直线运动时，', 1284, 580, mD + 1.4, { size: 22, fill: GRN });
+    txt(p, '平均速度大小才等于平均速率', 1284, 612, mD + 1.7, { size: 22, fill: GRN });
+  }],
+
+  ['wrap', '小结', (m, D) => {
+    const p = panel(0);
+    txt(p, '这一节的四句话', 168, 152, .15, { size: 32, fill: COL.dim, weight: 600 });
+    [['v = Δx / Δt，矢量，方向同位移', 'w1', RED],
+      ['平均速度看一段，瞬时速度看一点', 'w2', ORAN],
+      ['x-t 图：割线求平均，切线求瞬时', 'w3', BLUE],
+      ['平均速率 = 路程 / 时间，与平均速度不同', 'w4', GRN]].forEach(([str, mk2, c], i) => {
+      const y = 268 + i * 124;
+      const g = G(p, { x: -18, o: 0 });
+      mk('circle', { cx: 196, cy: y - 12, r: 28, fill: c }, g);
+      T(g, String(i + 1), { x: 196, y: y, size: 30, fill: '#ffffff', weight: 700, anchor: 'middle' });
+      T(g, str, { x: 248, y, size: 29, weight: 500 });
+      tw(g, { o: 1, x: 0 }, m(mk2), .6, out);
+    });
+    txt(p, '下一节：速度变化有多快——加速度', 168, 800, m('end'), { size: 24, fill: COL.dim });
+    const card = G(p, { o: 0, x: 24 });
+    mk('rect', { x: 884, y: 200, width: 636, height: 420, rx: 20, fill: '#f6f4ec', stroke: '#dad5c6', 'stroke-width': 2 }, card);
+    txt(card, '单位换算', 920, 250, undefined, { size: 25, fill: COL.dim });
+    [['1 m/s = 3.6 km/h', BLUE, 316], ['10 m/s = 36 km/h', BLUE, 380],
+      ['20 m/s = 72 km/h', BLUE, 444], ['30 m/s = 108 km/h', BLUE, 508]].forEach(([s, c, y]) => {
+      txt(card, s, 920, y, undefined, { size: 28, fill: c });
+    });
+    tw(card, { o: 1, x: 0 }, .55, .7, out);
+  }],
+
+  ['q1', '快速检查', (m, D) => {
+    const p = panel(0);
+    const X1 = 300, X2 = 1120;
+    lane(p, 500, X1, X2, '某同学', '12 s', .3, INK);
+    txt(p, '100 m', (X1 + X2) / 2, 440, .6, { size: 26, fill: COL.dim, anchor: 'middle', font: MATH });
+    txt(p, '保留一位小数', 300, 620, 1.2, { size: 24, fill: COL.dim });
+  }, { ask: done => quiz(BAND, [{
+    id: 'c-v', prompt: ['某同学 100 m 跑的成绩是 12 s，他全程的平均速度是多少？（保留一位小数）'],
+    build: blanks([{ parts: ['v = ', { box: '8.3' }, ' m/s'],
+      why: '平均速度 v = Δx/Δt = 100 ÷ 12 ≈ 8.3 m/s。直道可以按位移处理。',
+      hint: '位移除以时间：100 ÷ 12。' }]),
+  }], done) }],
+
+  ['q2', '快速检查', (m, D) => {
+    const p = panel(0);
+    const cx = 480, cy = 470, R = 140;
+    mk('circle', { cx, cy, r: R, fill: '#f4f1e6', stroke: COL.faint, 'stroke-width': 3 }, p);
+    mk('circle', { cx, cy, r: R - 24, fill: BOARD, stroke: COL.faint, 'stroke-width': 2 }, p);
+    txt(p, '400 m', cx, cy + 10, .4, { size: 28, fill: COL.dim, anchor: 'middle' });
+    txt(p, '用时 80 s', cx, cy + R + 50, .8, { size: 26, fill: COL.dim, anchor: 'middle' });
+  }, { ask: done => quiz({ x: 820, y: 120, w: 720, cls: 'side' }, [{
+    id: 'c-rate', prompt: ['某人沿 400 m 圆形跑道跑一圈，用时 80 s。他的平均速度和平均速率分别是'],
+    build: choice([['5 m/s，5 m/s'], ['0，5 m/s'], ['5 m/s，0'], ['0，0']], 1,
+      '跑一圈回到起点，位移为 0，平均速度是 0；路程是 400 m，平均速率是 400 ÷ 80 = 5 m/s。',
+      ['5 m/s 是平均速率，不是平均速度：位移为 0。', null, '平均速率不可能为 0，他确实跑了 400 m。', '平均速率是 5 m/s，只有平均速度是 0。']),
+  }], done) }],
+
+  ['final1', '课后练习', () => { panel(0); }, { ask: done => quiz(SCREEN, PRACTICE, done, '课后练习') }],
+  ['finish', '完成', () => { panel(0); }, { ask: finishCard }],
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+
+const PRACTICE = [
+  { id: 'p-1', prompt: ['一辆汽车在 2 s 内沿直线前进了 30 m，这段的平均速度是'],
+    build: blanks([{ parts: ['v = ', { box: '15' }, ' m/s'],
+      why: 'v = Δx/Δt = 30 ÷ 2 = 15 m/s。',
+      hint: '位移除以时间。' }]) },
+  { id: 'p-2', prompt: ['72 km/h 合多少 m/s？'],
+    build: blanks([{ parts: ['v = ', { box: '20' }, ' m/s'],
+      why: '1 m/s = 3.6 km/h，所以 72 ÷ 3.6 = 20 m/s。',
+      hint: '除以 3.6。' }]) },
+  { id: 'p-3', prompt: ['关于瞬时速度，下列说法正确的是'],
+    build: choice([['瞬时速度就是一段时间内的平均速度'], ['瞬时速度对应某一时刻，方向沿该点轨迹的切线方向'], ['瞬时速度只有大小，没有方向']], 1,
+      '瞬时速度是 Δt 趋于零时平均速度的极限，既有大小又有方向，方向沿轨迹的切线方向。',
+      ['平均速度对应一段时间，瞬时速度对应一个时刻。', null, '速度是矢量，瞬时速度同样有方向。']) },
+  { id: 'p-4', prompt: ['甲、乙两人从同一地点沿同一方向做直线运动，甲用 10 s 走了 60 m，乙用 15 s 走了 75 m。谁的平均速度大小更大？大多少？'],
+    build: choice([['甲大，大 1 m/s'], ['乙大，大 1 m/s'], ['一样大']], 0,
+      '甲：60 ÷ 10 = 6 m/s；乙：75 ÷ 15 = 5 m/s。甲大 1 m/s。比较快慢必须用比值，不能只看位移或只看时间。',
+      [null, '乙的位移大，但用时更长，平均速度反而小。', '两人位移与时间都不同，要算比值再比。']) },
+  { id: 'p-5', prompt: ['物体沿直线单向运动，前一半路程以 4 m/s 匀速运动，后一半路程以 6 m/s 匀速运动，全程的平均速率是'],
+    build: blanks([{ parts: ['v = ', { box: '4.8' }, ' m/s'],
+      why: '设半程为 s，总时间 t = s/4 + s/6 = 5s/12，平均速率 = 2s ÷ (5s/12) = 24/5 = 4.8 m/s。平均速率不能用速度的算术平均。',
+      hint: '先设半程为 s，写出总路程与总时间，再相除。' }]) },
+];
+
+boot();
+</script>
+</body>
+</html>

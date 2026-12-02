@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "tier": 2,
+  "book": {
+    "title": "看见物理 · 高中物理动画课",
+    "slug": "gaozhong-wuli",
+    "language": "zh",
+    "readers": "高中物理教师备课与课堂投影；学生课后复看",
+    "source": "普通高中教科书 物理 必修 第一册 / 第二册 / 第三册（人民教育出版社，2019 年版）",
+    "use": "课堂与校内使用；教科书仍在版权保护期内，PDF 只作素材、不进交付目录，画面与文字全部重画重写",
+    "pilot": "ch01"
+  },
+  "words": [
+    "用户原话：「先看看教科书，按照章节输出对应的物理现象的动画示意和讲解课程。」",
+    "用户已确定：一节一课，按教材章节顺序推进；三册共60节。先演现象，再讲模型与规律，配课中小测与课后练习。",
+    "沿用 2026-11-10「平抛运动」单节动画课的版式与配音，让同一系列看起来是一家。",
+    "用户2026-11-11明确：每完成一节立即复查该节，修正复测通过后才制作下一节，依此循环直至三册60节全部完成；不得批量先做后审，无须逐节请求确认。"
+  ],
+  "look": {
+    "palette": { "board": "#fbfaf5", "ink": "#1f2427", "page": "#e9e6dd" },
+    "meaning": {
+      "position": "#2f6fd0（蓝：位置、坐标、方向一类的量）",
+      "rate": "#d1741a（橙：速度、变化率一类的量）",
+      "accel": "#c8402f（红：加速度、合力、关键结论）",
+      "note": "#1f8a5f（绿：强调、易错提醒）"
+    },
+    "fonts": { "text": "PingFang SC / 系统中文字体", "math": "STIX Two Text 衬线（数字与公式在文本里直接排，不用 MathJax）" },
+    "notation": "g 取 10 m/s²；各章取整、可心算的数据；同一坐标轴内分度均匀，各轴分别标清物理量与单位；单位与数字之间留空格（15 m/s）",
+    "drawing": "主图区 120–1200，右侧 1284 起为说明栏，虚线分界；受力图、过程图、图像按物理作图规范画：坐标轴写清物理量与单位"
+  },
+  "voice": { "engine": "edge", "voice": "zh-CN-YunyangNeural", "rate": "-2%" },
+  "pacing": { "minutes": [3, 5], "checks": "每节课两道小测，课末四至五道练习；用时随答题速度变化" },
+  "engine": { "source": "DozenTwelve/Papermorph", "ref": "engine-v2.12", "latex": false },
+  "models": { "narration": "本会话主模型", "picture": "本会话主模型", "checks": "脚本 + 截图复核" },
+  "components": [
+    { "name": "lib/wuli.js", "file": "site/gaozhong-wuli/lib/wuli.js", "what": "全系列共用：配色（蓝=位置·坐标，橙=速度·变化率，红=加速度·合力·结论，绿=强调·易错）、矢量箭头 arw/setArw、txt/fml、axis1D 一维坐标轴、frame 二维图像框、curvePath、carShape、tree、ground、rule、spot、burst" }
+  ],
+  "images": { "sources": ["全部用代码画，无外部图片"] },
+  "approved": []
+}

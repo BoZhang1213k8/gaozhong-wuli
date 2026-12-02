@@ -1,0 +1,363 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>运动的合成与分解</title><link rel="expect" href="#bar" blocking="render"><link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/explore.css"></head><body><script src="../lib/engine.js"></script><script src="../lib/wuli.js"></script><script src="../lib/vol23.js"></script>
+<script src="../lib/explore.js"></script><script src="audio/zh/timings.js"></script><script>
+'use strict';
+const CHAPTER = { number: 21, label: '第 5.2 节', title: "运动的合成与分解", minutes: 5, language: 'zh', next: '../ch22/' };
+const LESSON23 = {
+  "number": 21,
+  "section": "5.2",
+  "title": "运动的合成与分解",
+  "subtitle": "船头对准正对岸，为什么落点偏到下游？",
+  "unit": "必修二 · 第五章 抛体运动",
+  "icon": "curve",
+  "workedExample": [
+    "河宽 60 m，船向正对岸划 3 m/s，水流向下游 1 m/s。求过河时间和偏移。",
+    "垂直河岸的分速度为 3 m/s，过河时间 t = 60 ÷ 3 = 20 s。",
+    "水流也作用了 20 s，下游位移 1 × 20 = 20 m。",
+    "两个方向共用一个时间。过河时间由横渡分速度决定。"
+  ],
+  "methodNarration": "[[s1]]河宽六十米，船相对水以每秒三米垂直河岸前进。水相对岸以每秒一米流向下游。求过河时间和偏移距离。[[s2]]先问哪一部分速度在缩短到对岸的距离。只有垂直河岸的速度有这个作用。所以六十米除以每秒三米，二十秒到岸。[[s3]]同样的二十秒里，水每秒把船带向下游一米，落点就偏到下游二十米。[[s4]]两个分运动同时发生，共用一个时间。求过河时间时，用垂直河岸的速度分量。",
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "运动的合成与分解",
+      "narration": "[[title]]把船头对准正对岸。船在向对岸划，河水也同时把它往下游带。站在岸边看，船到底朝哪里走？先分别画出这两个速度，再用同一段时间合成位移。",
+      "visual": {
+        "type": "intro"
+      }
+    },
+    {
+      "id": "boat",
+      "kind": "lesson",
+      "title": "小船同时参与两个运动",
+      "narration": "把船相对静水的速度记作 v船，把水流速度记作 v水。[[components]]船身指向对岸时，两个分速度互相垂直。[[combine]]船相对岸的真实速度，是这两个分速度的矢量和，大小满足勾股定理，方向用正切角表示。合速度是船实际相对岸的速度，不是两个速度大小的简单相加。",
+      "visual": {
+        "type": "vectors",
+        "title": "船速与水速合成合速度",
+        "vectors": [
+          {
+            "x": 300,
+            "y": 0,
+            "color": "#d1741a",
+            "label": "v水"
+          },
+          {
+            "x": 0,
+            "y": -240,
+            "color": "#2f6fd0",
+            "label": "v船"
+          }
+        ],
+        "resultLabel": "v合 = √(v水² + v船²)",
+        "notes": [
+          "分运动可以分别研究",
+          "合运动是实际运动",
+          "速度和位移都按平行四边形合成",
+          "大小不能直接标量相加",
+          "方向由两个分量的正切确定"
+        ]
+      }
+    },
+    {
+      "id": "trajectory",
+      "kind": "lesson",
+      "title": "合运动轨迹由两个分运动共同决定",
+      "narration": "如果船相对水的速度和水流速度都不变，船在岸上的轨迹就是一条直线。[[secant]]用一段时间内的位移除以时间，得到平均速度。[[go]]速度合成后，合速度方向保持不变。[[force]]但只要两个分运动中的一个改变，合运动的轨迹和速度也会随之改变。研究复杂运动，先找两个最简单的分运动。",
+      "visual": {
+        "type": "curve",
+        "title": "两个匀速分运动合成直线运动",
+        "d": "M170 650L1040 300",
+        "showSecant": true,
+        "showForce": false,
+        "notes": [
+          "两个匀速分运动合成匀速直线运动",
+          "分运动互不影响",
+          "同一段时间对两个分运动都适用",
+          "合位移由分位移矢量相加",
+          "合速度方向由分速度共同决定"
+        ]
+      }
+    },
+    {
+      "id": "q1",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。船速 3 m/s 垂直河岸，水速 4 m/s 沿岸，船相对岸的速度多大？",
+      "visual": {
+        "title": "两个互相垂直的分速度",
+        "notes": [
+          "先画速度三角形",
+          "再用勾股定理",
+          "方向不能漏掉"
+        ],
+        "formula": "v = √(3² + 4²)"
+      },
+      "question": {
+        "id": "c-boat",
+        "type": "blanks",
+        "prompt": "小船相对静水的速度为 3 m/s，方向垂直河岸；水流速度为 4 m/s，沿岸方向。求船相对岸的速度大小。",
+        "rows": [
+          {
+            "parts": [
+              "v合 = ",
+              {
+                "box": "5"
+              },
+              " m/s"
+            ],
+            "why": "两个分速度互相垂直，合速度大小 v=√(3²+4²)=5 m/s。方向和大小都要由矢量合成确定。",
+            "hint": "不要直接把 3 和 4 相加，先画互相垂直的速度矢量。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "independent",
+      "kind": "lesson",
+      "title": "分运动具有独立性",
+      "narration": "把小球的运动分解成水平方向和竖直方向。[[go]]水平方向不受力，所以水平分速度保持不变；竖直方向只受重力，所以竖直分运动与自由落体相同。两个方向共用同一个时间，却可以分别计算。一个方向的变化不会改变另一个方向的分运动，这叫分运动的独立性。",
+      "visual": {
+        "type": "projectile",
+        "title": "水平与竖直两个方向分别看",
+        "split": true,
+        "v0": 2,
+        "g": 10,
+        "total": 2,
+        "notes": [
+          "两个分运动共用同一时钟",
+          "水平分速度保持不变",
+          "竖直分运动是自由落体",
+          "分运动可以独立计算",
+          "合运动由分运动矢量合成"
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "kind": "quiz",
+      "title": "快速检查",
+      "narration": "小测。平抛物体水平方向做什么运动？竖直方向做什么运动？",
+      "visual": {
+        "title": "先分别判断两个方向",
+        "notes": [
+          "水平方向看受力",
+          "竖直方向只看重力",
+          "两方向共用时间"
+        ],
+        "formula": "x = v₀t；y = ½gt²"
+      },
+      "question": {
+        "id": "c-independence",
+        "type": "choice",
+        "prompt": "不计空气阻力，平抛运动可以分解为怎样的两个分运动？",
+        "options": [
+          "水平方向匀速直线运动，竖直方向自由落体运动",
+          "水平方向匀加速运动，竖直方向匀速运动",
+          "两个方向都做匀速运动",
+          "两个方向都做自由落体运动"
+        ],
+        "right": 0,
+        "why": "水平方向没有力，速度保持不变；竖直方向初速度为零，只受重力，做自由落体运动。",
+        "wrong": [
+          "水平方向没有力，不会产生加速度。",
+          "竖直方向有重力，不可能匀速。",
+          "只有水平方向是匀速的。"
+        ]
+      }
+    },
+    {
+      "id": "application",
+      "kind": "lesson",
+      "title": "怎样渡河更快，怎样航程更短",
+      "narration": "[[components]]如果船头始终垂直河岸，渡河时间最短，但会被水流带向下游。[[combine]]如果想垂直到达正对岸，船头必须向上游偏一个角度，使船速沿岸方向的分量抵消水速。两种目标不能同时自动满足：最短时间看垂直河岸的分速度，最短航程看能否让合速度垂直河岸。",
+      "visual": {
+        "type": "vectors",
+        "title": "目标不同，船头方向也不同",
+        "vectors": [
+          {
+            "x": 280,
+            "y": 0,
+            "color": "#d1741a",
+            "label": "v水"
+          },
+          {
+            "x": -80,
+            "y": -250,
+            "color": "#2f6fd0",
+            "label": "v船"
+          }
+        ],
+        "resultLabel": "合速度垂直河岸 ⇔ 沿岸分量抵消",
+        "notes": [
+          "最短渡河时间只看垂直分速度",
+          "水流不改变垂直河岸的分速度",
+          "最短航程需要船头偏向上游",
+          "船速不足时不能垂直到岸",
+          "先明确目标再分解速度"
+        ]
+      }
+    }
+  ],
+  "wrap": {
+    "title": "四点带走",
+    "narration": "收成四点。[[w1]]第一，复杂运动可以分解成两个方向的分运动。[[w2]]第二，分运动具有独立性，但共用同一段时间。[[w3]]第三，速度、加速度和位移都按矢量法则合成。[[w4]]第四，研究渡河问题，先看目标是最短时间还是最短航程。",
+    "points": [
+      "① 复杂运动可分解",
+      "② 分运动独立但共用时间",
+      "③ 矢量不能直接标量相加",
+      "④ 渡河先明确目标"
+    ]
+  },
+  "practice": [
+    {
+      "id": "p-1",
+      "type": "blanks",
+      "prompt": "炮弹初速度 800 m/s，与水平方向成 30°。求水平分速度和竖直分速度。",
+      "rows": [
+        {
+          "parts": [
+            "vx = ",
+            {
+              "box": "693"
+            },
+            " m/s；vy = ",
+            {
+              "box": "400"
+            },
+            " m/s"
+          ],
+          "why": "vx=v cos30°=800×0.866≈693 m/s；vy=v sin30°=800×0.5=400 m/s。",
+          "hint": "先画 30° 角，水平分量用余弦，竖直分量用正弦。"
+        }
+      ]
+    },
+    {
+      "id": "p-2",
+      "type": "blanks",
+      "prompt": "跳伞员竖直下落速度 5 m/s，水平风速 12 m/s。求着地速度大小。",
+      "rows": [
+        {
+          "parts": [
+            "v = ",
+            {
+              "box": "13"
+            },
+            " m/s"
+          ],
+          "why": "竖直与水平速度互相垂直，v=√(5²+12²)=13 m/s。",
+          "hint": "两个分速度构成直角三角形。"
+        }
+      ]
+    },
+    {
+      "id": "p-3",
+      "type": "choice",
+      "prompt": "关于运动的合成与分解，正确的是？",
+      "options": [
+        "两个分运动的速度大小相加就是合速度大小",
+        "合运动与分运动一定同时发生",
+        "分运动之间会互相干扰",
+        "合运动的时间等于两个分运动时间之和"
+      ],
+      "right": 1,
+      "why": "合运动与各分运动描述同一段时间内的同一实际运动，因此同时发生、共用同一时间；速度要按矢量合成。",
+      "wrong": [
+        "速度是矢量，不能直接相加大小。",
+        "分运动独立，不会因为分解而互相干扰。",
+        "两个分运动与合运动共用一段时间，不是把时间相加。"
+      ]
+    },
+    {
+      "id": "p-4",
+      "type": "blanks",
+      "prompt": "小船在静水中速度 5 m/s，河宽 60 m，水流速度 3 m/s。船头始终垂直河岸，求渡河时间和到岸点向下游漂移的距离。",
+      "rows": [
+        {
+          "parts": [
+            "t = ",
+            {
+              "box": "12"
+            },
+            " s；x = ",
+            {
+              "box": "36"
+            },
+            " m"
+          ],
+          "why": "垂直河岸分速度 5 m/s，渡河时间 t=60/5=12 s；下游漂移 x=v水t=3×12=36 m。",
+          "hint": "渡河时间只由垂直河岸的分速度决定，水流决定沿河漂移。"
+        }
+      ]
+    },
+    {
+      "id": "p-5",
+      "type": "choice",
+      "prompt": "要使小船垂直到达正对岸，下列条件必须满足的是？",
+      "options": [
+        "船速大于水速，且船头偏向上游",
+        "船速小于水速，且船头垂直河岸",
+        "船速等于水速，船头垂直河岸",
+        "只要船头偏向上游即可"
+      ],
+      "right": 0,
+      "why": "要垂直到岸，合速度没有沿岸分量，船速的沿岸分量必须抵消水速；这要求船速大于水速，并让船头向上游偏。",
+      "wrong": [
+        "船速不大于水速时，沿岸分量不足以抵消水速。",
+        "船头垂直河岸会被水带向下游。",
+        "船速不足时，偏向上游也无法抵消水速。"
+      ]
+    }
+  ],
+  "practiceNarration": "完成五道原创练习。先画速度或位移矢量，再判断两个方向的分量，最后合成或分解。",
+  "finishNarration": "本节完成。复杂运动先分解，分运动独立但共用时间，最后再把结果合起来。",
+  "book_pages": [
+    6,
+    10
+  ]
+};
+
+/* ch21 pilot: fixed boat speed, current and river width; only heading angle changes. */
+let c21Explore=null;
+function c21State(deg){const d=Math.max(60,Math.min(150,+deg||90)),r=d*Math.PI/180,vb=5,vc=3,W=100,vy=vb*Math.sin(r),vx=vc+vb*Math.cos(r),t=W/vy,drift=vx*t;return{d,r,vb,vc,W,vx,vy,t,drift};}
+function c21ExploreStage(){
+ const p=panel(0);txt(p,'怎样划船才能垂直到达对岸？',140,110,undefined,{size:38,weight:650});txt(p,'固定船速 5 m/s、水速 3 m/s、河宽 100 m；只改变船头方向 θ',150,160,undefined,{size:24,fill:COL.dim});
+ const placeholder=txt(p,'先回答右侧预测，河面和航迹才会解锁',150,245,undefined,{size:31,fill:COL.dim});const stage=G(p,{o:0});stage.style.visibility='hidden';
+ mk('rect',{x:200,y:280,width:560,height:360,fill:'#dceef8'},stage);line(stage,'M180 280H780',5,COL.dim);line(stage,'M180 640H780',5,COL.dim);txt(stage,'对岸',200,265,undefined,{size:21,fill:COL.dim});txt(stage,'出发点',200,670,undefined,{size:21,fill:COL.dim});
+ for(let y=330;y<640;y+=55){arw(stage,300,y,390,y,BLUE,3);}txt(stage,'水流 3 m/s →',620,540,undefined,{size:22,fill:BLUE});
+ const startX=400,startY=640,scaleX=2,scaleY=3;const pathLine=path(stage,'',{stroke:GRN,'stroke-width':4,fill:'none'});const [hs,hh]=[path(stage,'',{stroke:ORAN,'stroke-width':5}),path(stage,'',{fill:ORAN})];const [rs,rh]=[path(stage,'',{stroke:RED,'stroke-width':4}),path(stage,'',{fill:RED})];const boat=mk('path',{d:'M-32 8L0 -18L32 8L18 20L0 12L-18 20Z',fill:'#f5d7b5',stroke:INK,'stroke-width':2},stage);
+ const read=txt(stage,'',150,790,undefined,{size:25,fill:COL.chalk,font:MATH});const state=txt(stage,'',150,830,undefined,{size:22,fill:COL.dim});
+ function update(raw){const s=c21State(raw),dx=Math.cos(s.r),dy=Math.sin(s.r),lx=startX+s.drift*scaleX,ly=startY-s.W*scaleY;pathLine.setAttribute('d',`M${startX} ${startY}L${lx} ${ly}`);setArw(hs,hh,startX,startY,startX+dx*100,startY-dy*100);setArw(rs,rh,startX,startY,startX+s.vx*12,startY-s.vy*12);put(boat,{x:startX+dx*45,y:startY-dy*45,r:(90-s.d)*Math.PI/180});read.textContent=`θ=${s.d}°    t=${s.t.toFixed(2)} s    漂移=${s.drift.toFixed(1)} m`;state.textContent=Math.abs(s.drift)<1?'航迹垂直到达对岸：合速度横向分量为零':s.drift>0?'船被水流带向下游':'船头指向上游，落点偏上游';return s;}
+ c21Explore={update,reveal(){stage.style.visibility='visible';put(stage,{o:1});put(placeholder,{o:0});},setTeacher(hidden){read.style.visibility=hidden?'hidden':'visible';state.style.visibility=hidden?'hidden':'visible';}};update(90);P.cleanup.push(()=>{c21Explore=null;});
+}
+
+const BEATS = [
+  ["intro", "运动的合成与分解", (m, D) => V23.runBeat(LESSON23, 0, m, D)],
+  ["boat", "小船同时参与两个运动", (m, D) => V23.runBeat(LESSON23, 1, m, D)],
+  ["trajectory", "合运动轨迹由两个分运动共同决定", (m, D) => V23.runBeat(LESSON23, 2, m, D)],
+  ["q1", "快速检查", (m, D) => V23.runBeat(LESSON23, 3, m, D), { ask: done => V23.askBeat(LESSON23, 3, done) }],
+  ["independent", "分运动具有独立性", (m, D) => V23.runBeat(LESSON23, 4, m, D)],
+  ["q2", "快速检查", (m, D) => V23.runBeat(LESSON23, 5, m, D), { ask: done => V23.askBeat(LESSON23, 5, done) }],
+  ["application", "怎样渡河更快，怎样航程更短", (m, D) => V23.runBeat(LESSON23, 6, m, D)],
+  ['explore','调整船头，比较航程与时间',()=>{c21ExploreStage();},{ask:done=>EXPLORE.mount({
+    id:'ch21-river-composition',title:'怎样划船才能垂直到达对岸？',
+    question:'船在静水中的速度 5 m/s，水流速度 3 m/s。想让船垂直到达正对岸，船头应指向哪里？',
+    options:['正对岸','下游某个方向','上游某个方向'],right:2,
+    correct:'对：船头要指向上游，使船速的横向分量抵消水流；本题临界角约为 126.9°。',
+    wrong:'再想：水流会把船带向下游，要让合速度横向为零，船头必须偏向上游。',
+    fixed:'固定船速 5 m/s、水速 3 m/s、河宽 100 m；只改变船头方向 θ。',
+    printFixed:'固定船速 5 m/s、水速 3 m/s、河宽 100 m，只改变船头方向 θ。',
+    control:{type:'range',label:'船头方向 θ',value:90,min:60,max:150,step:1,unit:'°'},
+    reveal:()=>c21Explore.reveal(),
+    update:value=>{const s=c21Explore.update(value);return{readout:`θ=${s.d}°：过河时间=${s.t.toFixed(2)} s，漂移=${s.drift.toFixed(1)} m`,state:Math.abs(s.drift)<1?'合速度横向为零，垂直过河':s.drift>0?'向下游漂移':'落点偏向上游'};},
+    hide:hidden=>c21Explore.setTeacher(hidden),
+    data:()=>{const rows=[];for(let d=60;d<=150;d+=5){const s=c21State(d);rows.push([String(d),s.t.toFixed(2),s.drift.toFixed(1)]);}return{filename:'ch21-river-crossing.csv',headers:['theta_deg','time_s','drift_m'],rows};},
+    paper:['求垂直到达对岸时的船头方向。','比较 θ=90°、127°、150° 的落点。','说明为什么船头不是正对岸时仍可能垂直到达。'],done}),dur:1}],
+  ['methodcard', '例题精讲', (m, D) => V23.runMethod(LESSON23, m, D)],
+  ['review', '本课速查', (m, D) => V23.runReview(LESSON23, m, D)],
+  ['wrap', '本节小结', (m, D) => V23.runWrap(LESSON23, m, D)],
+  ['final1', '课后练习', () => panel(0), { ask: done => V23.askPractice(LESSON23, done) }],
+  ['finish', '本节完成', () => panel(0), { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run, ...extra }));
+boot();
+</script></body></html>

@@ -1,0 +1,51 @@
+/* Chapter-owned flow layout; shared engine and native bottom bar stay unchanged. */
+html,body{height:auto!important;min-height:100%;overflow:auto!important;background:#e9e6dd;color:#263731}
+body{padding:14px 12px 112px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#frame{position:relative!important;z-index:1;left:auto!important;top:auto!important;transform:none!important;width:min(1200px,100%)!important;height:auto!important;margin:0 auto 18px;overflow:visible;border-radius:12px;background:#fbfaf5;box-shadow:0 0 0 1px #c5c6bc}
+#stage{position:relative;width:100%;height:auto;aspect-ratio:1600/900;background:#fbfaf5;border-radius:12px}
+#stage text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#ui{position:relative;width:100%;height:auto;pointer-events:auto}#ui:empty{display:none}
+#ui>.card{position:relative!important;left:auto!important;top:auto!important;width:auto!important;margin:12px;padding:18px!important;font-size:18px;max-height:none!important;border-radius:12px}
+#ui .prompt,#ui .side .prompt{font-size:20px}#ui .body{font-size:18px}#ui .opts{gap:8px}#ui .opt{font-size:18px;padding:8px 12px;min-height:44px}#ui .fb,#ui .side .fb{font-size:17px;max-height:none}#ui .btn{font-size:17px;padding:10px 16px}#ui .box{font-size:20px;max-width:120px}#ui .kicker{font-size:16px}
+#frame .cover{width:100%;height:100%;min-height:220px;border-radius:12px;z-index:10;background:#fbfaf5ee}
+#frame .cover-t{font-size:clamp(24px,4.5vw,55px);margin-bottom:24px;max-width:90%}#frame .cover-k,#frame .cover small{font-size:16px}#frame .cover .go{font-size:22px;padding:12px 24px}#frame .cover small{max-width:95%}
+#frame .paused-mark{display:none!important}
+#frame #bar{position:fixed!important;left:0!important;top:auto!important;bottom:0!important;width:100vw!important;height:auto!important;min-height:66px;transform:none!important;flex-wrap:wrap;z-index:200;opacity:1!important;pointer-events:auto!important;background:#f3f1e9;border-top:1px solid #aaa;padding:8px 14px;color:#263731;border-radius:0}
+#bar .icon{width:38px;height:40px;font-size:15px}#bar .step{font-size:14px;width:180px}#bar .segs{min-width:160px}#bar .seg{height:12px}#bar .seg:hover{height:18px}#bar #bHelp{display:grid}
+#caption{position:relative!important;inset:auto!important;transform:none!important;width:auto!important;max-width:none!important;font-size:17px;margin:10px;padding:10px;background:#eeeee5;color:#263731}
+#help{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:300;overflow:auto;background:#f5f4ecf5;color:#263731;font-size:18px}#help .help-box{max-width:900px;width:95%;margin:auto}#help h2{font-size:26px}#help h3{font-size:20px}#help dt,#help dd{font-size:16px}
+#ch58-question-clarifier{padding:14px;border-left:4px solid #1f8a5f;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){body{padding:8px 7px 142px}#frame #bar{gap:5px;padding:7px}#bar .step{display:none}#bar .segs{order:1;flex-basis:100%;margin:2px 0}#stage{min-height:180px}#help .help-cols{display:block}#ui>.card{margin:6px!important;padding:12px!important}#ui .mascot{display:none}}
+
+#ch58-lab{position:relative;max-width:1180px;margin:24px auto 100px;padding:22px;background:#fbfaf5;border:1px solid #c9cec3;border-radius:14px;color:#263731;font:17px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+#ch58-lab h1{font-size:28px}#ch58-lab h2{font-size:24px}#ch58-lab h3{font-size:20px}
+#ch58-controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#ch58-lab button,#ch58-lab select,#ch58-lab input,#ch58-lab textarea{font:inherit;border:1px solid #7b897b;border-radius:7px;padding:9px;box-sizing:border-box;max-width:100%;color:#263731;background:white}
+#ch58-lab button{min-height:44px;margin:7px 8px 7px 0;background:#edf3e8;cursor:pointer}#ch58-lab button:disabled,#ch58-lab select:disabled{opacity:.55;cursor:not-allowed}
+#ch58-lab label{display:inline-flex;flex-direction:column;gap:5px;margin:9px 14px 9px 0;max-width:100%;min-width:200px}#ch58-lab label:has(textarea){display:flex;max-width:850px}#ch58-lab textarea{width:100%;min-height:88px;resize:vertical}#ch58-lab input[type=checkbox]{width:24px;height:24px}
+#ch58-lab section{margin:18px 0;padding:14px;border:1px solid #d0d6c8;border-radius:10px}#ch58-status{padding:12px;border-left:4px solid #1f8a5f;background:#eef2e7}#ch58-lab output{display:block;font-weight:600;color:#1f6e4c}
+#ch58-lab p,#ch58-lab td,#ch58-lab pre{overflow-wrap:anywhere;white-space:pre-wrap}#ch58-lab details{margin:18px 0;padding:14px;background:#eff2e9}#ch58-lab summary{cursor:pointer;font-weight:600}
+.ch58-scroll{max-width:100%;overflow-x:auto;margin:16px 0;overscroll-behavior-x:contain}.ch58-scroll svg{display:block;background:#fbfaf5;max-width:none}#ch58-lab table{border-collapse:collapse;font-size:15px;min-width:850px}#ch58-lab th,#ch58-lab td{border:1px solid #aab8a4;padding:9px;vertical-align:top;min-width:90px}#ch58-lab th{background:#edf1e6}#ch58-native-audio{display:block;width:min(100%,680px);min-height:48px}
+#ch58-teacher-panel{background:#eef3e8}#ch58-lab :focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}body.ch58-hide-solutions #scene,body.ch58-hide-solutions #ui .fb{display:none}
+@media(max-width:600px){#ch58-lab{margin:12px 0 100px;padding:12px;font-size:16px}#ch58-lab h1{font-size:23px}#ch58-lab label{display:flex;min-width:0;width:100%;margin:9px 0}#ch58-lab section{padding:10px}#ch58-controls button{flex:1 1 45%}}
+
+/* 首屏与 ch01-51 一致：封面未关（未开始上课）时不显示证据课面板，点开始后再展开 */
+body:has(#cover:not([hidden])) #ch58-lab{display:none}
+
+/* 统一系列风格 2026-11-16：面板沿用 ch22-51 舞台内控制面板 token；
+   舞台可见时页头降为 kicker 式节标签，标题卡与面板不再构成两个封面 */
+#ch58-lab{background:#f6f4eb;border:1px solid #d8d4c7;border-radius:16px;box-shadow:0 4px 18px #2020200a;color:#1f2427;font:19px/1.45 "PingFang SC",sans-serif}
+#ch58-lab h1{margin:0 0 6px;font-size:20px;font-weight:600;color:var(--quiz)}
+#ch58-lab>h1+p,#ch58-lab>h1+p+p{margin:0 0 6px;font-size:16px;line-height:1.45;color:#59615d}
+#ch58-lab h2{font-size:25px;line-height:1.25;margin:20px 0 14px}
+#ch58-lab button{padding:10px 12px;border:1px solid #9ba59f;border-radius:8px;background:#fffef9;font-size:18px}
+#ch58-lab button:hover:not(:disabled){background:#e6eee7}
+#ch58-lab button:disabled,#ch58-lab select:disabled{opacity:.45}
+#ch58-lab input,#ch58-lab select,#ch58-lab textarea{border:1px solid #b9b6aa;border-radius:7px;background:#fffef9}
+#ch58-lab input[type=checkbox]{border:0;background:none}
+#ch58-status{border-left:4px solid #1f8a5f;background:#f0f3e9}
+#ch58-lab section{border-color:#d8d4c7}
+#ch58-lab details{background:#f0f3e9}
+#ch58-lab th{background:#f0f3e9}
+#ch58-lab th,#ch58-lab td{border-color:#d8d4c7}
+#ch58-lab pre{font-size:14px}
+#ch58-lab output{color:#1f8a5f}
