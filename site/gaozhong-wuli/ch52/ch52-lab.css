@@ -26,6 +26,7 @@ body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;pad
 .ch52-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin:16px 0}.ch52-scroll table{border-collapse:collapse;min-width:970px;width:100%;font-size:14px}.ch52-scroll th,.ch52-scroll td{border:1px solid #b6bfb2;padding:8px;text-align:left}.ch52-scroll td:first-child{max-width:210px;overflow-wrap:anywhere}.ch52-scroll svg{display:block;width:100%;min-width:700px;background:#fbfaf5}
 #ch52-p4-clarifier{padding:12px;font-size:16px;border-left:4px solid #1f8a5f}
 @media(max-width:700px){body{padding:8px 7px 142px}#ch52-lab{padding:14px 12px}#ch52-lab h1{font-size:23px}#frame #bar{gap:5px;padding:7px}#bar .step{display:none}#bar .segs{order:1;flex-basis:100%;margin:2px 0}#stage{min-height:180px}#help .help-cols{display:block}#ui>.card{margin:6px!important;padding:12px!important}#ui .mascot{display:none}#ch52-lab select{width:100%}}
+@media(max-width:700px){.ch52-scroll svg{min-width:0}}
 
 .ch52-core-ready #stage{display:none}
 

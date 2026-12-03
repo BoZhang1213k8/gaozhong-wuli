@@ -27,3 +27,20 @@
 ## 同节交回与讨论
 
 教师核对图、计算、证据和解释，再给出反馈。相同相邻Δφ时才能凭等势线疏密比较E；请另画一组Δφ不等、不能只比较间距的示意。页面领取状态始终为completionVerified=false，不替代教师核验。
+
+## 手填表与导出字段
+
+[下载 15 列手填表](observation-blank.csv)。按 `trial_id` 区分重复条件的试次。A 每次导出一行静态记录，B 每次导出从出发到碰板的 81 行科学时间样本。整理 B 的末态时选 `sample_index=80`。
+
+| 手填列 | A 固定端点 `projection` | B 固定电压 `acceleration` |
+| --- | --- | --- |
+| `mode` | `mode`，填 `projection` | `mode`，填 `acceleration` |
+| `trial` | `trial_id` 或自编试次号 | 同 A |
+| `parameter`、`unit` | `theta_deg`，单位 ° | `d_m`，单位 m |
+| `delta_x_m`、`U_AB_V` | 同名列，为带符号的端点投影与端点电势差 | 同名列，分别为板距和两板电压。中途位置和电势差另见 `x_m`、`U_A_to_x_V` |
+| `E_x_N_per_C`、`F_x_N` | `Ex_N_per_C`、`Fx_N` | 同 A |
+| `t_s`、`vx_m_per_s`、`ax_m_per_s2`、`K_J` | 静态情形，留空 | 同名列，为同一采样行的科学时间、速度、加速度、动能 |
+| `W_J` | `W_AB_J`，从 A 到 B 的有符号电场力功 | `W_A_to_x_J`，从出发到该采样点的电场力功。只在末态取到端点功 `W_AB_J` |
+| `original_prediction`、`revised_reason` | 课堂手记，可对照「保存记录」下载的 JSON | 同 A |
+
+B 表中的 `t_s` 是飞行时间，界面上的 4 秒为慢放时间。
