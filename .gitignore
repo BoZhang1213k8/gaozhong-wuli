@@ -12,3 +12,6 @@ __pycache__/
 
 # Internal review evidence stays local
 books/gaozhong-wuli/review/
+
+# Local acceptance precheck records
+output/acceptance-2026-12-02/
