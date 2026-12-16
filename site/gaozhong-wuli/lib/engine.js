@@ -248,7 +248,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="frame">
           <dt><kbd>Shift</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>${translate('helpStepInQuestion')}</dd>
           <dt><kbd>Home</kbd></dt><dd>${translate('helpRestart')}</dd>
           <dt><kbd>C</kbd></dt><dd>${translate('helpCaptions')}</dd>
-          <dt><kbd>&lt;</kbd><kbd>&gt;</kbd></dt><dd>${translate('helpSpeed')}</dd>
+          <dt id="helpSpeedKeys"><kbd>&lt;</kbd><kbd>&gt;</kbd></dt><dd>${translate('helpSpeed')}</dd>
           <dt><kbd>F</kbd></dt><dd>${translate('helpFullScreen')}</dd>
           <dt><kbd>?</kbd></dt><dd>${translate('helpList')}</dd>
         </dl></div>
@@ -1408,10 +1408,11 @@ const grid = (items, cols, { multi = true, text = false } = {}) => (body, api) =
   };
 };
 // Exact value of a typed answer: integer, decimal, fraction a/b or mixed number "w a/b"; returns [num, den] or null.
-// Accepts −, – or - as the sign, a currency sign before or after ($5, -$5, 5 €), thousands grouped by spaces (any kind)
+// Accepts +, −, – or - as the sign, a currency sign before or after ($5, -$5, 5 €), thousands grouped by spaces (any kind)
 // or, where the decimal sign is a point, by commas, and a decimal comma when DECIMAL_SIGN is ','. Never evaluates the text as code.
 function rat(str) {
-  let t = String(str).trim().replace(/^[−–]/, '-').replace(/\s+/g, ' ').replace(/^(-?) ?\p{Sc} ?|(?<=\d) ?\p{Sc}$/gu, '$1');
+  let t = String(str).trim().replace(/^[−–]/, '-').replace(/\s+/g, ' ').replace(/^([+-]?) ?\p{Sc} ?|(?<=\d) ?\p{Sc}$/gu, '$1');
+  t = t.replace(/^\+(?=\d)/, '');
   const group = DECIMAL_SIGN === ',' ? ' ' : '[, ]';   // one kind of separator throughout: 1,000 000 is not a number
   t = t.replace(new RegExp(`^(-?\\d{1,3})(${group})(\\d{3}(?:\\2\\d{3})*)(?=$|[.,])`), (_, head, sep, rest) => head + rest.split(sep).join(''));
   if (DECIMAL_SIGN === ',') t = t.replace(/^(-?\d+),(\d+)$/, '$1.$2');   // 0,75 where the decimal sign is a comma
@@ -1835,12 +1836,14 @@ function beatClip(i, take) {
 }
 // Playback speed: the audio clock drives the picture, so changing the clip's rate keeps them together.
 const SPEEDS = [.75, 1, 1.25, 1.5];
+let originalSpeedOnly = false;
 function setSpeed(r) {
+  if (originalSpeedOnly && r !== 1) return;
   P.rate = r;
   $('bSpeed').textContent = r + '×';
   $('bSpeed').setAttribute('aria-label', `${translate('speedLabel')} ${num(r)}×`);   // the label hides the text: a screen reader hears the speed here
   if (P.audio) P.audio.playbackRate = r;
-  try { localStorage.setItem('speed', String(r)); } catch {}
+  if (!originalSpeedOnly) try { localStorage.setItem('speed', String(r)); } catch {}
 }
 const stepSpeed = d => setSpeed(SPEEDS[Math.max(0, Math.min(SPEEDS.length - 1, SPEEDS.indexOf(P.rate) + d))]);
 function soundFailed() { P.afail = true; $('soundNote').hidden = false; }
@@ -2030,7 +2033,6 @@ $('bBack').onclick = () => { hideCover(); back1(); };
 $('bRestart').onclick = restart;
 $('bCC').onclick = () => setCaptions(!captions);
 $('bSpeed').onclick = () => setSpeed(SPEEDS[(SPEEDS.indexOf(P.rate) + 1) % SPEEDS.length]);
-try { const r = +localStorage.getItem('speed'); if (SPEEDS.includes(r)) setSpeed(r); } catch {}
 $('bFull').onclick = () => toggleFull();
 // Full screen also turns the screen to the stage's orientation where the browser allows it (Android browsers lock
 // orientation only in full screen; iOS has no lock, so there the reader turns the phone). On a phone held across the
@@ -2169,6 +2171,14 @@ function boot() {
   }
   if (probe) return;
 
+  originalSpeedOnly = CHAPTER.originalSpeedOnly === true;
+  if (originalSpeedOnly) {
+    $('bSpeed').hidden = true;
+    const keys = $('helpSpeedKeys');
+    keys.hidden = keys.nextElementSibling.hidden = true;
+  } else {
+    try { const r = +localStorage.getItem('speed'); if (SPEEDS.includes(r)) setSpeed(r); } catch {}
+  }
   $('coverK').textContent = translate('chapterNumber', { n: CHAPTER.label ?? CHAPTER.number });
   $('coverT').textContent = CHAPTER.title;
   $('bHome').href = `../#ch${String(CHAPTER.number).padStart(2, '0')}`;

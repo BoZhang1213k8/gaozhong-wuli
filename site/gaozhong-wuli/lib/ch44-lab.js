@@ -538,11 +538,17 @@
     if (which) session.learning.paper[which] = { ...session.learning.paper[which], downloaded: true, planned_minutes: 10, completionVerified: false, ui_iso: nowISO() };
     persist('paper-download', { which: which || 'both', completionVerified: false });
   }
+  function blankDownload() {
+    const link = document.createElement('a');
+    link.href = link.download = 'observation-blank.csv';
+    link.click();
+  }
   function paper(which) {
     el('h2', which + ' · 同节离屏纸笔10分钟');
     el('p', '请暂停屏幕，在同一节课完成画图、条件说明、带符号计算与反例解释。A、B各10分钟，合计额外20分钟，由教师核验。');
     el('p', '下载或领取只记录任务已领取，不能证明作答或完成。', host, 'ch44-warning');
     button('ch44-paper-download', '下载纸笔任务', () => paperDownload(which), actions());
+    button('ch44-blank-download', '下载手填表 CSV', blankDownload, actions());
     const next = continueButton(!!session.learning.paper[which]?.acknowledged);
     button('ch44-paper-ack', '已领取（仍待教师核验）', () => {
       session.learning.paper[which] = { ...session.learning.paper[which], acknowledged: true, planned_minutes: 10, completionVerified: false, ui_iso: nowISO() };
@@ -638,6 +644,7 @@
     el('p', '保存首次预测、完整与重复对照、重构理由和全部迁移尝试。本机记录不是全班在线统计。', host, 'ch44-note');
     el('p', `已保存完整对照 ${session.trials.filter(t => t.complete === true).length} 次；纸笔仍待教师核验。`);
     button('ch44-paper-download', '下载纸笔任务', () => paperDownload(null), actions());
+    button('ch44-blank-download', '下载手填表 CSV', blankDownload, actions());
     button('ch44-finish-review', '回看本课对照', () => { hideCover(); seek(3, false); }, actions());
     // Keep the last ask open: paper receipt never awards whole-lesson completion.
   }

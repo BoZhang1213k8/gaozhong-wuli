@@ -297,6 +297,51 @@ a.btn { text-decoration: none; display: inline-block; }
    language (the bar's step label reads "3 / 6  title" as the bar does). Mathematics reads left to right inside Arabic
    text, as in Arabic school books: an expression (svg.m) and an answer line (.bline: "3 + 4 = [box] ✗") keep their order. */
 [dir="rtl"] :is(#stage, #bar, svg.m, .bline) { direction: ltr; }
+
+/* Numeric practice uses normal-sized controls on a narrow screen. The animation keeps its own scale. */
+@media (max-width: 700px) {
+  :root #frame:has(> #ui > .quiz > .blanks):not(:has(> #cover:not([hidden]))) {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    transform: none;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    border-radius: 0;
+  }
+  #frame:has(> #ui > .quiz > .blanks):not(:has(> #cover:not([hidden]))) > :is(#caption, .paused-mark) { visibility: hidden; }
+  #frame:has(> #ui > .quiz > .blanks):not(:has(> #cover:not([hidden]))) > #stage {
+    position: relative; width: 100%; height: min(32dvh, 56.25vw);
+  }
+  #frame:has(> #ui > .quiz > .blanks):not(:has(> #cover:not([hidden]))) > #ui {
+    position: relative; width: 100%; height: auto; overflow: auto;
+  }
+  :root #frame:has(> #ui > .quiz > .blanks):not(:has(> #cover:not([hidden]))) > #bar {
+    position: relative; inset: auto; width: 100%; height: auto; transform: none;
+  }
+  #frame > #ui > .quiz:has(> .blanks) {
+    position: relative; inset: auto !important; width: 100% !important; height: auto;
+    display: flex; flex-direction: column; min-height: 0; max-height: none !important;
+    padding: 18px 16px 24px; margin: 0; border: 0; border-radius: 0; box-shadow: none;
+    background: var(--board); animation: none;
+  }
+  #frame > #ui > .quiz:has(> .blanks) > :is(.head, .fb) { max-width: 100%; }
+  #frame > #ui > .quiz:has(> .blanks) > .mascot { display: none; }
+  #frame > #ui > .quiz:has(> .blanks) > .head { order: 1; }
+  #frame > #ui > .quiz:has(> .blanks) > .fb { order: 3; max-height: none; }
+  #frame > #ui > .quiz:has(> .blanks) > .body { order: 2; overflow: visible; margin-top: 12px; }
+  #frame > #ui > .quiz:has(> .blanks) .kicker { font-size: 14px; }
+  #frame > #ui > .quiz:has(> .blanks) .prompt { font-size: 18px; }
+  #frame > #ui > .quiz:has(> .blanks) :is(.keys, .why, .fb) { font-size: 16px; }
+  #frame > #ui > .quiz:has(> .blanks) .bline { white-space: normal; line-height: 1.6; }
+  #frame > #ui > .quiz:has(> .blanks) svg.m { max-width: 100%; width: auto; height: 1.3em; vertical-align: -.28em !important; }
+  #frame > #ui > .quiz:has(> .blanks) .box { min-width: 56px; height: 44px; font-size: 20px; }
+  #frame > #ui > .quiz:has(> .blanks) .acts {
+    position: static; order: 4; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+  }
+  #frame > #ui > .quiz:has(> .blanks) .btn { min-height: 44px; padding: 8px 16px; font-size: 16px; }
+}
 [dir="rtl"] .grid .row.cur { box-shadow: inset -4px 0 var(--quiz); }   /* the current row's bar at its start, the right */
 /* Arabic letters join: letter spacing breaks the words apart. The faces are each system's own Arabic UI and book faces;
    no font file is loaded. A book's own lib/book.css :root still wins (these have no specificity). */

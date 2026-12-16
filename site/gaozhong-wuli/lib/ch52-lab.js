@@ -253,6 +253,8 @@
   const statusNode = node('p',status,root,'ch52-status'); statusNode.setAttribute('aria-live','polite');
   const content = node('div',null,root,'ch52-content');
   const scienceHost = node('div',null,root,'ch52-science-host'); scienceHost.className = 'ch52-scroll'; scienceHost.tabIndex = 0;
+  const compactScience = matchMedia('(max-width: 700px)');
+  compactScience.addEventListener('change', () => renderScience());
   const teacherHost = node('div',null,root,'ch52-teacher-host');
   let renderedScience = null;
   function button(parent,id,label,action,disabled=false) {
@@ -588,44 +590,60 @@
     if(teacher.preview.enabled&&teacher.open){m=teacher.preview.model;if(m&&m.validity==='valid')samples=[request(m.scope,teacher.preview.setting_value,0),m];}
     else if(!s&&run.boundary.display_model&&P.i!==11){m=run.boundary.display_model;if(m.validity==='valid')samples=[request(m.scope,null,0),m];}
     else if(s&&s.gates.conditions){const last=t||s.trials.at(-1);if(last){m=last.model;samples=last.samples.map(x=>x.model);if(samples.at(-1)?.t_s!==m.t_s)samples.push(m);node('p','显示原记录 '+last.attempt_id+'；图属于该次 '+last.setting_value+' '+last.setting_unit+'，尚未开始的新选择不改原图。',scienceHost);}}
-    const svg=svgNode('svg',{id:'ch52-science-svg',viewBox:'0 0 960 840',role:'img','aria-label':teacher.preview.enabled?'教师独立能量预览':'本课电路与能量图'},scienceHost);
+    const compact = compactScience.matches;
+    const svg=svgNode('svg',{id:'ch52-science-svg',viewBox:compact ? '0 0 470 360' : '0 0 960 840',role:'img','aria-label':teacher.preview.enabled?'教师独立能量预览':'本课电路与能量图'},scienceHost);
+    function scienceNote(id, text, y, size) {
+      if (compact) node('p', text, scienceHost, id);
+      else stxt(svg, id, text, 32, y, size);
+    }
     if(!m){
       drawCircuit(svg,null,mode());
-      stxt(svg,'ch52-pre-result-notice','条件示意：预测及首次观察开始前，不展示能量结果或曲线。',32,460,22);
+      scienceNote('ch52-pre-result-notice','条件示意：预测及首次观察开始前，不展示能量结果或曲线。',460,22);
       return;
     }
     renderedScience=m;
-    if(teacher.hide_values){stxt(svg,'ch52-values-hidden','教师已隐藏科学数值、图与方程；原始记录未删除。',32,120,22);return;}
+    if(teacher.hide_values){
+      if (compact) svg.remove();
+      scienceNote('ch52-values-hidden','教师已隐藏科学数值、图与方程；原始记录未删除。',120,22);
+      return;
+    }
     drawCircuit(svg,m,null);
     if(m.validity==='unsupported'){
-      stxt(svg,'ch52-unsupported','无有限理想解：数值为空，不是0；不自动限流或伪造烧毁。',32,460,21);return;
+      scienceNote('ch52-unsupported','无有限理想解：数值为空，不是0；不自动限流或伪造烧毁。',460,21);
+      return;
     }
     const g=svgNode('g',{id:'ch52-science-results'},svg),max=m.energy_axis_max_J;
-    stxt(g,'ch52-energy-heading','同一能量尺度 / J',540,72,22);
-    const axis=svgNode('g',{id:'ch52-energy-axis'},g);
+    const energy = compact ? svgNode('g',{transform:'translate(-480 334)'},g) : g;
+    stxt(energy,'ch52-energy-heading','同一能量尺度 / J',540,72,22);
+    const axis=svgNode('g',{id:'ch52-energy-axis'},energy);
     svgNode('line',{x1:580,y1:90,x2:900,y2:90,stroke:'#4b5c53'},axis);
     for(let i=0;i<=4;i++){const x=580+i*80;svgNode('line',{x1:x,y1:85,x2:x,y2:95,stroke:'#4b5c53'},axis);stxt(axis,'ch52-energy-tick-'+i,fmt(max*i/4),x-7,112,15);}
     const entries=[['W','W_J',125,'#2f6fd0','W输入'],['Q','Q_J',190,'#c8402f','Q热'],['E','Emechanical_J',255,'#1f8a5f','E机械']];
     for(const [id,key,y,color,label]of entries){
-      stxt(g,'ch52-energy-'+id+'-label',label,500,y+16,16);
-      svgNode('rect',{id:'ch52-energy-'+id,x:580,y,width:m[key]/max*320,height:22,fill:color},g);
-      stxt(g,'ch52-energy-'+id+'-value',fmt(m[key])+' J',580,y+45,17,color);
+      stxt(energy,'ch52-energy-'+id+'-label',label,500,y+16,16);
+      svgNode('rect',{id:'ch52-energy-'+id,x:580,y,width:m[key]/max*320,height:22,fill:color},energy);
+      stxt(energy,'ch52-energy-'+id+'-value',fmt(m[key])+' J',580,y+45,17,color);
     }
-    svgNode('path',{id:'ch52-time-x-axis',d:'M90 650 H875',fill:'none',stroke:'#4b5c53'},g);
-    svgNode('path',{id:'ch52-time-y-axis',d:'M90 650 V410',fill:'none',stroke:'#4b5c53'},g);
-    for(let i=0;i<=5;i++){const x=90+785*i/5;stxt(g,'ch52-time-x-tick-'+i,String(i),x-5,674,15);}
-    for(let i=0;i<=4;i++){const y=650-240*i/4;stxt(g,'ch52-time-y-tick-'+i,fmt(max*i/4),40,y+5,15);}
-    stxt(g,'ch52-time-x-label','t / s',910,692,19);stxt(g,'ch52-time-y-label','能量 / J',35,387,18);
+    const plotWidth = compact ? 335 : 785;
+    const plotBottom = compact ? 989 : 650;
+    if (compact) svg.setAttribute('viewBox','0 0 470 1039');
+    svgNode('path',{id:'ch52-time-x-axis',d:`M90 ${plotBottom} H${90+plotWidth}`,fill:'none',stroke:'#4b5c53'},g);
+    svgNode('path',{id:'ch52-time-y-axis',d:`M90 ${plotBottom} V${plotBottom-240}`,fill:'none',stroke:'#4b5c53'},g);
+    for(let i=0;i<=5;i++){const x=90+plotWidth*i/5;stxt(g,'ch52-time-x-tick-'+i,String(i),x-5,plotBottom+24,15);}
+    for(let i=0;i<=4;i++){const y=plotBottom-240*i/4;stxt(g,'ch52-time-y-tick-'+i,fmt(max*i/4),40,y+5,15);}
+    stxt(g,'ch52-time-x-label','t / s',compact ? 405 : 910,plotBottom+42,19);
+    stxt(g,'ch52-time-y-label','能量 / J',35,plotBottom-263,18);
     for(const [id,key,,color]of entries){
-      const points=samples.map(x=>[90+785*x.t_s/5,650-240*x[key]/max]);
+      const points=samples.map(x=>[90+plotWidth*x.t_s/5,plotBottom-240*x[key]/max]);
       if(points.length){
         svgNode('path',{id:'ch52-time-'+id,d:points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-dasharray':id==='Q'?'6 3':id==='E'?'2 4':'none'},g);
         const end=points.at(-1);svgNode('circle',{id:'ch52-time-'+id+'-point',cx:end[0],cy:end[1],r:id==='W'?6:id==='Q'?4:3,fill:color},g);
       }
     }
-    stxt(g,'ch52-current-time','科学t = '+fmt(m.t_s)+' s（不是观察秒或媒体钟）',90,728,19);
-    stxt(g,'ch52-equations',m.component==='open'?'开路：I = 0；W = Q = E机械 = 0；R未定义，不代入I²Rt':m.component==='motor'?'W = UIt；Q线圈 = I²rt；本条件 E机械 = W − Q线圈':'恒定纯电阻：W = Q = UIt = I²Rt',32,770,21);
-    stxt(g,'ch52-model-note','模型证据；无温度、转速或负载动力学。',32,808,18);
+    if (compact) scienceNote('ch52-current-time','科学t = '+fmt(m.t_s)+' s（不是观察秒或媒体钟）');
+    else stxt(g,'ch52-current-time','科学t = '+fmt(m.t_s)+' s（不是观察秒或媒体钟）',90,728,19);
+    scienceNote('ch52-equations',m.component==='open'?'开路：I = 0；W = Q = E机械 = 0；R未定义，不代入I²Rt':m.component==='motor'?'W = UIt；Q线圈 = I²rt；本条件 E机械 = W − Q线圈':'恒定纯电阻：W = Q = UIt = I²Rt',770,21);
+    scienceNote('ch52-model-note','模型证据；无温度、转速或负载动力学。',808,18);
   }
   function csvText(v) {
     if(v===null||v===undefined)return '';
