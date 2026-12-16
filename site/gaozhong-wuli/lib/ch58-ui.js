@@ -253,7 +253,11 @@
     science.replaceChildren();const s=current();if(!s?.gates.conditions)return;
     node('h2','同步取证 · 线圈、方向、Φ-t、I图、负载功率与方程',science);
     if(teacher.hide_solutions){node('p','教师已隐藏计算图、原数和方程；原记录与学生文本不删。',science);return;}
-    const m=core(s.core,s.setting);chart(science,s.core,m,'ch58-student-chart');
+    const m=core(s.core,s.setting);
+    const fig=node('figure',null,science);fig.className='model-3d-figure';
+    const figImg=node('img',null,fig);figImg.src='img/coil-3d.png';figImg.alt='3D示意：匀强磁场垂直穿过单匝线圈';figImg.width=909;figImg.height=702;
+    node('figcaption','3D 示意：蓝色箭头为给定外场 B，线圈平面与 B 垂直，穿过线圈的磁通量 Φ=BS。下方图像与表格按给定模型给出数值（本课中 B 随时间均匀变化，线圈静止）。',fig);
+    chart(science,s.core,m,'ch58-student-chart');
     table(science,['t / s','k / (T/s)','负载','R / Ω（open未定义）','G / S','B / T','Φ / Wb','ε / V','持续I / A','负载P / W'],[[m.t_s,m.condition.external_B_rate_T_per_s,m.load_state,m.total_resistance_ohm,m.conductance_S,m.external_Bz_T,m.flux_Wb,m.emf_V,m.conduction_current_A,m.load_dissipation_W]],'model-table');
     table(science,['t / s','B / T','Φ / Wb','ε / V','I / A','动态适用','端点原因'],m.time_samples.map(p=>[p.t_s,p.external_Bz_T,p.flux_Wb,p.emf_V,p.conduction_current_A,p.dynamic_quantities_applicable,p.endpoint_reason]),'time-table');
     const details=node('details',null,science);node('summary','取证后给定工具：方程、条件与完整原数',details);
@@ -359,7 +363,7 @@
     }render();
   }
   BEATS.forEach((beat,i)=>{
-    if(i===0)beat.run=()=>{const p=panel(0);T(p,'电磁感应 · 先辨变化与闭合',{x:100,y:180,size:52});T(p,'有磁通量，就一直有感应电流吗？',{x:100,y:310,size:38});T(p,'开路后，感应电动势也消失吗？',{x:100,y:430,size:38});T(p,'首猜 → 单变量取证 → 原ID重构 → 迁移 → 纸笔',{x:100,y:590,size:29});};
+    if(i===0)beat.run=()=>{const p=panel(0);T(p,'电磁感应 · 先辨变化与闭合',{x:100,y:180,size:52});T(p,'有磁通量，就一直有感应电流吗？',{x:100,y:310,size:38});T(p,'开路后，感应电动势也消失吗？',{x:100,y:430,size:38});T(p,'首猜 → 单变量取证 → 原ID重构 → 迁移 → 纸笔',{x:100,y:590,size:29});svg(p,'image',{href:'img/coil-3d.png',x:850,y:150,width:660,height:510,preserveAspectRatio:'xMidYMid meet'});T(p,'3D 示意：线圈平面与磁场垂直，磁通量 Φ=BS',{x:860,y:720,size:22,fill:'#59615d'});};
     else if([1,2].includes(i)){beat.title=i===1?'A · 非零Φ与持续I':'B · 开路I与环路ε';beat.run=()=>{const p=panel(0);T(p,i===1?'只改外场变化率，先留判断':'只换负载，先分ε和I',{x:100,y:200,size:50});T(p,i===1?'线圈不动、面积/电阻/外B初值固定':'同样的外场变化，开路后会怎样？',{x:100,y:330,size:34});T(p,'保存首次判断后，才展示模型数值与图像',{x:100,y:470,size:30});};}
     else if(i===4)beat.run=drawApplications;
     else if(i===6)beat.run=drawEnergy;

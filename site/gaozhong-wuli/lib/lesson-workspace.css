@@ -1,38 +1,111 @@
-/* One player shell for chapters with a persistent experiment notebook. */
-html, body { height: 100% !important; overflow: hidden !important; }
-body { padding: 0; display: grid; place-items: center; }
+/* Flow lessons (ch52–ch60): keep the stage/cover the same displayed size as
+   the fixed 1600×900 player used by ch01–ch51, and stack the inquiry panel
+   below in normal page flow instead of shrinking the stage beside it. */
+html, body { height: auto !important; min-height: 100%; overflow-x: hidden !important; overflow-y: auto !important; background: #e9e6dd; }
+body { display: block !important; padding: 14px 12px 112px; }
 #frame {
-  display: grid;
-  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-  width: min(1600px, 100%) !important;
-  height: 100% !important;
-  margin: 0;
-  overflow: hidden;
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  display: block !important;
+  width: calc(1600px * var(--k, .5)) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto 18px !important;
+  overflow: visible !important;
+  border-radius: calc(20px * var(--k, .5)) !important;
+  background: #fbfaf5;
+  box-shadow: 0 0 0 1px var(--edge), 0 26px 70px rgba(60, 52, 34, .20);
 }
-#lesson-workspace, #frame #cover { grid-area: 1 / 1; }
-#lesson-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
-  min-height: 0;
+#lesson-workspace { display: block; width: 100%; min-width: 0; }
+#lesson-workspace > .lesson-screen { display: block; width: 100%; min-width: 0; overflow: visible; }
+#lesson-workspace > main { min-width: 0; }
+/* Leave the player bar's area clear at the top of a flow lesson; the lab
+   panel starts below the fold, just like the next section of a normal page. */
+body:not(.ch52-core-ready):not(.ch53-never-hide-passive) #lesson-workspace > main {
+  margin-top: 100px !important;
 }
-.lesson-screen, #lesson-workspace > main { min-width: 0; overflow: auto; }
-.lesson-screen { display: flex; flex-direction: column; }
-.lesson-screen > * { flex: none; }
-.lesson-screen #stage { margin-block: auto; }
-#lesson-workspace > main {
-  width: 100%; max-width: none; margin: 0; padding: 16px;
-  background: transparent; border: 0; border-left: 1px solid #d8d4c7;
-  border-radius: 0; box-shadow: none;
+#frame .cover {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 1600 / 900;
+  top: 0;
+  left: 0;
 }
-#frame #cover { position: relative; min-height: 0; overflow: auto; }
-#frame #bar { grid-area: 2 / 1; position: relative !important; width: 100% !important; }
-#frame:has(#cover:not([hidden])) #lesson-workspace { grid-template-columns: 1fr; }
-/* Chapter 52 hides the stage once the core experiment is ready. */
-.ch52-core-ready #lesson-workspace { display: flex; flex-direction: column; }
-.ch52-core-ready #lesson-workspace > main { flex: 1; border: 0; }
-@media (max-width: 800px) {
-  #lesson-workspace { display: block; overflow: auto; }
-  .lesson-screen, #lesson-workspace > main { overflow: visible; }
-  #lesson-workspace > main { border-left: 0; }
-  .ch52-core-ready #lesson-workspace { display: block; }
+/* Match the engine's 1600×60 player bar: same scaled size, colors, icons,
+   segments, step label and rounded bottom corners as ch01–ch51. */
+#frame #bar {
+  position: fixed !important;
+  left: 50% !important;
+  top: auto !important;
+  bottom: max(8px, calc((100vh - 960px * var(--k, .5)) / 2)) !important;
+  width: 1600px !important;
+  height: 60px !important;
+  min-height: 0 !important;
+  padding: 0 20px !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  background: #f2f0e8 !important;
+  border-top: 1px solid var(--bar-edge) !important;
+  border-radius: 0 0 calc(20px * var(--k, .5)) calc(20px * var(--k, .5)) !important;
+  color: var(--chalk) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 200 !important;
+  transform: translateX(-50%) scale(var(--k, .5)) !important;
+  transform-origin: center bottom !important;
+}
+#frame #bar .icon { width: 44px !important; height: 44px !important; }
+#frame #bar .icon.speed { width: auto !important; min-width: 44px !important; padding: 0 10px !important; border-radius: 22px !important; font-size: 16px !important; letter-spacing: normal !important; }
+#frame #bar .step { display: block !important; font-size: 19px !important; line-height: 1.4 !important; width: 300px !important; }
+#frame #bar #bHelp { display: grid !important; }
+#frame #bar .segs { order: 0 !important; flex: 1 !important; flex-basis: auto !important; min-width: 0 !important; margin: 0 8px !important; height: 30px !important; gap: 4px !important; }
+#frame #bar .seg { height: 8px !important; }
+#frame #bar .seg:hover { height: 12px !important; }
+@media (min-width: 701px) {
+  body { padding-top: max(8px, calc((100vh - 960px * var(--k, .5)) / 2)); }
+}
+@media (max-width: 700px) {
+  body { padding: 8px 4px 142px; }
+  #frame #bar {
+    bottom: 0 !important;
+    width: calc(1600px * var(--k, .5)) !important;
+    height: auto !important;
+    padding: 8px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+    border-radius: 0 0 12px 12px !important;
+    transform: translateX(-50%) !important;
+    transform-origin: center bottom !important;
+  }
+  #frame #bar .icon { width: 36px !important; height: 40px !important; }
+  #frame #bar .icon.speed { width: 36px !important; min-width: 0 !important; padding: 0 !important; font-size: 12px !important; letter-spacing: -.3px !important; }
+  #frame #bar .step { display: none !important; }
+  #frame #bar #bHelp { display: none !important; }
+  #frame #bar .segs { order: 1 !important; flex: 1 1 100% !important; min-width: 80px !important; margin: 0 !important; }
+  #frame .cover-t { margin-bottom: 10px !important; }
+  #frame .cover small { margin-top: 8px !important; font-size: 14px; line-height: 1.35; }
+}
+.model-3d-figure {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid #d8d4c7;
+  border-radius: 12px;
+  background: #f6f4eb;
+}
+.model-3d-figure img {
+  display: block;
+  width: min(640px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+.model-3d-figure figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #59615d;
 }

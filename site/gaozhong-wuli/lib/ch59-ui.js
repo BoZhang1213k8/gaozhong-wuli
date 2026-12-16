@@ -265,6 +265,9 @@
     science.replaceChildren();const s=current();if(!s?.gates.conditions)return;
     node('h2','同步取证 · 真空行波、场方向、标记x-t、条件图与方程',science);
     if(teacher.hide_solutions){node('p','教师已隐藏模型图、原数、给定工具和方程；学生原稿不删。',science);return;}
+    const fig=node('figure',null,science);fig.className='model-3d-figure';
+    const figImg=node('img',null,fig);figImg.src='img/emwave-3d.png';figImg.alt='3D示意：电磁波的电场E、磁场B与传播方向两两垂直';figImg.width=909;figImg.height=690;
+    node('figcaption','3D 示意：E（红）与 B（蓝）相互垂直，且都垂直于传播方向；两场同相，图中是场值而不是物体位移。下方曲线图是同一平面行波的分量投影与数据图。',fig);
     node('p','记录均固定t=10 ns。下方时间只回放同一配置，不改条件、不写入记录/CSV。',science);
     const control=node('label',null,science);node('span','观察时刻 t / ns：0—40（不是第二个实验参数）',control);
     const slider=node('input',null,control,'observation-time');slider.type='range';slider.min=0;slider.max=40;slider.step=.1;slider.value=observationNs;
@@ -349,6 +352,10 @@
   function drawSummary(index,marks) {const p=panel(0);T(p,BEATS[index].title,{x:90,y:120,size:45});passiveRows[index].forEach(([mark,text],i)=>show(T(p,text,{x:100,y:260+i*145,size:31,o:0}),marks(mark)));}
   function drawApplications() {const p=panel(0);T(p,'电磁波谱：不同频段，不是不同真空速度',{x:90,y:150,size:43});T(p,'无线电（含微波）→红外→可见光→紫外→X/γ',{x:100,y:300,size:31});T(p,'频率由低到高，真空波长由长到短',{x:100,y:430,size:34});T(p,'通信、测温、照明、成像：利用不同特性',{x:100,y:560,size:33});T(p,'谱段边界不画成绝对分界；不操作实物射线源',{x:100,y:690,size:31});}
   function drawEnergy() {const p=panel(0);T(p,'能量与应用：别把相对条读成安全剂量',{x:90,y:150,size:43});T(p,'场在传播，携带能量；标记不是光子或物体',{x:100,y:300,size:32});T(p,'本课能量条：给定同真空的相对场能密度',{x:100,y:430,size:32});T(p,'不模拟绝对能量、人体暴露或接收机阈值',{x:100,y:560,size:33});T(p,'应用与防护依具体场景，不凭动画作安全判断',{x:100,y:690,size:31});}
+  function waveFigure(p) {
+    svg(p,'image',{href:'img/emwave-3d.png',x:900,y:150,width:640,height:486,preserveAspectRatio:'xMidYMid meet'});
+    T(p,'3D 示意：红 E ⊥ 蓝 B ⊥ 传播方向（两场同相）',{x:900,y:690,size:22,fill:'#59615d'});
+  }
   // Original data keeps one explanation per distractor; engine choice expects absolute option indexes.
   function quizQuestion(q) {
     if(q.type!=='choice'||q.wrong.length!==q.options.length-1)return q;
@@ -379,8 +386,8 @@
     }render();
   }
   BEATS.forEach((beat,i)=>{
-    if(i===0)beat.run=()=>{const p=panel(0);T(p,'电磁波 · 变化快慢与传播快慢',{x:100,y:180,size:52});T(p,'频率更高，就一定传播得更快吗？',{x:100,y:310,size:38});T(p,'路径为0，能说明传播速度为0吗？',{x:100,y:430,size:38});T(p,'首猜 → 单变量取证 → 原ID重构 → 迁移 → 纸笔',{x:100,y:590,size:29});};
-    else if([1,2].includes(i)){beat.title=i===1?'A · 频率与波速':'B · 路径与传播时间';beat.run=()=>{const p=panel(0);T(p,i===1?'只改频率，先留下自己的判断':'只改路径，先区分距离与速度',{x:100,y:200,size:50});T(p,i===1?'固定真空、振幅和路径，比较不同频率':'同一标记走不同路径，哪个更早到达？',{x:100,y:330,size:34});T(p,'保存首次判断后，才展示模型数值与图像',{x:100,y:470,size:30});};}
+    if(i===0)beat.run=()=>{const p=panel(0);T(p,'电磁波 · 变化快慢与传播快慢',{x:100,y:180,size:52});T(p,'频率更高，就一定传播得更快吗？',{x:100,y:310,size:38});T(p,'路径为0，能说明传播速度为0吗？',{x:100,y:430,size:38});T(p,'首猜 → 单变量取证 → 原ID重构 → 迁移 → 纸笔',{x:100,y:590,size:29});waveFigure(p);};
+    else if([1,2].includes(i)){beat.title=i===1?'A · 频率与波速':'B · 路径与传播时间';beat.run=()=>{const p=panel(0);T(p,i===1?'只改频率，先留下自己的判断':'只改路径，先区分距离与速度',{x:100,y:200,size:50});T(p,i===1?'固定真空、振幅和路径，比较不同频率':'同一标记走不同路径，哪个更早到达？',{x:100,y:330,size:34});T(p,'保存首次判断后，才展示模型数值与图像',{x:100,y:470,size:30});waveFigure(p);};}
     else if(i===4)beat.run=drawApplications;
     else if(i===6)beat.run=drawEnergy;
     else if(passiveRows[i])beat.run=m=>drawSummary(i,m);

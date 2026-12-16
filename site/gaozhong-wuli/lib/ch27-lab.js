@@ -178,8 +178,10 @@ const C27LAB = (() => {
     arw(p,600,500,576,380,GRN,4);arw(p,600,500,600,620,INK,4);
     txt(p,'N≈10.198 N',445,350,undefined,{size:26,fill:GRN});txt(p,'mg=10 N',625,610,undefined,{size:25});
     line(p,'M600 500V365',1.5,COL.faint,{'stroke-dasharray':'6 6'});line(p,'M600 452A48 48 0 0 0 590.586 452.932',1.5,COL.dim);txt(p,'θ',560,450,undefined,{size:23,fill:COL.dim});
-    txt(p,'另图：合力是矢量和，非第三个实际力',940,300,undefined,{size:25,fill:RED});
-    arw(p,1140,430,1116,430,RED,4);txt(p,'水平向内 F合=2 N',990,490,undefined,{size:26,fill:RED});
+    txt(p,'3D 视图：蓝内轨低、红外轨高；红箭头指向弯道内侧',990,125,undefined,{size:20,fill:COL.dim});
+    mk('image',{href:'img/banked-track-3d.png',x:990,y:150,width:520,height:325,preserveAspectRatio:'xMidYMid meet'},p);
+    txt(p,'另图：合力是矢量和，非第三个实际力',940,535,undefined,{size:25,fill:RED});
+    arw(p,1160,605,1136,605,RED,4);txt(p,'水平向内 F合=2 N',990,655,undefined,{size:26,fill:RED});
     txt(p,'N cosθ=mg；N sinθ=mv²/r；tanθ=v²/(rg)=.20',95,740,undefined,{size:29});
     txt(p,'此处为设计速率，不表示任意速率都不需要轮缘作用；实际力箭长12舞台/N',95,810,undefined,{size:24,fill:COL.dim});
   }
