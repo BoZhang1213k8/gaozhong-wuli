@@ -15,3 +15,10 @@ books/gaozhong-wuli/review/
 
 # Local acceptance precheck records
 output/acceptance-2026-12-02/
+
+# Copyrighted textbook materials stay local
+/普通高中教科书 物理 必修 第一册.pdf
+/普通高中教科书 物理 必修 第二册.pdf
+/普通高中教科书 物理 必修 第三册.pdf
+/books/gaozhong-wuli/pages-v2/
+/books/gaozhong-wuli/pages-v3/
