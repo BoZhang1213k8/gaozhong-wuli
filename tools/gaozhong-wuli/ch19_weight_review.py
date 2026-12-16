@@ -87,7 +87,7 @@ def static():
   cmd=['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(ROOT/f'site/gaozhong-wuli/ch19/audio/zh/{bid}.mp3')];dur=float(subprocess.check_output(cmd));check('实际MP3时长 '+bid,close(dur,T[bid]['dur'],.08),{'command':cmd,'duration':dur})
   cmd=['ffmpeg','-v','error','-i',str(ROOT/f'site/gaozhong-wuli/ch19/audio/zh/{bid}.mp3'),'-f','null','-'];dec=subprocess.run(cmd,capture_output=True);check('完整MP3解码 '+bid,dec.returncode==0 and not dec.stderr,{'command':cmd,'exit':dec.returncode,'stderr':dec.stderr.decode()})
   for mark in re.findall(r'\[\[(.*?)\]\]',n):check('词标记 '+bid+'/'+mark,min(abs(w[0]-T[bid]['marks'][mark]) for w in W[bid]['words'])<.002)
- cmd=[sys.executable,'~/.cc-switch/skills/papermorph/scripts/lint.py','site/gaozhong-wuli','ch19'];res=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True);check('独立静态lint',res.returncode==0,{'command':cmd,'stdout':res.stdout,'stderr':res.stderr})
+ cmd=[sys.executable,str(Path.home() / '.cc-switch/skills/papermorph/scripts/lint.py'),'site/gaozhong-wuli','ch19'];res=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True);check('独立静态lint',res.returncode==0,{'command':cmd,'stdout':res.stdout,'stderr':res.stderr})
 
 def run():
  static()
