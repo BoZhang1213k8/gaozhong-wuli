@@ -259,7 +259,11 @@
     science.replaceChildren();const s=current();if(!s?.gates.conditions)return;
     node('h2','同框取证 · 情境、矢量、图像、原数与方程',science);
     if(teacher.hide_solutions){node('p','教师已隐藏计算图、原数和方程；原记录与学生文本不删。',science);return;}
-    const m=core(s.core,s.setting);chart(science,s.core,m,'ch57-student-chart');
+    const m=core(s.core,s.setting);
+    const fig=node('figure',null,science);fig.className='model-3d-figure';
+    const figImg=node('img',null,fig);figImg.src='img/flux-3d.png';figImg.alt='3D示意：匀强磁场中的倾斜几何面、正法线与垂直于B的投影面';figImg.width=909;figImg.height=687;
+    node('figcaption','3D 示意（θ=60° 示例）：蓝箭头为匀强磁场 B，绿面是实际几何面，深绿箭头为正法线 n，黄面是沿 B 方向投影到垂直于 B 的平面。下方图像按当前 θ 给出数值关系。',fig);
+    chart(science,s.core,m,'ch57-student-chart');
     if(s.core==='A')table(science,['I / A','B / T','L / m','Fy / N','|F_B| / N','垂直比值可用','比值所估B / T'],[[s.setting,.5,.2,m.force_B_N[1],m.force_B_magnitude_N,m.perpendicular_B_estimate_valid,m.B_from_perpendicular_ratio_T]],'model-table');
     else table(science,['θ / °','B / T','S / m²','cosθ','普通投影 / m²','有向投影 / m²','Φ / Wb'],[[m.formula_angle_deg,.5,.02,m.cos_theta,m.geometric_projection_area_m2,m.signed_projection_area_m2,m.flux_Wb]],'model-table');
     const details=node('details',null,science);node('summary','切到方程、模型条件与完整原数',details);
@@ -325,7 +329,18 @@
     9:[['w1','保留首猜、误读与修订，不以保存认证理解'],['w2','定义式须写条件，F_B不是合力'],['w3','通量看面和正法线，零Φ不等零B'],['w4','纸笔20分钟：画图、列式、写边界与依据']]
   };
   function drawSummary(index,marks) {const p=panel(0);T(p,BEATS[index].title,{x:90,y:120,size:45});passiveRows[index].forEach(([mark,text],i)=>show(T(p,text,{x:100,y:260+i*145,size:31,o:0}),marks(mark)));}
-  function drawAngle() {const p=panel(0);T(p,'先画正法线，再辨公式角',{x:90,y:150,size:48});T(p,'θ属于正法线与B，不是面与B的锐角',{x:100,y:300,size:34});T(p,'Φ=B S cosθ；普通投影面积=S|cosθ|',{x:100,y:430,size:34});T(p,'面平行B：Φ=0，但原B仍可不为0',{x:100,y:560,size:34});T(p,'拓展：同面只反法线，Φ换号、大小不变',{x:100,y:690,size:33});}
+  function drawAngle() {
+    const p=panel(0);
+    T(p,'先画正法线，再辨公式角',{x:90,y:150,size:44});
+    T(p,'θ 是正法线与 B 的夹角',{x:100,y:280,size:32});
+    T(p,'不是面与 B 的锐角',{x:100,y:332,size:30});
+    T(p,'Φ = B S cosθ',{x:100,y:430,size:32});
+    T(p,'普通投影面积 = S|cosθ|',{x:100,y:486,size:30});
+    T(p,'面平行 B：Φ = 0，但原 B ≠ 0',{x:100,y:600,size:31});
+    T(p,'同面只反法线：Φ 换号，大小不变',{x:100,y:680,size:30});
+    svg(p,'image',{href:'img/flux-3d.png',x:820,y:150,width:720,height:545,preserveAspectRatio:'xMidYMid meet'});
+    T(p,'3D 示意（θ=60°）：蓝 B，绿面与正法线 n，黄投影面',{x:850,y:770,size:22,fill:'#59615d'});
+  }
   function drawComparison() {const p=panel(0);T(p,'B描述点，Φ描述给定面',{x:90,y:150,size:48});T(p,'B：矢量，单位T；Φ：有向标量，单位Wb',{x:100,y:300,size:34});T(p,'外B不由检验I决定；I=0不能用0/0估B',{x:100,y:430,size:33});T(p,'平行导线零力，不能套用垂直公式求B',{x:100,y:560,size:34});T(p,'示意磁感线不是实物，也不能靠数线绝对测Φ',{x:100,y:690,size:31});}
   // Original data keeps one explanation per distractor; engine choice expects absolute option indexes.
   function quizQuestion(q) {

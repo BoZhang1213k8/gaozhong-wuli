@@ -462,6 +462,10 @@
         const schematic=mk('rect',{x:1120,y:335,width:230,height:70,fill:'#e6eef8',stroke:colors.blue},g);
         show(schematic,m('go'),.4);T(g,id==='definition'?'只变 U':'只变 S',{x:1150,y:460,size:26,fill:colors.blue});
       }
+      if(id==='methodcard') {
+        mk('image',{href:'img/wires-3d.png',x:1150,y:230,width:390,height:224,preserveAspectRatio:'xMidYMid meet'},g);
+        T(g,'3D 示意：左甲、右乙；乙 2L、2d、4S',{x:1145,y:490,size:19,fill:colors.green});
+      }
       return lesson.narration_all[id];
     },
     askBeat:function(lesson,index,done) { quiz({x:820,y:120,w:720,cls:'side'},[questionEntry(lesson.beats[index].question)],done); },

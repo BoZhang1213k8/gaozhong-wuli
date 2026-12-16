@@ -241,7 +241,11 @@
     science.replaceChildren();const s=current();if(!s?.gates.conditions)return;
     node('h2','同框取证 · 磁针、B矢量、条件图、原数表',science);
     if(teacher.hide_solutions){node('p','教师已隐藏计算图、原数和方程；原记录与学生文本不删。',science);return;}
-    const model=core(s.core,s.setting);fieldChart(science,s.core,model,'ch56-student-chart');
+    const model=core(s.core,s.setting);
+    const fig=node('figure',null,science);fig.className='model-3d-figure';
+    const figImg=node('img',null,fig);figImg.src='img/current-3d.png';figImg.alt='3D示意：直线电流周围的磁感线是绕导线的水平闭合圆';figImg.width=729;figImg.height=891;
+    node('figcaption','3D 示意：直线电流周围的磁感线是绕导线的闭合圆，圆所在平面与导线垂直（右手螺旋：拇指沿电流，四指沿磁感线）。下方图为纸面俯视的矢量合成模型。',fig);
+    fieldChart(science,s.core,model,'ch56-student-chart');
     table(science,['I / A','背景Bx / µT','导线Bx / µT','合场Bx / µT','合场By / µT','|B| / µT','稳定方向','角度 / °'],[[s.setting,model.condition.background_uT[0],model.wire_uT[0],...model.total_uT,model.magnitude_uT,directionName(model),model.angle_deg]],'model-table');
     node('p','B=0时大小为0、方向与角度未定义；不是两个方向相交，也不说明场源消失。支点固定，不模拟磁针沿线运动。',science);
     const details=node('details',null,science);node('summary','切到给定校准、合成方程与原始数值',details);
@@ -350,7 +354,7 @@
     }render();
   }
   BEATS.forEach((beat,i)=>{
-    if(i===0)beat.run=()=>{const p=panel(0);T(p,'磁场 · 磁感线',{x:100,y:180,size:52});T(p,'电流方向，等于磁场方向吗？',{x:100,y:310,size:38});T(p,'合场为零，两个场源消失了吗？',{x:100,y:430,size:38});T(p,'首猜 → 单变量取证 → 保留修订 → 迁移 → 纸笔',{x:100,y:590,size:30});};
+    if(i===0)beat.run=()=>{const p=panel(0);T(p,'磁场 · 磁感线',{x:100,y:180,size:52});T(p,'电流方向，等于磁场方向吗？',{x:100,y:310,size:38});T(p,'合场为零，两个场源消失了吗？',{x:100,y:430,size:38});T(p,'首猜 → 单变量取证 → 保留修订 → 迁移 → 纸笔',{x:100,y:590,size:30});svg(p,'image',{href:'img/current-3d.png',x:930,y:120,width:520,height:636,preserveAspectRatio:'xMidYMid meet'});T(p,'3D 示意：直线电流周围的磁感线是水平闭合圆',{x:930,y:790,size:22,fill:'#59615d'});};
     else if([1,4].includes(i)){beat.title=i===1?'A · 先辨磁针方向':'B · 先辨背景与合场';beat.run=()=>{const p=panel(0);T(p,i===1?'只改电流，先押方向':'加上人工背景，先押合场',{x:100,y:200,size:50});T(p,i===1?'固定观察点与支点，磁针会绕线跑吗？':'断电是否没场？抵消是否等于场源消失？',{x:100,y:330,size:34});T(p,'首次判断保存后，才展示模型数值与图像',{x:100,y:470,size:30});};}
     else if(i===2)beat.run=drawCurrent;
     else if(i===6)beat.run=drawStrength;
